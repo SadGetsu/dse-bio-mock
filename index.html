@@ -213,14 +213,34 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .tab-count{display:none}
   .app-title{font-size:1.3125rem}
   .panel-card{padding:16px}
-  .selector-rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  .selector-rail::-webkit-scrollbar{display:none}
-  .selector-rail .pill-btn{flex-shrink:0;min-height:42px}
+  /* Mobile Vertical Option Lists (iOS Inset Grouped Style — zero horizontal pill scrolling) */
+  .selector-rail{display:flex;flex-direction:column;gap:0;overflow:hidden;background:var(--bg-card);border:1px solid var(--bd);border-radius:14px;padding:0;box-shadow:var(--shadow-card)}
+  .selector-rail .pill-btn{width:100%;min-height:44px;padding:11px 14px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--fg);text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:0.9375rem}
+  .selector-rail .pill-btn:last-child{border-bottom:0}
+  .selector-rail .pill-btn.pill-active{background:color-mix(in srgb,var(--c-pri) 14%,var(--bg-card));color:var(--c-pri);font-weight:700}
+  .selector-rail .pill-btn.pill-active::after{content:"✓";margin-left:auto;font-weight:700;flex-shrink:0}
+  .seg-track{display:flex;flex-direction:column;width:100%;padding:0;gap:0;background:var(--bg-card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-card)}
+  .seg-btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;font-size:0.9375rem;min-height:44px;border-radius:0;border-bottom:1px solid var(--bd);color:var(--fg)}
+  .seg-btn:last-child{border-bottom:0}
+  .seg-btn.seg-active{background:color-mix(in srgb,var(--c-pri) 14%,var(--bg-card));color:var(--c-pri);box-shadow:none}
+  .seg-btn.seg-active::after{content:"✓";font-weight:700}
+  .wb-nav-row{flex-direction:column;align-items:stretch;gap:10px}
+  .pill-row{flex-direction:column;align-items:stretch;gap:0;border-radius:12px;border:1px solid var(--bd);overflow:hidden;background:var(--bg-page)}
+  .step-pill{width:100%;min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--fg);font-size:0.9375rem}
+  .step-pill:last-child{border-bottom:0}
+  .step-pill.pill-active{background:var(--c-pri);color:var(--c-pri-fg)}
+  .fc-toolbar{flex-direction:column;align-items:stretch;gap:8px}
+  .btn-row{flex-direction:column;align-items:stretch;gap:6px}
+  .btn-row .btn-primary,.btn-row .btn-ghost,.btn-row .btn-ok,.btn-row .btn-warn{width:100%;justify-content:center}
+  .table-wrap{overflow-x:visible}
+  .trap-table{min-width:0;display:block}
+  .trap-table thead{display:none}
+  .trap-table tbody{display:flex;flex-direction:column;gap:10px}
+  .trap-table tr{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg-page)}
+  .trap-table td{border:0;padding:0;display:block}
   .fc-card{padding:20px 18px;min-height:240px}
   .fc-front-q{font-size:1.1875rem}
   .fc-notes-grid,.fc-rate-row,.grid-2{grid-template-columns:1fr}
-  .seg-track{width:100%}
-  .seg-btn{flex:1;padding:8px 8px;font-size:0.8125rem;min-height:44px}
   .bio-search{max-width:none}
   .svg-wrap svg{min-width:520px}
   .svg-scroll-hint{display:block}
@@ -505,23 +525,23 @@ const WHITEBOARDS = [
       },
       {
         label: '3. Carbon Fixation',
-        title: 'Calvin Cycle (Stroma): CO₂ + 5-C (RuBP) → 3-C (GP)',
-        desc: 'In the stroma (enzyme-catalysed, temperature-sensitive), CO₂ combines with 5-C compound (RuBP) and splits into two 3-C compounds (GP / PGA).',
-        zh: '葉綠體基質：CO₂ 與 5-C 化合物結合，轉化為 3-C 化合物（GP）。',
+        title: 'Calvin Cycle (Stroma): CO₂ + 5-C Compound → 3-C Compound',
+        desc: 'In the stroma (enzyme-catalysed, temperature-sensitive), CO₂ combines with a 5-C compound to form two 3-C compounds.',
+        zh: '葉綠體基質：CO₂ 與 5-C 化合物結合，轉化為 3-C 化合物。',
         callout: 'Enzyme-catalysed → sensitive to temperature changes'
       },
       {
         label: '4. Reduction',
         title: 'Reduction to 3-C Sugar Using ATP + NADPH',
-        desc: 'ATP and NADPH supplied by the photochemical stage reduce 3-C GP into triose phosphate (3-C sugar), which synthesises glucose, starch, lipids and amino acids.',
-        zh: '消耗光反應產生的 ATP 與 NADPH，把 3-C 還原為三碳糖（進而合成葡萄糖/澱粉）。',
+        desc: 'ATP and NADPH supplied by the photochemical stage reduce the 3-C compound into triose phosphate (3-C sugar), which synthesises glucose, starch, lipids and amino acids.',
+        zh: '消耗光反應產生的 ATP 與 NADPH，把 3-C 化合物還原為三碳糖（進而合成葡萄糖/澱粉）。',
         callout: 'Stops quickly in the dark when ATP & NADPH run out.'
       },
       {
         label: '5. Regeneration',
-        title: 'Regeneration of 5-C (RuBP) + Limiting Factor Curve',
-        desc: 'Most triose phosphate regenerates RuBP using ATP so the cycle keeps turning. On a rate graph, at the plateau, the X-axis factor is NO longer limiting.',
-        zh: '大部份三碳糖耗 ATP 再生 RuBP 維持循環。圖表平台段代表 X 軸不再是限制因子。',
+        title: 'Regeneration of 5-C Compound + Limiting Factor Curve',
+        desc: 'Most triose phosphate regenerates the 5-C compound using ATP so the cycle keeps turning. On a rate graph, at the plateau, the X-axis factor is NO longer limiting.',
+        zh: '大部份三碳糖耗 ATP 再生 5-C 化合物維持循環。圖表平台段代表 X 軸不再是限制因子。',
         callout: 'Plateau trap: Another factor (e.g. CO₂ or temp) is now limiting.'
       }
     ],
@@ -565,19 +585,19 @@ const WHITEBOARDS = [
         <text x="476" y="94" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Light-independent (enzymes!)</text>
         <rect x="372" y="108" width="208" height="44" rx="8" fill="rgba(139,92,246,0.18)" stroke="#7c3aed" stroke-width="1.5"/>
         <text x="476" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">1. Carbon Fixation</text>
-        <text x="476" y="144" text-anchor="middle" font-size="12" fill="currentColor">CO₂ + 5-C (RuBP) → 2 × 3-C (GP)</text>
+        <text x="476" y="144" text-anchor="middle" font-size="12" fill="currentColor">CO₂ + 5-C → 2 × 3-C compound</text>
       </g>
       <!-- Step 4: Reduction -->
       <g data-step="4">
         <line x1="476" y1="152" x2="476" y2="174" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arr-p)"/>
         <rect x="372" y="176" width="208" height="48" rx="8" fill="rgba(245,158,11,0.22)" stroke="#d97706" stroke-width="1.5"/>
         <text x="476" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">2. Reduction (uses ATP+NADPH)</text>
-        <text x="476" y="213" text-anchor="middle" font-size="12" fill="currentColor">3-C GP → Triose phosphate → Glucose</text>
+        <text x="476" y="213" text-anchor="middle" font-size="12" fill="currentColor">3-C → Triose phosphate → Glucose</text>
       </g>
       <!-- Step 5: Regeneration & Limiting factor -->
       <g data-step="5">
         <rect x="372" y="236" width="208" height="40" rx="8" fill="rgba(16,185,129,0.18)" stroke="#059669" stroke-width="1.5"/>
-        <text x="476" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3. Regeneration of RuBP</text>
+        <text x="476" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3. Regeneration of 5-C</text>
         <text x="476" y="269" text-anchor="middle" font-size="12" fill="currentColor">Uses ATP (repeats cycle)</text>
         <!-- Mini Limiting Factor Graph -->
         <rect x="616" y="54" width="148" height="236" rx="12" fill="rgba(14,165,233,0.08)" stroke="#0284c7" stroke-width="1.5"/>
@@ -598,7 +618,7 @@ const WHITEBOARDS = [
     tag: 'Priority',
     title: 'Cellular Respiration (Aerobic & Anaerobic)',
     subtitle: '糖解 → 連接反應 → 克雷布斯循環 → 電子傳遞鏈（線粒體位置必背）',
-    rule: 'Respiration RELEASES energy (never "produces energy") to synthesise ATP. Aerobic yields ~38 ATP; anaerobic stops at glycolysis (2 ATP).',
+    rule: 'Respiration RELEASES energy (never "produces energy") to synthesise ATP. Aerobic yields a large amount of ATP; anaerobic stops at glycolysis (small amount / net 2 ATP).',
     steps: [
       {
         label: '1. Glycolysis',
@@ -610,22 +630,22 @@ const WHITEBOARDS = [
       {
         label: '2. Link + Krebs',
         title: 'Link Reaction & Krebs Cycle (Mitochondrial Matrix)',
-        desc: 'Pyruvate (3-C) → Acetyl-CoA (2-C) + CO₂ + NADH. Acetyl-CoA enters Krebs cycle, releasing CO₂, 2 ATP, and loading NADH + FADH₂.',
-        zh: '線粒體基質：釋出 CO₂、少量 ATP（共 2 個）及大量 NADH / FADH₂。',
+        desc: 'Pyruvate (3-C) → 2-C compound + CO₂ + NADH. The 2-C compound enters Krebs cycle, releasing CO₂, a small amount of ATP, and loading hydrogen carriers (NADH).',
+        zh: '線粒體基質：釋出 CO₂、少量 ATP 及載氫體（NADH）。',
         callout: 'CO₂ is produced in Link reaction and Krebs cycle ONLY.'
       },
       {
         label: '3. ETC / Cristae',
         title: 'Oxidative Phosphorylation (Inner Membrane / Cristae)',
-        desc: 'NADH & FADH₂ transfer electrons along the ETC. O₂ acts as the final electron acceptor, combining with H⁺ and e⁻ to form H₂O. Synthesises the bulk ATP (~32–34 ATP).',
-        zh: '線粒體內膜（褶皺 cristae）：O₂ 作最終電子受體變 H₂O，合成絕大部份 ATP（~32–34）。',
+        desc: 'Hydrogen carriers (NADH) transfer electrons along the ETC. O₂ acts as the final electron acceptor, combining with H⁺ and e⁻ to form H₂O. Synthesises a large amount of ATP.',
+        zh: '線粒體內膜（褶皺 cristae）：O₂ 作最終電子受體變 H₂O，合成大量 ATP。',
         callout: 'NO O₂ → ETC stops → Link & Krebs stop → only glycolysis runs.'
       },
       {
         label: '4. Anaerobic',
-        title: 'Anaerobic Pathways (2 ATP Net — Regenerates NAD⁺)',
-        desc: 'Muscle: Glucose → Lactic acid + 2 ATP (NO CO₂!). Yeast / Plant: Glucose → Ethanol + CO₂ + 2 ATP. Both regenerate NAD⁺ so glycolysis can continue.',
-        zh: '肌肉：乳酸（無 CO₂。）；酵母/植物：乙醇 + CO₂。兩者皆為回收 NAD⁺。',
+        title: 'Anaerobic Pathways (Net 2 ATP — Keeps Glycolysis Going)',
+        desc: 'Muscle: Glucose → Lactic acid + small ATP (NO CO₂!). Yeast / Plant: Glucose → Ethanol + CO₂ + small ATP. Both allow glycolysis to continue releasing a small amount of ATP without O₂.',
+        zh: '肌肉：乳酸（無 CO₂。）；酵母/植物：乙醇 + CO₂。兩者皆令糖解作用可在缺氧下繼續產少量 ATP。',
         callout: 'Trap: Human muscle anaerobic respiration produces NO CO₂!'
       }
     ],
@@ -655,9 +675,9 @@ const WHITEBOARDS = [
         <rect x="260" y="54" width="235" height="148" rx="12" fill="rgba(249,115,22,0.14)" stroke="#ea580c" stroke-width="2"/>
         <text x="377" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">2. Link + 3. Krebs Cycle</text>
         <text x="377" y="94" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Mitochondrial Matrix (基質)</text>
-        <text x="377" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Pyruvate → Acetyl-CoA (2-C)</text>
+        <text x="377" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Pyruvate → 2-C compound</text>
         <text x="377" y="144" text-anchor="middle" font-size="12" fill="currentColor">Krebs: Releases CO₂</text>
-        <text x="377" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">2 ATP + NADH + FADH₂</text>
+        <text x="377" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Small ATP + NADH</text>
         <text x="377" y="188" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">CO₂ exits body via lungs</text>
       </g>
       <!-- Step 3: ETC -->
@@ -666,10 +686,10 @@ const WHITEBOARDS = [
         <rect x="536" y="54" width="226" height="148" rx="12" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="2"/>
         <text x="649" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">4. Oxidative Phosphorylation</text>
         <text x="649" y="94" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Inner Membrane (Cristae)</text>
-        <text x="649" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">ETC: NADH / FADH₂ → e⁻ + H⁺</text>
+        <text x="649" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">ETC: NADH → e⁻ + H⁺</text>
         <text x="649" y="144" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Final acceptor: O₂ → H₂O</text>
         <rect x="560" y="158" width="178" height="30" rx="8" fill="rgba(16,185,129,0.28)" stroke="#059669" stroke-width="1.5"/>
-        <text x="649" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Bulk ATP (~32–34 ATP).</text>
+        <text x="649" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Large amount of ATP.</text>
       </g>
       <!-- Step 4: Anaerobic -->
       <g data-step="4">
@@ -707,15 +727,15 @@ const WHITEBOARDS = [
       {
         label: '3. High Glucose',
         title: 'After Meal: High Blood Glucose → Insulin',
-        desc: 'Detected by pancreas → β cells secrete MORE insulin (less glucagon) → liver & muscle cells absorb more glucose, convert glucose → glycogen, and increase respiration → blood glucose returns to normal.',
-        zh: '血糖升高 → β 細胞分泌更多胰島素 → 肝/肌吸收並把葡萄糖轉為肝糖（glycogen）。',
+        desc: 'Detected by pancreas → secretes MORE insulin (less glucagon) → liver & muscle cells absorb more glucose, convert glucose → glycogen, and increase respiration → blood glucose returns to normal.',
+        zh: '血糖升高 → 胰臟分泌更多胰島素 → 肝/肌吸收並把葡萄糖轉為肝糖（glycogen）。',
         callout: 'Type 2 diabetes: target cells become resistant/insensitive to insulin.'
       },
       {
         label: '4. Low Glucose',
         title: 'Fasting / Exercise: Low Blood Glucose → Glucagon',
-        desc: 'Detected by pancreas → α cells secrete MORE glucagon (less insulin) → liver converts glycogen → glucose and releases it into blood → blood glucose rises back to normal.',
-        zh: '血糖下跌 → α 細胞分泌更多升糖素 → 肝臟分解肝糖釋出葡萄糖。',
+        desc: 'Detected by pancreas → secretes MORE glucagon (less insulin) → liver converts glycogen → glucose and releases it into blood → blood glucose rises back to normal.',
+        zh: '血糖下跌 → 胰臟分泌更多升糖素 → 肝臟分解肝糖釋出葡萄糖。',
         callout: 'Negative feedback restores blood glucose to the set point.'
       }
     ],
@@ -759,13 +779,13 @@ const WHITEBOARDS = [
       <text x="594" y="170" text-anchor="middle" font-size="12" fill="currentColor">Set Point</text>
       <g data-step="3">
         <rect x="424" y="54" width="340" height="62" rx="10" fill="rgba(16,185,129,0.16)" stroke="#059669" stroke-width="2"/>
-        <text x="594" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">HIGH Glucose (After meal) → β cells: ↑ INSULIN</text>
+        <text x="594" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">HIGH Glucose (After meal) → Pancreas: ↑ INSULIN</text>
         <text x="594" y="92" text-anchor="middle" font-size="12" fill="currentColor">Liver &amp; muscle: Glucose → Glycogen</text>
         <text x="594" y="108" text-anchor="middle" font-size="12" fill="currentColor">↑ uptake &amp; respiration → Glucose ↓ to normal</text>
       </g>
       <g data-step="4">
         <rect x="424" y="198" width="340" height="62" rx="10" fill="rgba(245,158,11,0.18)" stroke="#d97706" stroke-width="2"/>
-        <text x="594" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">LOW Glucose (Fasting) → α cells: ↑ GLUCAGON</text>
+        <text x="594" y="218" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">LOW Glucose (Fasting) → Pancreas: ↑ GLUCAGON</text>
         <text x="594" y="236" text-anchor="middle" font-size="12" fill="currentColor">Liver: Glycogen → Glucose released to blood</text>
         <text x="594" y="252" text-anchor="middle" font-size="12" fill="currentColor">Blood glucose ↑ back to normal</text>
         <text x="594" y="284" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Type 1: low insulin ｜ Type 2: insulin resistance</text>
@@ -791,7 +811,7 @@ const WHITEBOARDS = [
         title: 'Antigen Binding → Proliferation & Differentiation',
         desc: 'Specific antigen binds to receptor on B lymphocytes (helped by helper T cells). B cells proliferate & differentiate into plasma cells (secrete specific antibodies) and memory B cells. Killer T cells destroy infected body cells.',
         zh: '抗原結合 B/T 細胞受體 → 增殖＋分化成漿細胞（抗體）及記憶細胞；殺手 T 殺死受感染細胞。',
-        callout: 'Antibodies: agglutination, neutralisation, lysis, opsonisation.'
+        callout: 'Antibodies: agglutination, neutralisation, lysis, facilitating phagocytosis.'
       },
       {
         label: '3. Primary Curve',
@@ -878,7 +898,7 @@ const WHITEBOARDS = [
       {
         label: '3. ADH Feedback',
         title: 'Low Blood Water Potential → More ADH',
-        desc: 'Osmoreceptors in hypothalamus detect ↓ blood water potential → posterior pituitary releases MORE ADH → collecting duct wall MORE permeable to water → MORE water reabsorbed by osmosis → small volume of concentrated urine.',
+        desc: 'Osmoreceptors in hypothalamus detect ↓ blood water potential → pituitary gland releases MORE ADH → collecting duct wall MORE permeable to water → MORE water reabsorbed by osmosis → small volume of concentrated urine.',
         zh: '血水勢低 → 下丘腦滲透感受器 → 腦垂體後葉釋更多 ADH → 集尿管壁通透性↑ → 濃尿少排。',
         callout: 'Always write "permeability of walls of collecting ducts to water"!'
       },
@@ -952,14 +972,14 @@ const WHITEBOARDS = [
       {
         label: '1. FSH & Oest',
         title: 'Day 1–11: FSH → Follicle → Oestrogen (Repairs Lining)',
-        desc: 'Anterior pituitary releases FSH → stimulates follicle growth. Growing follicle secretes oestrogen → repairs and thickens uterine lining. Low/moderate oestrogen inhibits FSH (negative feedback).',
+        desc: 'Pituitary gland releases FSH → stimulates follicle growth. Growing follicle secretes oestrogen → repairs and thickens uterine lining. Low/moderate oestrogen inhibits FSH (negative feedback).',
         zh: '第 1–11 日：FSH 促卵泡成熟 → 卵泡分泌雌激素修復子宮內膜（低濃度負回饋抑 FSH）。',
         callout: 'Mnemonic: F 促卵、E 增膜、L 爆排、P 護巢'
       },
       {
         label: '2. LH Surge.',
         title: 'Day 12–14: Positive Feedback → LH Surge → Ovulation',
-        desc: 'When oestrogen stays at a sustained HIGH level, it exerts POSITIVE feedback on the anterior pituitary → triggers a sharp LH surge → ovulation (~Day 14) and formation of corpus luteum.',
+        desc: 'When oestrogen stays at a sustained HIGH level, it exerts POSITIVE feedback on the pituitary gland → triggers a sharp LH surge → ovulation (~Day 14) and formation of corpus luteum.',
         zh: '第 12–13 日：持續高雌激素觸發唯一正回饋 → LH 激增（surge）→ 第 14 日排卵。',
         callout: 'High-frequency E1 question: NEVER miss the word "positive feedback"!'
       },
@@ -1034,7 +1054,7 @@ const WHITEBOARDS = [
       {
         label: '2. Stationary',
         title: 'Stationary Phase (Plateau)',
-        desc: 'Division rate = death rate. Nutrients/O₂ become limiting, space runs out, and toxic metabolic wastes accumulate. Secondary metabolites (e.g. penicillin) are made here.',
+        desc: 'Division rate = death rate. Nutrients/O₂ become limiting, space runs out, and toxic metabolic wastes accumulate. Antibiotics such as penicillin are typically harvested here.',
         zh: '穩定平台期：分裂速率 ＝ 死亡速率（營養耗減、有毒廢物累積）。',
         callout: 'Antibiotics like penicillin are typically harvested in stationary phase.'
       },
@@ -1117,20 +1137,20 @@ const FLASHCARDS = [
   // === E1 Human Physiology (18 cards) ===
   { id:'f1', deck:'E1 Human Physiology', q:'Why does ultrafiltration occur in the glomerulus?', zh:'腎小球超濾作用原因', a:'The **afferent arteriole is wider** than the **efferent arteriole**, creating **high hydrostatic pressure** that forces water and small soluble molecules through the capillary and Bowman\'s capsule walls into the lumen.', hook:'入粗出幼 → 高靜水壓', trap:'Plasma proteins & RBCs are TOO LARGE to be filtered (NOT reabsorbed!).' },
   { id:'f2', deck:'E1 Human Physiology', q:'How is 100% of glucose reabsorbed in the PCT?', zh:'近曲小管如何完全重吸收葡萄糖？', a:'By **diffusion** and **active transport** (requiring **ATP** from numerous **mitochondria**). Adaptive features: **one-cell thick** wall, **microvilli** (increase surface area), and rich **blood capillaries** (maintain concentration gradient).', hook:'擴散 + 主動轉運（耗 ATP）+ 微絨毛', trap:'Mention both diffusion AND active transport.' },
-  { id:'f3', deck:'E1 Human Physiology', q:'Describe the ADH negative feedback loop when blood water potential DROPS.', zh:'失水／流汗後 ADH 負回饋流程', a:'Decreased **blood water potential** is detected by **osmoreceptors in the hypothalamus** → stimulates **posterior pituitary gland** to release **more ADH** → increases **permeability of the walls of the collecting ducts to water** → **more water is reabsorbed by osmosis** → small volume of **concentrated urine**.', hook:'血ψ跌 → 下丘腦 → 垂體後葉↑ADH → 集尿管壁通透性↑ → 濃尿', trap:'Never just say "ADH makes kidney absorb water".' },
-  { id:'f4', deck:'E1 Human Physiology', q:'What happens to ADH and urine after drinking a large volume of water?', zh:'大量飲水後的調節', a:'**Blood water potential increases** → osmoreceptors in hypothalamus detect change → **posterior pituitary secretes LESS ADH** → collecting duct wall becomes **less permeable to water** → **less water reabsorbed by osmosis** → **larger volume of dilute urine**.', hook:'相反流程：少 ADH → 低通透 → 大量稀尿', trap:'Still specify "by osmosis".' },
+  { id:'f3', deck:'E1 Human Physiology', q:'Describe the ADH negative feedback loop when blood water potential DROPS.', zh:'失水／流汗後 ADH 負回饋流程', a:'Decreased **blood water potential** is detected by **osmoreceptors in the hypothalamus** → stimulates **pituitary gland** to release **more ADH** → increases **permeability of the walls of the collecting ducts to water** → **more water is reabsorbed by osmosis** → small volume of **concentrated urine**.', hook:'血ψ跌 → 下丘腦 → 腦垂體↑ADH → 集尿管壁通透性↑ → 濃尿', trap:'Never just say "ADH makes kidney absorb water".' },
+  { id:'f4', deck:'E1 Human Physiology', q:'What happens to ADH and urine after drinking a large volume of water?', zh:'大量飲水後的調節', a:'**Blood water potential increases** → osmoreceptors in hypothalamus detect change → **pituitary gland secretes LESS ADH** → collecting duct wall becomes **less permeable to water** → **less water reabsorbed by osmosis** → **larger volume of dilute urine**.', hook:'相反流程：少 ADH → 低通透 → 大量稀尿', trap:'Still specify "by osmosis".' },
   { id:'f5', deck:'E1 Human Physiology', q:'Why does dialysis fluid contain glucose & mineral salts at normal plasma concentration, and NO urea?', zh:'透析液成分設計原因', a:'Same concentration of glucose/salts prevents **net loss** of essential substances by diffusion. **Zero urea** maintains a **steep concentration gradient** so urea diffuses out of blood into the dialysis fluid. **Counter-current flow** keeps the gradient along the whole tubing.', hook:'必需物等濃度（防流失）；尿素零濃度（造梯度）', trap:'Include "counter-current flow" for full marks.' },
-  { id:'f6', deck:'E1 Human Physiology', q:'What is the function of the Loop of Henle?', zh:'亨利氏環功能', a:'Establishes and maintains a **low water potential (high salt concentration) in the medulla**, creating a water potential gradient so water can be reabsorbed from the **collecting duct** by osmosis.', hook:'在腎髓質造低水勢環境', trap:'Don\'t confuse it with PCT selective reabsorption.' },
+  { id:'f6', deck:'E1 Human Physiology', q:'Compare the composition of glomerular filtrate and urine.', zh:'腎小球濾液 vs 尿液成分比較', a:'**Neither** contains **plasma proteins or blood cells** (too large to be filtered). **Glucose & amino acids** are present in filtrate but **0% in urine** (100% reabsorbed at PCT). **Urea concentration** is **much higher in urine** because a large proportion of water is reabsorbed along the tubule & collecting duct.', hook:'兩者皆無血漿蛋白；尿無葡萄糖；尿素濃度大升', trap:'Protein absent from urine = too large to be filtered, NOT reabsorbed.' },
   { id:'f7', deck:'E1 Human Physiology', q:'How do skin arterioles & sweat glands cool the body in a HOT environment?', zh:'炎熱環境皮膚散熱機制', a:'**Vasodilation of skin arterioles** increases blood flow through surface capillaries → more heat lost by **radiation, conduction and convection**. **Sweat glands** secrete more sweat; **evaporation of sweat absorbs latent heat of vaporisation** from the body.', hook:'小動脈舒張 + 蒸發吸走潛熱', trap:'NEVER write "capillaries dilate" or "sweat is cold".' },
   { id:'f8', deck:'E1 Human Physiology', q:'Why is sweating less effective for cooling on a very HUMID day?', zh:'高濕度排汗散熱差原因', a:'High atmospheric humidity reduces the **water vapour concentration gradient**, so **evaporation of sweat is slower** and less **latent heat of vaporisation** is removed from the body.', hook:'濕度高 → 難蒸發 → 帶唔走潛熱', trap:'Sweat dripping off the skin removes very little heat.' },
   { id:'f9', deck:'E1 Human Physiology', q:'List 4 responses to a COLD environment.', zh:'寒冷環境 4 大保溫／產熱反應', a:'1. **Vasoconstriction of skin arterioles** (less blood to surface capillaries). 2. **Less sweating**. 3. **Shivering** (involuntary rapid contraction of skeletal muscles → generates heat by respiration). 4. **Increased metabolic rate** (thyroxine/adrenaline) & hair erector muscles contract (traps insulating still air).', hook:'收縮、少汗、打顫、升代謝', trap:'Distinguish "reduces heat loss" vs "increases heat production".' },
   { id:'f10', deck:'E1 Human Physiology', q:'What is the PRIMARY chemical stimulus increasing breathing rate during exercise?', zh:'運動時加快呼吸的主要刺激', a:'Increased **blood CO₂ concentration** (dissolves to form carbonic acid, lowering **blood pH**), detected by **chemoreceptors** in the **medulla oblongata** (central) and **carotid/aortic bodies** (peripheral).', hook:'主要係 CO₂（降 pH），唔係缺 O₂。', trap:'Examiners penalise saying low O₂ is the main driver.' },
-  { id:'f11', deck:'E1 Human Physiology', q:'Write the formula for Cardiac Output and how it rises during exercise.', zh:'心輸出量公式與運動變化', a:'**Cardiac output = Heart rate × Stroke volume**. Cardiovascular centre in **medulla oblongata** sends more impulses via **sympathetic (accelerator) nerve** to the **SA node (pacemaker)** → increases heart rate (and stronger contraction increases stroke volume).', hook:'交感神經 → SA 竇房結 → 心率 × 每搏輸出量', trap:'Name the **medulla oblongata** and **SA node**.' },
+  { id:'f11', deck:'E1 Human Physiology', q:'Write the formula for Cardiac Output and how it rises during exercise.', zh:'心輸出量公式與運動變化', a:'**Cardiac output = Heart rate × Stroke volume**. Cardiovascular centre in **medulla oblongata** sends more impulses via **sympathetic nerve** to the **SA node (pacemaker)** → increases heart rate (and stronger contraction increases stroke volume).', hook:'交感神經 → SA 竇房結 → 心率 × 每搏輸出量', trap:'Name the **medulla oblongata** and **SA node**.' },
   { id:'f12', deck:'E1 Human Physiology', q:'Explain "oxygen debt" after vigorous exercise.', zh:'劇烈運動後的氧債', a:'O₂ supply cannot meet demand during exercise → muscles perform **anaerobic respiration**, accumulating **lactic acid** (**oxygen debt**). After exercise, fast breathing & heart rate supply **extra O₂** to the **liver** to **oxidise/break down lactic acid** (converting most back to glycogen/glucose).', hook:'乳酸在肝臟用額外氧氣氧化分解', trap:'Don\'t say lactic acid is "excreted in urine".' },
-  { id:'f13', deck:'E1 Human Physiology', q:'State the secretion site and role of FSH and LH.', zh:'FSH 與 LH 的分泌處與功能', a:'Both from **anterior pituitary gland**. **FSH**: stimulates **follicle development** & oestrogen secretion. **LH**: sharp **LH surge** triggers **ovulation** (~Day 14) & converts ruptured follicle into **corpus luteum**.', hook:'兩者皆來自腦垂體前葉：F 促卵、L 爆排', trap:'Never say ovary secretes FSH or LH.' },
-  { id:'f14', deck:'E1 Human Physiology', q:'Explain the UNIQUE positive feedback event in the menstrual cycle.', zh:'月經週期唯一的正回饋事件', a:'Just before Day 14, **sustained HIGH oestrogen** from the mature follicle exerts **positive feedback** on the **anterior pituitary gland** (and hypothalamus) → triggers a sudden **LH surge** → causes **ovulation**.', hook:'持續高雌激素 → 正回饋 → LH 激增 → 排卵', trap:'At low/moderate levels early on, oestrogen causes NEGATIVE feedback.' },
+  { id:'f13', deck:'E1 Human Physiology', q:'State the secretion site and role of FSH and LH.', zh:'FSH 與 LH 的分泌處與功能', a:'Both from **pituitary gland**. **FSH**: stimulates **follicle development** & oestrogen secretion. **LH**: sharp **LH surge** triggers **ovulation** (~Day 14) & converts ruptured follicle into **corpus luteum**.', hook:'兩者皆來自腦垂體：F 促卵、L 爆排', trap:'Never say ovary secretes FSH or LH.' },
+  { id:'f14', deck:'E1 Human Physiology', q:'Explain the UNIQUE positive feedback event in the menstrual cycle.', zh:'月經週期唯一的正回饋事件', a:'Just before Day 14, **sustained HIGH oestrogen** from the mature follicle exerts **positive feedback** on the **pituitary gland** (and hypothalamus) → triggers a sudden **LH surge** → causes **ovulation**.', hook:'持續高雌激素 → 正回饋 → LH 激增 → 排卵', trap:'At low/moderate levels early on, oestrogen causes NEGATIVE feedback.' },
   { id:'f15', deck:'E1 Human Physiology', q:'What does progesterone do, and why does menstruation happen?', zh:'孕酮功能與來經原因', a:'Secreted by **corpus luteum**: **maintains thick, vascularised uterine lining** and **inhibits FSH & LH** (negative feedback → prevents new ovulation). Without fertilisation, **corpus luteum degenerates** → **progesterone & oestrogen fall sharply** → lining breaks down and sheds (**menstruation**).', hook:'黃體退化 → 孕酮暴跌 → 內膜剝落', trap:'Don\'t confuse repair (oestrogen) vs maintain (progesterone).' },
-  { id:'f16', deck:'E1 Human Physiology', q:'How do combined oral contraceptive pills prevent pregnancy?', zh:'混合避孕丸避孕原理', a:'Contain synthetic **oestrogen and progesterone** → maintain high hormone levels → **negative feedback inhibits FSH and LH** secretion from the anterior pituitary → **prevents follicle development and ovulation** (also thickens cervical mucus).', hook:'假裝已排卵/懷孕 → 負回饋抑 FSH/LH → 不排卵', trap:'Mention both inhibition of FSH/LH AND prevention of ovulation.' },
+  { id:'f16', deck:'E1 Human Physiology', q:'How do combined oral contraceptive pills prevent pregnancy?', zh:'混合避孕丸避孕原理', a:'Contain synthetic **oestrogen and progesterone** → maintain high hormone levels → **negative feedback inhibits FSH and LH** secretion from the pituitary gland → **prevents follicle development and ovulation** (also thickens cervical mucus).', hook:'假裝已排卵/懷孕 → 負回饋抑 FSH/LH → 不排卵', trap:'Mention both inhibition of FSH/LH AND prevention of ovulation.' },
   { id:'f17', deck:'E1 Human Physiology', q:'Compare vasectomy vs IUD vs condom.', zh:'比較結紮、子宮環、安全套', a:'**Condom**: physical barrier blocking sperm from ovum + prevents **STIs**. **IUD/Coil**: prevents **implantation** of embryo in uterine lining. **Vasectomy**: cuts/ties vas deferens (permanently blocks sperm transport; **still produces testosterone!**).', hook:'套防性病；環防著床；結紮唔影響荷爾蒙', trap:'Vasectomy does NOT stop testosterone secretion.' },
   { id:'f18', deck:'E1 Human Physiology', q:'Why does high blood pressure in exercise NOT burst capillaries?', zh:'運動血壓高為何不爆微血管？', a:'Arterioles regulate flow and **large total cross-sectional area** of capillary beds reduces blood velocity and hydrostatic pressure before blood passes through single-celled capillary walls.', hook:'微血管總橫截面積極大 → 減壓減速', trap:'Remember elastic recoil of arteries smoothes pulsatile flow.' },
 
@@ -1148,7 +1168,7 @@ const FLASHCARDS = [
   { id:'f29', deck:'E3 Microorganisms', q:'Explain yeast\'s role in bread-making and brewing.', zh:'酵母在麵包與釀酒的作用', a:'Yeast performs **anaerobic respiration (fermentation)**: `Glucose → Ethanol + CO₂ + small ATP`. In **bread-making**, **CO₂ bubbles trapped in dough** expand on baking so dough **rises**; ethanol evaporates. In **brewing**, **ethanol** is the product (excess alcohol kills yeast).', hook:'麵包靠 CO₂ 發起（酒精蒸發）；酒靠乙醇', trap:'Baking kills yeast and evaporates ethanol.' },
   { id:'f30', deck:'E3 Microorganisms', q:'How do you interpret a Zone of Inhibition test & its control disc?', zh:'抑菌圈判讀與對照圓片', a:'**Larger clear zone** = **higher effectiveness / greater sensitivity** of the bacterium to that antibiotic. **Control disc**: soaked in **sterile water (or solvent only)** to show the filter paper/solvent itself does not inhibit bacterial growth.', hook:'圈越大 = 越有效；對照用無菌水', trap:'Ensure bacteria are spread as an even lawn on agar.' },
   { id:'f31', deck:'E3 Microorganisms', q:'Explain the Activated Sludge method in secondary sewage treatment.', zh:'二級污水處理：活性污泥法', a:'**Compressed air** is pumped into the aeration tank to supply **O₂** for **aerobic bacteria / decomposers** to oxidise organic pollutants into **CO₂, water, and mineral salts (nitrates)** → greatly reduces **BOD**. Part of settled sludge is **recycled** to maintain a large decomposer population.', hook:'打空氣供氧 → 好氧菌分解有機物 → 降 BOD', trap:'Don\'t confuse with anaerobic digester.' },
-  { id:'f32', deck:'E3 Microorganisms', q:'What happens in the Anaerobic Digester in sewage treatment?', zh:'厭氧消化槽功能', a:'In an **airtight tank (no O₂)**, **anaerobic bacteria (incl. methanogens)** break down sludge to produce **biogas (mainly methane CH₄ + CO₂)** used as fuel for heating/electricity, plus stabilised reduced-volume **digested sludge** (fertiliser).', hook:'無氧密閉 → 產沼氣（甲烷 CH₄）作燃料', trap:'State clearly: NO oxygen present.' },
+  { id:'f32', deck:'E3 Microorganisms', q:'What happens in the Anaerobic Digester in sewage treatment?', zh:'厭氧消化槽功能', a:'In an **airtight tank (no O₂)**, **anaerobic bacteria / microorganisms** break down sludge to produce **biogas (mainly methane CH₄ + CO₂)** used as fuel for heating/electricity, plus stabilised reduced-volume **digested sludge** (fertiliser).', hook:'無氧密閉 → 產沼氣（甲烷 CH₄）作燃料', trap:'State clearly: NO oxygen present.' },
   { id:'f33', deck:'E3 Microorganisms', q:'Differentiate Antibiotic vs Antiseptic vs Disinfectant.', zh:'抗生素 vs 抗菌劑 vs 消毒劑', a:'**Antibiotic**: kills/inhibits **bacteria** (used internally/externally for infections; NO effect on viruses). **Antiseptic**: safe on **living skin / wounds**. **Disinfectant**: used on **non-living / inanimate surfaces** (too toxic for living tissue).', hook:'內用治菌=抗生素；活體皮膚=antiseptic；桌面物件=disinfectant', trap:'State target surface (living vs inanimate) to earn the mark.' },
   { id:'f34', deck:'E3 Microorganisms', q:'Differentiate Sterilisation vs Pasteurisation.', zh:'滅菌 vs 巴斯德消毒法', a:'**Sterilisation**: destroys **ALL microorganisms including bacterial spores** (e.g. autoclaving at 121°C). **Pasteurisation** (e.g. milk at 72°C for 15 s): kills **pathogenic bacteria** and reduces spoilage microbes **without killing spores**, preserving taste and nutrients.', hook:'滅菌連孢子全殺；巴斯德只殺致病菌保風味', trap:'Keywords: "bacterial spores" & "taste/nutritional value".' },
   { id:'f35', deck:'E3 Microorganisms', q:'Differentiate Food-borne Infection vs Food Poisoning (Intoxication).', zh:'食源性感染 vs 毒素型食物中毒', a:'**Food-borne infection**: ingesting **live pathogens** (e.g. *Salmonella*) that multiply in the gut (longer onset). **Food poisoning / intoxication**: ingesting **pre-formed bacterial toxins** (e.g. *Staphylococcus aureus*; often heat-stable, faster onset).', hook:'感染=食入活菌；中毒=食入預先產生的毒素', trap:'Reheating may kill bacteria but NOT heat-stable toxins.' },
@@ -1157,15 +1177,15 @@ const FLASHCARDS = [
   // === Photosynthesis & Respiration (14 cards) ===
   { id:'f37', deck:'Photo & Resp', q:'Where do photochemical reactions and Calvin cycle occur?', zh:'光化學反應與卡爾文循環位置', a:'**Photochemical reactions** (light-dependent): **thylakoid membrane / grana**. **Calvin cycle** (light-independent): **stroma** of chloroplast.', hook:'光=類囊體膜（grana）；暗=基質（stroma）', trap:'Don\'t say "chloroplast" alone when asked exact site.' },
   { id:'f38', deck:'Photo & Resp', q:'What are the 3 products of photochemical reactions?', zh:'光化學反應 3 大產物', a:'1. **ATP** (via photophosphorylation). 2. **NADPH (reduced NADP)** (from H⁺ & e⁻ reducing NADP). 3. **Oxygen gas (O₂)** (by-product from **photolysis of water**).', hook:'ATP、NADPH、O₂（水光解來）', trap:'ATP and NADPH feed into the Calvin cycle.' },
-  { id:'f39', deck:'Photo & Resp', q:'Outline the 3 stages of the Calvin cycle.', zh:'卡爾文循環 3 步驟', a:'1. **Carbon fixation**: CO₂ + **5-C (RuBP)** → two **3-C (GP/PGA)**. 2. **Reduction**: GP reduced to **triose phosphate (3-C sugar)** using **ATP + NADPH**. 3. **Regeneration**: most triose phosphate regenerates **RuBP** using **ATP**; rest makes glucose/starch.', hook:'固碳（CO₂+5C→3C）→ 還原（耗ATP/NADPH）→ 再生RuBP', trap:'Calvin cycle is enzyme-catalysed → temperature-sensitive.' },
-  { id:'f40', deck:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after light is turned off?', zh:'關燈後卡爾文循環為何迅速停止？', a:'Photochemical reactions stop in darkness → **no more ATP and NADPH** are supplied → reduction of 3-C (GP) and regeneration of RuBP halt.', hook:'缺光反應供應的 ATP 與 NADPH', trap:'Never say "dark reaction only happens in the dark".' },
+  { id:'f39', deck:'Photo & Resp', q:'Outline the 3 stages of the Calvin cycle.', zh:'卡爾文循環 3 步驟', a:'1. **Carbon fixation**: CO₂ + **5-C compound** → two **3-C compounds**. 2. **Reduction**: 3-C compound reduced to **triose phosphate (3-C sugar)** using **ATP + NADPH**. 3. **Regeneration**: most triose phosphate regenerates the **5-C compound** using **ATP**; rest makes glucose/starch.', hook:'固碳（CO₂+5C→3C）→ 還原（耗ATP/NADPH）→ 再生5-C', trap:'Calvin cycle is enzyme-catalysed → temperature-sensitive.' },
+  { id:'f40', deck:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after light is turned off?', zh:'關燈後卡爾文循環為何迅速停止？', a:'Photochemical reactions stop in darkness → **no more ATP and NADPH** are supplied → reduction of the 3-C compound and regeneration of the 5-C compound halt.', hook:'缺光反應供應的 ATP 與 NADPH', trap:'Never say "dark reaction only happens in the dark".' },
   { id:'f41', deck:'Photo & Resp', q:'What happens to the limiting factor at the PLATEAU of a photosynthesis graph?', zh:'光合作用圖表平台段的限制因子', a:'At the plateau, the **X-axis factor is NO longer the limiting factor**; **another factor** (e.g. CO₂ concentration or temperature) becomes limiting.', hook:'平台 = X 軸不再限制，換別的因素限制。', trap:'Check if raising a second curve shifts the plateau up.' },
   { id:'f42', deck:'Photo & Resp', q:'Define the Compensation Point.', zh:'補償點定義', a:'The light intensity at which **rate of photosynthesis equals rate of respiration** → **net gas exchange (CO₂ uptake / O₂ release) is zero**.', hook:'光合速率 = 呼吸速率 → 淨氣體交換 = 0', trap:'Photosynthesis & respiration are BOTH still happening.' },
   { id:'f43', deck:'Photo & Resp', q:'Why is hydrogencarbonate indicator used in photosynthesis experiments?', zh:'碳酸氫鹽指示劑變色口訣', a:'Measures dissolved **CO₂**: **Yellow** (high CO₂, acidic — dark/respiration > photo), **Red** (normal), **Purple** (low CO₂, alkaline — bright/photo > respiration).', hook:'黄=高CO₂（暗）；紅=正常；紫=低CO₂（光）', trap:'Mnemonic: Yellow = Yuck (too much CO₂), Purple = Photosynthesis.' },
   { id:'f44', deck:'Photo & Resp', q:'State the exact sites of all 4 stages of aerobic respiration.', zh:'需氧呼吸 4 階段位置', a:'1. **Glycolysis**: **cytoplasm**. 2. **Link reaction**: **mitochondrial matrix**. 3. **Krebs cycle**: **mitochondrial matrix**. 4. **Oxidative phosphorylation (ETC)**: **inner mitochondrial membrane (cristae)**.', hook:'糖解=細胞質；連接+克雷布斯=基質；ETC=內膜褶皺', trap:'Spelling: mitochondrial **matrix** & **cristae**.' },
   { id:'f45', deck:'Photo & Resp', q:'What is the exact role of O₂ in aerobic respiration?', zh:'氧氣在需氧呼吸中的角色', a:'Acts as the **final electron acceptor** at the end of the **electron transport chain (ETC)** on the inner mitochondrial membrane, combining with **electrons and H⁺ to form water (H₂O)**.', hook:'最終電子受體 → 結 H⁺ 成水', trap:'O₂ is NOT used in glycolysis, link reaction, or Krebs cycle directly.' },
-  { id:'f46', deck:'Photo & Resp', q:'How does anaerobic respiration differ between human muscle and yeast?', zh:'肌肉 vs 酵母無氧呼吸分別', a:'**Muscle**: `Glucose → Lactic acid + 2 ATP` (**NO CO₂**). **Yeast / plant**: `Glucose → Ethanol + CO₂ + 2 ATP`. Both yield only **2 net ATP** (from glycolysis) and **regenerate NAD⁺**.', hook:'肌產乳酸無CO₂；酵母產乙醇+CO₂', trap:'Respiration RELEASES energy — never write "produces energy".' },
-  { id:'f47', deck:'Photo & Resp', q:'Which stage produces the MOST ATP, and which stages produce CO₂?', zh:'哪階段 ATP 最多？哪階段放 CO₂？', a:'**Most ATP**: **oxidative phosphorylation / ETC** (~32–34 ATP). **CO₂ released**: **link reaction** and **Krebs cycle** (NO CO₂ in glycolysis or ETC!).', hook:'ETC 出最多 ATP；Link+Krebs 放 CO₂', trap:'Glycolysis produces net 2 ATP, zero CO₂.' },
+  { id:'f46', deck:'Photo & Resp', q:'How does anaerobic respiration differ between human muscle and yeast?', zh:'肌肉 vs 酵母無氧呼吸分別', a:'**Muscle**: `Glucose → Lactic acid + small ATP` (**NO CO₂**). **Yeast / plant**: `Glucose → Ethanol + CO₂ + small ATP`. Both yield only **a small amount of ATP (net 2 ATP)** from glycolysis, allowing cells to release energy without O₂.', hook:'肌產乳酸無CO₂；酵母產乙醇+CO₂', trap:'Respiration RELEASES energy — never write "produces energy".' },
+  { id:'f47', deck:'Photo & Resp', q:'Which stage produces the MOST ATP, and which stages produce CO₂?', zh:'哪階段 ATP 最多？哪階段放 CO₂？', a:'**Most ATP**: **oxidative phosphorylation / ETC** (a large amount of ATP). **CO₂ released**: **link reaction** and **Krebs cycle** (NO CO₂ in glycolysis or ETC!).', hook:'ETC 出最多 ATP；Link+Krebs 放 CO₂', trap:'Glycolysis produces net 2 ATP, zero CO₂.' },
   { id:'f48', deck:'Photo & Resp', q:'How does a boiled seed control work in respiration heat experiments?', zh:'呼吸作用實驗用煮沸種子對照', a:'Boiling kills the seeds (and denatures enzymes) so **no respiration** occurs; **disinfectant** prevents **microbial respiration** from producing extra heat or CO₂.', hook:'消毒防微生物呼吸干擾結果。', trap:'Add "disinfectant kills microorganisms" — common 1-mark point.' },
   { id:'f49', deck:'Photo & Resp', q:'How are chloroplasts & mitochondria adapted structurally?', zh:'葉綠體與線粒體適應特徵', a:'**Chloroplast**: stacked **grana / thylakoids** (↑ SA for light absorption & pigments), stroma holds enzymes. **Mitochondrion**: folded inner membrane (**cristae**) increases **surface area** for ETC enzymes & ATP synthesis.', hook:'膜疊摺＝加大表面積排酵素/色素', trap:'Always link structure → larger SA → faster reaction rate.' },
   { id:'f50', deck:'Photo & Resp', q:'What is the word equation & biological role of ATP?', zh:'ATP 角色', a:'**Immediate energy carrier** (universal currency) of cells: `ATP ⇌ ADP + Pi + energy` (released upon hydrolysis to drive active transport, muscle contraction, protein synthesis).', hook:'即時能量貨幣（ATP 水解放能）', trap:'ATP stores small usable packets, NOT long-term storage (that\'s starch/glycogen/fat).' },
@@ -1180,7 +1200,7 @@ const FLASHCARDS = [
   { id:'f57', deck:'Coord & Immunity', q:'Explain synaptic transmission & why it is unidirectional.', zh:'突觸傳導與單向原因', a:'Impulse arrives → **vesicles release neurotransmitters by exocytosis** into **synaptic cleft** → diffuse across & bind **specific receptors on postsynaptic membrane** → new impulse triggered; enzymes break down transmitter. **Unidirectional**: vesicles only presynaptic; receptors only postsynaptic.', hook:'囊泡只在前膜，受體只在後膜 → 單向', trap:'Diffusion across cleft makes synapses slightly slower than axons.' },
   { id:'f58', deck:'Coord & Immunity', q:'Compare Nervous vs Hormonal coordination (4 features).', zh:'神經 vs 激素協調 4 項比較', a:'**Nervous**: electrical impulses + neurotransmitters, **fast**, **short-lived**, **localised** (via neurones). **Hormonal**: chemical hormones in **bloodstream**, **slower**, **longer-lasting**, **widespread**.', hook:'神經：快短局（電）；激素：慢長廣（血）', trap:'Use a side-by-side table or paired sentences ("whereas").' },
   { id:'f59', deck:'Coord & Immunity', q:'Compare roles of Cerebrum, Cerebellum, and Medulla oblongata.', zh:'大腦、小腦、延髓功能', a:'**Cerebrum**: voluntary actions, memory, intelligence, conscious perception. **Cerebellum**: muscular coordination & **balance/posture**. **Medulla oblongata**: involuntary actions (**heartbeat, breathing**, swallowing).', hook:'大腦思考意志；小腦平衡協調；延髓心跳呼吸', trap:'Reflex arcs involving limbs are coordinated by spinal cord, not cerebrum.' },
-  { id:'f60', deck:'Coord & Immunity', q:'How do insulin and glucagon regulate blood glucose?', zh:'胰島素與升糖素負回饋', a:'**High glucose**: pancreas **β cells → insulin** → liver/muscle uptake, **glucose → glycogen**, ↑ respiration. **Low glucose**: **α cells → glucagon** → liver **glycogen → glucose** released into blood.', hook:'高→β胰島素造肝糖；低→α升糖素拆肝糖', trap:'Glucagon acts on liver (not muscle for releasing free glucose into blood).' },
+  { id:'f60', deck:'Coord & Immunity', q:'How do insulin and glucagon regulate blood glucose?', zh:'胰島素與升糖素負回饋', a:'**High glucose**: **pancreas → insulin** → liver/muscle uptake, **glucose → glycogen**, ↑ respiration. **Low glucose**: **pancreas → glucagon** → liver **glycogen → glucose** released into blood.', hook:'高→胰島素造肝糖；低→升糖素拆肝糖', trap:'Glucagon acts on liver (not muscle for releasing free glucose into blood).' },
   { id:'f61', deck:'Coord & Immunity', q:'Compare Type 1 vs Type 2 diabetes.', zh:'一型 vs 二型糖尿病分別', a:'**Type 1**: pancreas fails to secrete **sufficient insulin** (treated with insulin injections). **Type 2**: body cells become **insensitive / resistant to insulin** (managed with diet/exercise/drugs).', hook:'1型缺胰島素；2型細胞對胰島素不敏感', trap:'Glucose appears in urine because excess exceeds PCT reabsorption capacity.' },
   { id:'f62', deck:'Coord & Immunity', q:'List 4 physical/chemical non-specific barriers in humans.', zh:'4 個非特異性物理/化學屏障', a:'Physical: **skin** (outer keratinised layer), **mucus & cilia** in trachea/bronchi. Chemical: **hydrochloric acid** in stomach, **lysozyme** in tears/saliva (breaks bacterial cell walls), **sebum**.', hook:'皮膚、纖毛黏液、胃酸、溶菌酶', trap:'Skin blood clotting also seals wounds against pathogens.' },
   { id:'f63', deck:'Coord & Immunity', q:'How do B lymphocytes & T lymphocytes cooperate in specific immunity?', zh:'B 與 T 淋巴細胞如何協作？', a:'**Antigen** binds receptors → **Helper T cells** activate B & killer T cells → **B cells** proliferate & differentiate into **plasma cells** (secrete **specific antibodies**) + **memory B cells**. **Killer T cells** bind & destroy **infected/cancer body cells**.', hook:'Helper T 啟動 → B 變漿細胞+記憶；Killer T 殺受感染細胞', trap:'Antibodies act on extracellular pathogens/toxins; killer T acts on infected cells.' },
@@ -1192,11 +1212,11 @@ const FLASHCARDS = [
   { id:'f67', deck:'Compulsory Core', q:'Write the exact 2-step template for a "Control set-up" question.', zh:'對照實驗滿分句式', a:'"Identical to the experimental set-up except that **[independent variable] is replaced/omitted** (e.g. **boiled and cooled enzyme** / sterile water), to show that **[dependent variable] is caused by [independent variable] alone**."', hook:'除自變項改為無效外其餘完全相同，證明結果只由自變項引起', trap:'Never just say "to make it a fair test"!' },
   { id:'f68', deck:'Compulsory Core', q:'Reliability vs Accuracy: how do you improve each?', zh:'可靠度 vs 準確度如何改善？', a:'**Reliability**: **repeat** the experiment and take the **mean** (reduces random errors / spots outliers). **Accuracy**: use **more precise apparatus**, calibrate, avoid parallax error, insulate against heat loss (reduces systematic errors).', hook:'重複求平均=Reliability；更精確儀器=Accuracy', trap:'Don\'t swap these two terms.' },
   { id:'f69', deck:'Compulsory Core', q:'Why do enzymes lose activity at HIGH temp vs LOW temp?', zh:'高溫 vs 低溫對酶的分別', a:'**High temp**: breaks bonds maintaining 3D shape of **active site** → **denatured (irreversible)**. **Low temp**: **low kinetic energy** → fewer effective collisions → **inactive (reversible, NOT denatured)**.', hook:'高溫=變性不可逆；低溫=動能低（可逆。）', trap:'Never say enzymes are "killed" (they are proteins, not living).' },
-  { id:'f70', deck:'Compulsory Core', q:'Compare Competitive vs Non-competitive enzyme inhibitors.', zh:'競爭性 vs 非競爭性抑制劑', a:'**Competitive**: similar shape to substrate, binds **active site** → **can be overcome** by increasing substrate concentration. **Non-competitive**: binds **other (allosteric) site**, alters active site shape → **cannot be overcome** by more substrate.', hook:'競爭搶位（加底物救到）；非競爭改形（加底物無用）', trap:'Link to Vmax vs Km conceptually (without going out of syllabus).' },
-  { id:'f71', deck:'Compulsory Core', q:'State 2 mechanisms in Meiosis producing genetic variation.', zh:'減數分裂 2 大遺傳變異來源', a:'1. **Crossing over** (Prophase I — exchange of DNA between non-sister chromatids of homologous chromosomes). 2. **Independent assortment** (Metaphase/Anaphase I — random arrangement & separation of homologous pairs). *(Plus random fertilisation afterwards!)*', hook:'互換（Crossing over）+ 獨立分配（Independent assortment）', trap:'Crossing over happens in Prophase I, NOT Mitosis.' },
+  { id:'f70', deck:'Compulsory Core', q:'How does substrate concentration affect the rate of an enzyme-catalysed reaction?', zh:'底物濃度如何影響酶促反應速率？', a:'At **low substrate concentration**, rate **increases proportionally** as more **active sites** are filled (more effective collisions). At **high substrate concentration**, rate **plateaus** because all **active sites are saturated/occupied** — **enzyme concentration** becomes limiting. *(Inhibitors reduce enzyme activity; no need to classify inhibitor types in HKDSE.)*', hook:'低濃度升（碰撞↑）；高濃度橫（活性部位飽和）', trap:'At plateau, adding more substrate does NOT raise the rate.' },
+  { id:'f71', deck:'Compulsory Core', q:'State 2 mechanisms in Meiosis producing genetic variation.', zh:'減數分裂 2 大遺傳變異來源', a:'1. **Crossing over** (**first meiotic division / Meiosis I** — exchange of DNA between non-sister chromatids of homologous chromosomes). 2. **Independent assortment** (**Meiosis I** — random arrangement & separation of homologous pairs). *(Plus random fertilisation afterwards!)*', hook:'互換（Crossing over）+ 獨立分配（Independent assortment）', trap:'Crossing over happens in Meiosis I, NOT Mitosis.' },
   { id:'f72', deck:'Compulsory Core', q:'State the 4-step Pedigree Deduction checklist.', zh:'遺傳圖譜 4 步標準推斷', a:'1. **Dominant/Recessive**: unaffected parents + affected child → **recessive**; affected parents + unaffected child → **dominant**. 2. **Test X-linked**: affected daughter + unaffected father **rules out X-linked recessive**; affected father + unaffected daughter **rules out X-linked dominant**. 3. Define **legend** (incl. X/Y if sex-linked). 4. Map genotypes.', hook:'先判顯隱 → 再用「父女」排除性聯 → 設代號 → 寫基因型', trap:'Always cite specific individual numbers (e.g. I-1, II-3).' },
   { id:'f73', deck:'Compulsory Core', q:'Compare Transcription vs Translation (site, template, molecules).', zh:'轉錄 vs 轉譯比較', a:'**Transcription (nucleus)**: DNA **template strand** → **mRNA** by **RNA polymerase** (`A↔U, C↔G`). **Translation (ribosome)**: mRNA **codons** match **tRNA anticodons** carrying specific **amino acids** → linked by **peptide bonds** into polypeptide.', hook:'轉錄核內造 mRNA；轉譯核糖體用 tRNA 駁胺基酸', trap:'RNA uses Uracil (U), NOT Thymine (T).' },
-  { id:'f74', deck:'Compulsory Core', q:'Why is a 1-base deletion usually worse than a 1-base substitution?', zh:'缺失 1 鹼基為何比替換嚴重？', a:'A 1-base deletion causes a **frameshift mutation**, altering **every downstream codon** from that point → completely different amino acid sequence / premature stop codon → non-functional protein.', hook:'缺失導致移碼突變（frameshift），後面全部錯位。', trap:'Substitution may be silent due to degenerate genetic code.' },
+  { id:'f74', deck:'Compulsory Core', q:'Why is a 1-base deletion usually worse than a 1-base substitution?', zh:'缺失 1 鹼基為何比替換嚴重？', a:'A 1-base deletion causes a **frameshift mutation**, altering **every downstream codon** from that point → completely different amino acid sequence / premature stop codon → non-functional protein.', hook:'缺失導致移碼突變（frameshift），後面全部錯位。', trap:'Substitution may be silent because more than one codon may code for the same amino acid.' },
   { id:'f75', deck:'Compulsory Core', q:'Contrast Arteries vs Veins (structure & blood flow mechanism).', zh:'動脈 vs 靜脈結構與血流', a:'**Arteries**: thick **muscular & elastic wall**, narrow lumen, **no valves** (high pressure; elastic recoil maintains flow). **Veins**: **thin wall**, wide lumen, **valves prevent backflow** (skeletal muscle contraction & breathing squeeze blood back).', hook:'動脈厚彈性高壓；靜脈薄大腔有瓣靠肌肉擠', trap:'Mention "elastic recoil" for arteries, NOT just "pumping".' },
   { id:'f76', deck:'Compulsory Core', q:'How does water rise to the top of tall trees (Transpiration Pull)?', zh:'蒸騰拉力運送水分機制', a:'Water evaporates from mesophyll cells → **lowers water potential** → creates **transpiration pull (tension)** pulling water column up **xylem** (hollow, dead, **lignified** tubes with no end walls), aided by **cohesion** (H-bonds between water molecules) and **adhesion** to xylem walls.', hook:'蒸發拉力 + 內聚力（cohesion）+ 附著力（adhesion）', trap:'Xylem is passive (no ATP needed); phloem translocation is active.' },
   { id:'f77', deck:'Compulsory Core', q:'Outline the 4 key bacterial groups in the Nitrogen Cycle.', zh:'氮循環 4 類細菌', a:'1. **Nitrogen-fixing** (`N₂ → NH₄⁺`, root nodules/soil). 2. **Decomposers / putrefying** (proteins → `NH₄⁺`). 3. **Nitrifying** (`NH₄⁺ → NO₂⁻ → NO₃⁻`, aerobic). 4. **Denitrifying** (`NO₃⁻ → N₂`, anaerobic/waterlogged soil).', hook:'固氮造銨、腐生轉銨、硝化好氧變硝酸、反硝化厭氧變氮氣', trap:'Waterlogged soil → less O₂ → favours denitrifying bacteria.' },
@@ -1224,10 +1244,10 @@ const EXTRA_FLASHCARDS = [
   { id:'f92', deck:'DSE EGG Skills', q:'Give the exact IV wording for (a) boiled vs fresh liver, and (b) with vs without enzyme X.', zh:'自變項（IV）精準寫法', a:'(a) **`the type of liver`** (distinct categories). (b) **`the presence of enzyme X`** (present vs absent).', hook:'唔同種類用 the type of；有無用 the presence of', trap:'Don\'t list raw values like "boiled liver and fresh liver" as the IV name.' },
   { id:'f93', deck:'DSE EGG Skills', q:'Distinguish "DV" vs "Method of measurement" in an iodine starch digestibility test.', zh:'間接 DV vs 量度方法', a:'**DV**: `digestibility of starchy food` (conceptual variable). **Method of measurement**: `intensity of blue-black colour in iodine test`.', hook:'概念變項 ≠ 顏色深淺量度指標', trap:'If DV is directly measurable (volume of juice), either is fine.' },
   { id:'f94', deck:'DSE EGG Skills', q:'Why add an equal volume of distilled water to a Control tube in an enzyme inhibitor experiment?', zh:'對照組加等量水嘅真正原因', a:'To keep the **total volume** constant, so that the **substrate / enzyme concentration** remains the same across all set-ups (ensuring a **fair test**).', hook:'等量水 → 總體積不變 → 濃度不變。', trap:'Don\'t just write "to make it a fair test" without naming volume & concentration.' },
-  { id:'f95', deck:'DSE EGG Skills', q:'What is a "Sham / Procedural control" (e.g. cut and glued stem) vs "Vehicle control" (cream without BPO)?', zh:'假手術對照 vs 空白基質對照', a:'**Sham control** proves the **cutting/surgical procedure itself has no effect**. **Vehicle / placebo control** (`cream without BPO`) isolates the active ingredient — never "no cream", which adds a second IV.', hook:'Sham 排除操作傷害；Vehicle 排除藥膏基質/心理效應', trap:'Both ensure difference in DV is due to IV only.' },
+  { id:'f95', deck:'DSE EGG Skills', q:'Why use (a) a cut-and-glued stem control, and (b) a cream-base-without-BPO control?', zh:'操作對照（切開再黏回）vs 無藥膏基質對照', a:'(a) **Control set-up (cut & glued stem)** proves the **cutting procedure itself has no effect** on the results. (b) **Control set-up (cream base without BPO)** isolates the active ingredient — never "no cream", which adds a second IV.', hook:'切開再黏回＝排除操作傷害；無BPO藥膏＝排除基質效應', trap:'Both ensure difference in DV is due to IV only.' },
   { id:'f96', deck:'DSE EGG Skills', q:'Why repeat trials, and how do you "confirm" results?', zh:'重複試驗 vs Confirm 結果', a:'Repeat trials to increase **reliability** by reducing **individual difference / random error** (NEVER write "human error"). To **confirm**, repeat the experiment **to check if a similar pattern of results is obtained**.', hook:'禁寫 human error；confirm 要寫 similar pattern of results', trap:'Also know: test strips giving only a range = **semi-quantitative**.' },
   { id:'f97', deck:'DSE EGG Skills', q:'Why does a heart valve open/close, vs what is its function?', zh:'心瓣開關原因 vs 功能', a:'**Function**: **prevent backflow of blood**. **Cause of opening/closing**: **pressure difference** across the two sides of the valve.', hook:'功能=防倒流；開關原因=壓力差。', trap:'Answering "prevent backflow" to a "why does it open" Q scores 0.' },
-  { id:'f98', deck:'DSE EGG Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling/oedema**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to kwashiorkor (low plasma proteins → higher blood ψ → less osmosis back).' },
+  { id:'f98', deck:'DSE EGG Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling/oedema**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to low plasma protein → higher blood ψ → less water returns by osmosis → oedema.' },
   { id:'f99', deck:'DSE EGG Skills', q:'How do you explain a "Disease / Defect" Q (DSE EGG 雜病題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
   { id:'f100', deck:'DSE EGG Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
   { id:'f101', deck:'DSE EGG Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
@@ -1254,12 +1274,12 @@ const MCQS = [
   { id:'m14', topic:'E3', q:'Why does reheating food NOT always prevent food poisoning caused by Staphylococcus aureus?', opts:['Bacteria turn into viruses when heated','S. aureus produces heat-stable pre-formed toxins causing intoxication','Boiling creates more glucose for bacteria','Antibiotics stop working in hot food'], ans:1, exp:'食物中毒（intoxication）由預先產生之耐熱毒素引起，翻熱可殺活菌但未必破壞毒素。' },
 
   // Photo & Resp (6)
-  { id:'m15', topic:'Photo & Resp', q:'Where does the O₂ gas released during photosynthesis come from directly?', opts:['Carbon dioxide fixation in the stroma','Photolysis of water on the thylakoid membrane','Breakdown of glucose in the cytoplasm','Reduction of GP to triose phosphate'], ans:1, exp:'氧氣源自光化學反應中「水之光解（photolysis of water）」：H₂O → H⁺ + e⁻ + O₂。' },
-  { id:'m16', topic:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after a plant is placed in complete darkness?', opts:['Rubisco is denatured in the dark','ATP and NADPH from photochemical reactions are no longer supplied','CO₂ cannot enter through stomata in the light','Water photolysis consumes all glucose'], ans:1, exp:'卡爾文循環雖不直接需光，但依賴光反應持續供應 ATP 和 NADPH。' },
+  { id:'m15', topic:'Photo & Resp', q:'Where does the O₂ gas released during photosynthesis come from directly?', opts:['Carbon dioxide fixation in the stroma','Photolysis of water on the thylakoid membrane','Breakdown of glucose in the cytoplasm','Reduction of 3-C compound to triose phosphate'], ans:1, exp:'氧氣源自光化學反應中「水之光解（photolysis of water）」：H₂O → H⁺ + e⁻ + O₂。' },
+  { id:'m16', topic:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after a plant is placed in complete darkness?', opts:['Enzymes in the Calvin cycle are denatured in the dark','ATP and NADPH from photochemical reactions are no longer supplied','CO₂ cannot enter through stomata in the light','Water photolysis consumes all glucose'], ans:1, exp:'卡爾文循環雖不直接需光，但依賴光反應持續供應 ATP 和 NADPH。' },
   { id:'m17', topic:'Photo & Resp', q:'On a graph of photosynthesis rate against temperature, at 35°C photosynthesis rate equals respiration rate. Which term applies?', opts:['It is the compensation point','It is the light saturation point','There is no net gas exchange (NOT called compensation point)','Temperature is no longer affecting enzymes'], ans:2, exp:'DSE EGG 超經典陷阱：Compensation point 只適用於 X 軸為 **light intensity**。溫度圖只可寫 no net gas exchange。' },
   { id:'m18', topic:'Photo & Resp', q:'Which stage of aerobic respiration releases CO₂?', opts:['Glycolysis and ETC','Link reaction and Krebs cycle','Glycolysis only','Oxidative phosphorylation on cristae'], ans:1, exp:'糖解作用與電子傳遞鏈均不釋放 CO₂；CO₂ 只於線粒體基質嘅 Link reaction 和 Krebs cycle 釋出。' },
   { id:'m19', topic:'Photo & Resp', q:'What is the exact role of oxygen in aerobic respiration?', opts:['Combines with glucose in glycolysis','Acts as the final electron acceptor at the ETC on the inner mitochondrial membrane, forming water','Carries electrons to the Calvin cycle','Converts pyruvate directly to lactic acid'], ans:1, exp:'O₂ 在線粒體內膜電子傳遞鏈末端作最終電子受體，結合 H⁺ 與 e⁻ 生成 H₂O。' },
-  { id:'m20', topic:'Photo & Resp', q:'Which correctly contrasts anaerobic respiration in human muscle vs yeast?', opts:['Muscle: lactic acid + CO₂; Yeast: ethanol only','Muscle: lactic acid (NO CO₂); Yeast: ethanol + CO₂','Both produce CO₂ and 38 ATP','Both occur inside the mitochondrial matrix'], ans:1, exp:'兩者均於細胞質行 glycolysis 淨產 2 ATP；人類肌肉產乳酸（無 CO₂。），酵母產乙醇 + CO₂。' },
+  { id:'m20', topic:'Photo & Resp', q:'Which correctly contrasts anaerobic respiration in human muscle vs yeast?', opts:['Muscle: lactic acid + CO₂; Yeast: ethanol only','Muscle: lactic acid (NO CO₂); Yeast: ethanol + CO₂','Both produce CO₂ and a large amount of ATP','Both occur inside the mitochondrial matrix'], ans:1, exp:'兩者均於細胞質行 glycolysis 淨產少量 ATP（2 ATP）；人類肌肉產乳酸（無 CO₂。），酵母產乙醇 + CO₂。' },
 
   // Coordination, Homeostasis & Immunity (6)
   { id:'m21', topic:'Coord & Immunity', q:'When focusing on a NEAR object, what happens in the human eye?', opts:['Ciliary muscles relax → suspensory ligaments tighten → lens thinner','Ciliary muscles contract → tension in suspensory ligaments decreases → lens becomes thicker / more convex','Suspensory ligaments contract → lens pushed flatter','Circular iris muscles relax → pupil dilates'], ans:1, exp:'看近物：睫狀肌收縮 → 懸韌帶張力下降（slacken，❌ 不可寫韌帶收縮）→ 晶狀體靠彈性變厚更凸。' },
@@ -1272,13 +1292,13 @@ const MCQS = [
   // Compulsory Core & Plants (5)
   { id:'m27', topic:'Core & Plants', q:'What happens to a red blood cell placed in a concentrated sucrose solution?', opts:['Becomes turgid','Undergoes plasmolysis and becomes flaccid','Loses water by osmosis and undergoes crenation (shrinks and wrinkles)','Bursts by haemolysis'], ans:2, exp:'紅血球無細胞壁：高滲失水皺縮（crenation）；低滲脹爆（haemolysis）。切忌寫 flaccid / plasmolysis。' },
   { id:'m28', topic:'Core & Plants', q:'Why does inhibiting root respiration also reduce water absorption by osmosis?', opts:['Osmosis directly consumes ATP','Less ATP → less active transport of minerals → less steep water potential gradient → less osmosis','Water stops evaporating from leaves immediately','Xylem walls collapse without ATP'], ans:1, exp:'DSE EGG 經典串連題：主動運輸礦物質減慢 → 根毛細胞內水勢冇咁低 → 水勢梯度變平緩 → 滲透吸水同步下降。' },
-  { id:'m29', topic:'Core & Plants', q:'An affected father and unaffected mother have an unaffected daughter. Which inheritance pattern is RULED OUT?', opts:['Autosomal dominant','Autosomal recessive','X-linked dominant','X-linked recessive'], ans:2, exp:'父必將唯一一條 X 傳畀所有女兒；若係 X-linked dominant，患病父嘅所有女兒必患病。有正常女兒即排除 X-linked dominant。' },
+  { id:'m29', topic:'Core & Plants', q:'An unaffected father and unaffected mother have an affected daughter. Which inheritance pattern is RULED OUT?', opts:['Autosomal recessive','Autosomal dominant','X-linked recessive','Codominance'], ans:2, exp:'患病女兒若屬 X-linked recessive（X^a X^a），必由父親繼承一條 X^a，即父親必患病，與「父親正常」矛盾。因此排除 X-linked recessive。' },
   { id:'m30', topic:'Core & Plants', q:'What is the primary function of the waxy cuticle on a leaf epidermis?', opts:['To allow sunlight to pass through','To reduce/prevent excess water loss by evaporation','To absorb CO₂ from the air','To store starch'], ans:1, exp:'DSE EGG 陷阱：Cuticle 功能係減少水分蒸發流失，切勿寫「透光」。' },
   { id:'m31', topic:'Core & Plants', q:'Why does waterlogged soil often cause nitrogen deficiency in crop plants?', opts:['Too much water promotes nitrogen-fixing bacteria','Anaerobic conditions favour denitrifying bacteria converting NO₃⁻ to N₂ gas','Nitrifying bacteria convert N₂ into proteins','Roots undergo haemolysis'], ans:1, exp:'水浸缺氧（anaerobic）有利反硝化細菌將有用嘅 NO₃⁻ 還原成 N₂ 氣體散失。' },
 
   // DSE EGG Skills: Data Analysis & Experiment (5)
   { id:'m32', topic:'DSE EGG Skills', q:'In an acne trial, initial count is 28.1 (Group A) and 44.2 (Group B). How must you compare BPO effectiveness?', opts:['Compare raw decrease directly','Compare percentage decrease because initial baselines differ','Ignore Group A completely','Calculate the average of 28.1 and 44.2'], ans:1, exp:'初始基數不同時嚴禁比較淨減量，必須計 percentage decrease 才公平。' },
-  { id:'m33', topic:'DSE EGG Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO (vehicle control)','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
+  { id:'m33', topic:'DSE EGG Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
   { id:'m34', topic:'DSE EGG Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
   { id:'m35', topic:'DSE EGG Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
   { id:'m36', topic:'DSE EGG Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' }
@@ -1291,7 +1311,7 @@ const STRUCTURED_QS = [
     q:'A runner sweats heavily during a marathon without drinking water. Explain how the kidneys restore blood water potential. (5 marks)',
     zh:'跑馬拉松大量出汗未飲水：解釋腎臟如何透過 ADH 負回饋調節血水勢。',
     hint:'Think: blood ψ → osmoreceptors/hypothalamus → pituitary/ADH → collecting duct permeability → osmosis & urine.',
-    model:'Blood water potential decreases and is detected by osmoreceptors in the hypothalamus. The hypothalamus stimulates the posterior pituitary gland to release more ADH into the bloodstream. ADH increases the permeability of the walls of the collecting ducts to water. Consequently, a greater proportion of water is reabsorbed back into the blood by osmosis, producing a smaller volume of more concentrated urine and raising blood water potential back to normal.',
+    model:'Blood water potential decreases and is detected by osmoreceptors in the hypothalamus. The hypothalamus stimulates the pituitary gland to release more ADH into the bloodstream. ADH increases the permeability of the walls of the collecting ducts to water. Consequently, a greater proportion of water is reabsorbed back into the blood by osmosis, producing a smaller volume of more concentrated urine and raising blood water potential back to normal.',
     keywords:[
       { label:'decreased water potential', alts:['water potential decreases','water potential drops','lower water potential','low water potential'] },
       { label:'hypothalamus / osmoreceptors', alts:['hypothalamus','osmoreceptor'] },
@@ -1318,25 +1338,25 @@ const STRUCTURED_QS = [
     q:'Explain how vigorous exercise leads to increased breathing rate and cardiac output. (5 marks)',
     zh:'解釋劇烈運動如何令呼吸速率及心輸出量上升。',
     hint:'CO₂ / pH → chemoreceptors → medulla oblongata → intercostal/diaphragm + sympathetic/SA node → cardiac output.',
-    model:'Higher rate of respiration in skeletal muscles releases more CO₂ into the blood, lowering blood pH. This is detected by chemoreceptors in the medulla oblongata and carotid/aortic bodies. The respiratory centre sends more frequent impulses to intercostal muscles and diaphragm to increase breathing rate and depth. Simultaneously, the cardiovascular centre sends more impulses via the sympathetic (accelerator) nerve to the SA node, increasing heart rate and stroke volume, thereby increasing cardiac output.',
+    model:'Higher rate of respiration in skeletal muscles releases more CO₂ into the blood, lowering blood pH. This is detected by chemoreceptors in the medulla oblongata and carotid/aortic bodies. The respiratory centre sends more frequent impulses to intercostal muscles and diaphragm to increase breathing rate and depth. Simultaneously, the cardiovascular centre sends more impulses via the sympathetic nerve to the SA node, increasing heart rate and stroke volume, thereby increasing cardiac output.',
     keywords:[
       { label:'CO₂ increases / blood pH decreases', alts:['co2','carbon dioxide','blood ph','ph decreases','ph drops','lower ph'] },
       { label:'chemoreceptors', alts:['chemoreceptor'] },
       { label:'medulla oblongata', alts:['medulla'] },
       { label:'intercostal muscles / diaphragm (rate & depth)', alts:['intercostal','diaphragm','breathing rate and depth','ventilation'] },
-      { label:'sympathetic nerve / SA node → cardiac output', alts:['sa node','pacemaker','sympathetic','accelerator nerve','cardiac output','heart rate'] }
+      { label:'sympathetic nerve / SA node → cardiac output', alts:['sa node','pacemaker','sympathetic','cardiac output','heart rate'] }
     ]
   },
   {
     id:'sq4', topic:'E1', marks:4,
     q:'Explain why a sharp rise in LH occurs just before Day 14 of the menstrual cycle, and state what happens next. (4 marks)',
     zh:'解釋第 14 日前為何出現 LH surge 及之後會發生什麼。',
-    hint:'Sustained high oestrogen → positive feedback → anterior pituitary → ovulation + corpus luteum.',
-    model:'Growing ovarian follicles secrete increasing amounts of oestrogen. When oestrogen reaches a sustained high level just before mid-cycle, it exerts positive feedback on the anterior pituitary gland. This triggers a sudden LH surge, which stimulates ovulation (release of the secondary oocyte) and converts the ruptured follicle into the corpus luteum.',
+    hint:'Sustained high oestrogen → positive feedback → pituitary gland → ovulation + corpus luteum.',
+    model:'Growing ovarian follicles secrete increasing amounts of oestrogen. When oestrogen reaches a sustained high level just before mid-cycle, it exerts positive feedback on the pituitary gland. This triggers a sudden LH surge, which stimulates ovulation (release of the secondary oocyte) and converts the ruptured follicle into the corpus luteum.',
     keywords:[
       { label:'sustained high oestrogen', alts:['high oestrogen','high estrogen','oestrogen','estrogen'] },
       { label:'positive feedback', alts:['positive feedback'] },
-      { label:'anterior pituitary → LH surge', alts:['anterior pituitary','pituitary','lh surge','sharp rise in lh','surge in lh'] },
+      { label:'pituitary gland → LH surge', alts:['pituitary','lh surge','sharp rise in lh','surge in lh'] },
       { label:'ovulation & corpus luteum', alts:['ovulation','corpus luteum'] }
     ]
   },
@@ -1360,7 +1380,7 @@ const STRUCTURED_QS = [
     q:'Describe the roles of microorganisms in secondary sewage treatment (activated sludge) and the anaerobic digester. (4 marks)',
     zh:'描述好氧活性污泥池與厭氧消化槽中微生物的作用。',
     hint:'Compressed air O₂ + aerobic bacteria + ↓ BOD vs NO O₂ + anaerobic + methane biogas.',
-    model:'In the activated sludge aeration tank, compressed air supplies oxygen for aerobic bacteria to oxidise organic matter into CO₂, water and mineral salts, greatly reducing the BOD of the effluent. In the airtight anaerobic digester (no oxygen), anaerobic bacteria including methanogens break down sludge to produce biogas (mainly methane CH₄ and CO₂), which can be used as fuel.',
+    model:'In the activated sludge aeration tank, compressed air supplies oxygen for aerobic bacteria to oxidise organic matter into CO₂, water and mineral salts, greatly reducing the BOD of the effluent. In the airtight anaerobic digester (no oxygen), anaerobic bacteria break down sludge to produce biogas (mainly methane CH₄ and CO₂), which can be used as fuel.',
     keywords:[
       { label:'aerobic bacteria / oxygen supplied', alts:['aerobic','compressed air','oxygen'] },
       { label:'organic matter → CO₂/H₂O + ↓ BOD', alts:['organic matter','organic waste','bod','biochemical oxygen demand'] },
@@ -1400,21 +1420,21 @@ const STRUCTURED_QS = [
     id:'sq9', topic:'Photo & Resp', marks:4,
     q:'Explain how photochemical reactions support the Calvin cycle in photosynthesis. (4 marks)',
     zh:'解釋光化學反應如何支援卡爾文循環。',
-    hint:'Thylakoid, photophosphorylation → ATP, photolysis of water → H⁺/e⁻ → NADPH → reduce 3-C GP + regenerate RuBP.',
-    model:'On the thylakoid membrane, chlorophyll absorbs light energy to synthesise ATP (photophosphorylation) and splits water by photolysis to release O₂, H⁺ and electrons, which reduce NADP to NADPH. In the stroma, the Calvin cycle uses ATP and NADPH to reduce 3-C compounds (GP) into triose phosphate (3-C sugar), and uses ATP to regenerate the 5-C compound (RuBP).',
+    hint:'Thylakoid, photophosphorylation → ATP, photolysis of water → H⁺/e⁻ → NADPH → reduce 3-C compound + regenerate 5-C compound.',
+    model:'On the thylakoid membrane, chlorophyll absorbs light energy to synthesise ATP (photophosphorylation) and splits water by photolysis to release O₂, H⁺ and electrons, which reduce NADP to NADPH. In the stroma, the Calvin cycle uses ATP and NADPH to reduce 3-C compounds into triose phosphate (3-C sugar), and uses ATP to regenerate the 5-C compound.',
     keywords:[
       { label:'thylakoid / chlorophyll absorbs light', alts:['thylakoid','grana','chlorophyll','light energy'] },
       { label:'photolysis of water', alts:['photolysis'] },
       { label:'ATP and NADPH', alts:['atp','nadph','reduced nadp'] },
-      { label:'reduce 3-C GP / regenerate RuBP', alts:['reduce','triose phosphate','rubp','5-c','3-c'] }
+      { label:'reduce 3-C / regenerate 5-C', alts:['reduce','triose phosphate','5-c','3-c'] }
     ]
   },
   {
     id:'sq10', topic:'Photo & Resp', marks:3,
     q:'Explain what happens in aerobic respiration if oxygen supply is cut off, including why ATP yield drops sharply. (3 marks)',
     zh:'缺氧時需氧呼吸發生什麼變化？為何 ATP 急跌？',
-    hint:'O₂ = final electron acceptor → ETC stops → Link/Krebs stop → only glycolysis (2 ATP).',
-    model:'Without oxygen acting as the final electron acceptor at the electron transport chain on the inner mitochondrial membrane, oxidative phosphorylation stops. Consequently, NADH and FADH₂ cannot be oxidised back, halting the link reaction and Krebs cycle. Only glycolysis continues in the cytoplasm, yielding only 2 net ATP per glucose instead of ~38 ATP.',
+    hint:'O₂ = final electron acceptor → ETC stops → Link/Krebs stop → only glycolysis (small amount / net 2 ATP).',
+    model:'Without oxygen acting as the final electron acceptor at the electron transport chain on the inner mitochondrial membrane, oxidative phosphorylation stops. Consequently, NADH cannot be oxidised back, halting the link reaction and Krebs cycle. Only glycolysis continues in the cytoplasm, yielding only a small amount of ATP (net 2 ATP) per glucose instead of a large amount of ATP.',
     keywords:[
       { label:'final electron acceptor', alts:['final electron acceptor','electron acceptor'] },
       { label:'ETC / link / Krebs stop', alts:['electron transport chain','etc','oxidative phosphorylation','krebs'] },
@@ -1529,10 +1549,10 @@ const STRUCTURED_QS = [
   },
   {
     id:'sq19', topic:'DSE EGG Skills', marks:3,
-    q:'In a plant stem ringing experiment, a sham control stem is cut and glued back together. Why is this control set-up needed? (3 marks)',
-    zh:'DSE EGG Exp 2：說明「切開再黏回」假手術對照（Sham control）的目的。',
+    q:'In a plant stem ringing experiment, a control stem is cut and glued back together. Why is this control set-up needed? (3 marks)',
+    zh:'DSE EGG Exp 2：說明「切開再黏回」對照實驗的目的。',
     hint:'Cutting procedure itself has NO effect → ensures DV difference is due to removal of vascular tissue ONLY.',
-    model:'This procedural (sham) control proves that the cutting and gluing procedure itself has no effect on the results. It ensures that any difference in growth or sugar transport in the experimental stems is due to the removal of the specific vascular tissue (phloem or xylem) alone.',
+    model:'This control set-up proves that the cutting and gluing procedure itself has no effect on the results. It ensures that any difference in growth or sugar transport in the experimental stems is due to the removal of the specific vascular tissue (phloem or xylem) alone.',
     keywords:[
       { label:'cutting procedure has no effect', alts:['procedure','cutting','no effect'] },
       { label:'due to removal of vascular tissue only', alts:['removal','vascular','phloem','xylem','only','alone'] },
@@ -1559,7 +1579,7 @@ const ESSAYS = [
     zh:'比較有絲分裂與減數分裂及生物學意義',
     paragraphs:[
       'Paragraph 1 — Overview & Sites: Define mitosis (1 division, somatic cells) vs meiosis (2 divisions, gonads/reproductive organs forming gametes).',
-      'Paragraph 2 — Key Differences (Chromosome Behaviour): Compare pairing of homologous chromosomes, crossing over (Prophase I), independent assortment (Metaphase/Anaphase I) in meiosis vs none in mitosis.',
+      'Paragraph 2 — Key Differences (Chromosome Behaviour): Compare pairing of homologous chromosomes, crossing over (Meiosis I), independent assortment (first meiotic division) in meiosis vs none in mitosis.',
       'Paragraph 3 — Daughter Cells & Significance: Mitosis yields 2 genetically identical diploid (2n) cells → growth, repair, asexual reproduction (stability). Meiosis yields 4 genetically different haploid (n) gametes → maintains chromosome number after fertilisation + genetic variation for natural selection.'
     ],
     connectors:['In contrast,','Whereas','Consequently,','This ensures that'],
@@ -1614,7 +1634,7 @@ const ESSAYS = [
     paragraphs:[
       'Paragraph 1 — Gas & Cardiovascular Control: ↑ muscle respiration → ↑ blood CO₂ → ↓ pH → chemoreceptors → medulla oblongata → ↑ breathing rate/depth (intercostal + diaphragm) & sympathetic nerve → SA node → ↑ HR × stroke volume = ↑ cardiac output.',
       'Paragraph 2 — Thermoregulation: Extra heat from respiration → hypothalamus detects warmer blood → vasodilation of skin arterioles (more blood to surface → radiation/conduction/convection) + sweating (evaporation absorbs latent heat of vaporisation).',
-      'Paragraph 3 — Osmoregulation & Glucose: Sweating lowers blood water potential → osmoreceptors/hypothalamus → pituitary releases MORE ADH → ↑ collecting duct wall permeability → more water reabsorbed by osmosis (concentrated urine). Falling blood glucose → α cells secrete glucagon → liver glycogen → glucose.'
+      'Paragraph 3 — Osmoregulation & Glucose: Sweating lowers blood water potential → osmoreceptors/hypothalamus → pituitary releases MORE ADH → ↑ collecting duct wall permeability → more water reabsorbed by osmosis (concentrated urine). Falling blood glucose → pancreas secretes glucagon → liver glycogen → glucose.'
     ],
     connectors:['Simultaneously,','To prevent overheating,','Meanwhile, water loss triggers..','Collectively, negative feedback..'],
     cmark:['Integrated 4 homeostatic loops cohesively','Used exact terms: arterioles, latent heat, collecting duct permeability, chemoreceptors','No "capillaries constrict" or "low O₂ main driver" errors','Explicit negative feedback conclusion']
@@ -1671,10 +1691,10 @@ const FEYNMAN = [
       { label:'Light needed on thylakoid membrane (photochemical)', alts:['thylakoid','grana','photochemical','light reaction'] },
       { label:'Photolysis of water produces H⁺/e⁻ (+ O₂)', alts:['photolysis','water split'] },
       { label:'Makes ATP and NADPH', alts:['atp','nadph','reduced nadp'] },
-      { label:'Calvin cycle in stroma needs ATP & NADPH to reduce 3-C GP', alts:['stroma','reduce','gp','3-c','triose'] },
-      { label:'ATP regenerates 5-C RuBP', alts:['rubp','regenerat'] }
+      { label:'Calvin cycle in stroma needs ATP & NADPH to reduce 3-C', alts:['stroma','reduce','3-c','triose'] },
+      { label:'ATP regenerates 5-C compound', alts:['5-c','regenerat'] }
     ],
-    model:'Photochemical reactions on the thylakoid membrane capture light energy to make ATP and split water (photolysis) to form NADPH (plus O₂). The Calvin cycle in the stroma depends on ATP and NADPH to reduce 3-C GP into triose phosphate (sugar) and on ATP to regenerate RuBP. In darkness, ATP and NADPH run out, so the Calvin cycle quickly halts.'
+    model:'Photochemical reactions on the thylakoid membrane capture light energy to make ATP and split water (photolysis) to form NADPH (plus O₂). The Calvin cycle in the stroma depends on ATP and NADPH to reduce the 3-C compound into triose phosphate (sugar) and on ATP to regenerate the 5-C compound. In darkness, ATP and NADPH run out, so the Calvin cycle quickly halts.'
   },
   {
     id:'fy3', title:'E1: ADH Negative Feedback After Sweating',
@@ -1683,11 +1703,11 @@ const FEYNMAN = [
     links:[
       { label:'Blood water potential drops', alts:['water potential'] },
       { label:'Osmoreceptors in hypothalamus detect drop', alts:['osmoreceptor','hypothalamus'] },
-      { label:'Posterior pituitary releases MORE ADH', alts:['pituitary','adh'] },
+      { label:'Pituitary gland releases MORE ADH', alts:['pituitary','adh'] },
       { label:'Collecting duct wall becomes MORE permeable to water', alts:['permeab','collecting duct'] },
       { label:'More water reabsorbed by osmosis → concentrated urine', alts:['osmosis','reabsorb','concentrated'] }
     ],
-    model:'Sweating lowers blood water potential. Osmoreceptors in the hypothalamus detect this and stimulate the posterior pituitary gland to secrete more ADH into the blood. ADH increases the permeability of the walls of the collecting ducts to water, so more water is reabsorbed back into the blood by osmosis, restoring blood water potential and producing a small volume of concentrated urine.'
+    model:'Sweating lowers blood water potential. Osmoreceptors in the hypothalamus detect this and stimulate the pituitary gland to secrete more ADH into the blood. ADH increases the permeability of the walls of the collecting ducts to water, so more water is reabsorbed back into the blood by osmosis, restoring blood water potential and producing a small volume of concentrated urine.'
   },
   {
     id:'fy4', title:'E1: Menstrual Cycle Positive & Negative Feedback',
@@ -1696,11 +1716,11 @@ const FEYNMAN = [
     links:[
       { label:'FSH stimulates follicle → secretes oestrogen', alts:['fsh','follicle','oestrogen','estrogen'] },
       { label:'Sustained HIGH oestrogen → POSITIVE feedback', alts:['positive feedback','high oestrogen','high estrogen'] },
-      { label:'Anterior pituitary triggers LH surge → ovulation', alts:['lh','surge','ovulat','pituitary'] },
+      { label:'Pituitary gland triggers LH surge → ovulation', alts:['lh','surge','ovulat','pituitary'] },
       { label:'Progesterone maintains lining & inhibits FSH/LH', alts:['progesterone','inhibit'] },
       { label:'Pills keep levels high → negative feedback blocks ovulation', alts:['pill','negative feedback','prevent ovulation','no ovulation'] }
     ],
-    model:'FSH drives follicle growth and oestrogen secretion. Before Day 14, sustained high oestrogen exerts positive feedback on the anterior pituitary, triggering an LH surge that causes ovulation and forms the corpus luteum. Progesterone then maintains the uterine lining and uses negative feedback to inhibit FSH/LH. Oral contraceptive pills mimic high oestrogen/progesterone continuously, inhibiting FSH/LH via negative feedback so no follicle matures and ovulation is prevented.'
+    model:'FSH drives follicle growth and oestrogen secretion. Before Day 14, sustained high oestrogen exerts positive feedback on the pituitary gland, triggering an LH surge that causes ovulation and forms the corpus luteum. Progesterone then maintains the uterine lining and uses negative feedback to inhibit FSH/LH. Oral contraceptive pills mimic high oestrogen/progesterone continuously, inhibiting FSH/LH via negative feedback so no follicle matures and ovulation is prevented.'
   },
   {
     id:'fy5', title:'Vaccination & Why Secondary Response Wins',
@@ -1726,7 +1746,7 @@ const FEYNMAN = [
       { label:'Anaerobic digester is airtight (NO O₂)', alts:['anaerobic','airtight','no oxygen'] },
       { label:'Produces biogas (methane CH₄) + digested sludge', alts:['methane','ch4','biogas'] }
     ],
-    model:'In secondary treatment (activated sludge), compressed air supplies oxygen so aerobic bacteria oxidise dissolved organic waste into CO₂, water and mineral salts, drastically lowering BOD so the discharged effluent won\'t suffocate aquatic life. Settled sludge is then pumped to an airtight anaerobic digester (zero O₂), where anaerobic bacteria and methanogens break it down into methane biogas (fuel) and stabilised, reduced-volume sludge.'
+    model:'In secondary treatment (activated sludge), compressed air supplies oxygen so aerobic bacteria oxidise dissolved organic waste into CO₂, water and mineral salts, drastically lowering BOD so the discharged effluent won\'t suffocate aquatic life. Settled sludge is then pumped to an airtight anaerobic digester (zero O₂), where anaerobic bacteria break it down into methane biogas (fuel) and stabilised, reduced-volume sludge.'
   }
 ];
 
