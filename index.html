@@ -198,6 +198,26 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 .video-list a{color:var(--c-pri);font-weight:600;text-decoration:none;text-underline-offset:3px}
 .video-list a:hover{text-decoration:underline}
 .empty-box{text-align:center;padding:40px 16px}
+/* Mobile Pop-Out Bottom Sheet Picker (hidden on desktop) */
+.mobile-picker-trigger{display:none;width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--bg-card);color:var(--fg);box-shadow:var(--shadow-card);align-items:center;justify-content:space-between;gap:12px;text-align:left;cursor:pointer;font-family:var(--font-ui);transition:border-color 150ms ease,transform 120ms ease}
+.mobile-picker-trigger:active{transform:scale(0.99)}
+.mp-meta{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.mp-label{font-size:0.6875rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--c-pri);line-height:1.2}
+.mp-value{font-size:0.9375rem;font-weight:600;color:var(--fg);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-chev{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:var(--bg-soft);color:var(--fg-muted);font-size:0.875rem;flex-shrink:0}
+.picker-backdrop{position:fixed;inset:0;z-index:85;background:rgba(17,23,20,0.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.picker-sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--bg-card);border-top:1px solid var(--bd);border-radius:22px 22px 0 0;box-shadow:0 -12px 36px rgba(0,0,0,0.22);max-height:76vh;display:flex;flex-direction:column;padding:8px 14px calc(16px + env(safe-area-inset-bottom));animation:sheetUp 200ms cubic-bezier(0.22,1,0.36,1)}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.picker-handle{width:38px;height:4px;border-radius:999px;background:var(--bd-strong);margin:2px auto 10px;flex-shrink:0}
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 10px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.picker-title{font-size:1rem;font-weight:700;color:var(--fg)}
+.picker-list{overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:8px;border:1px solid var(--bd);border-radius:14px;background:var(--bg-page);display:flex;flex-direction:column}
+.picker-item{width:100%;min-height:48px;padding:12px 14px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--fg);font-family:var(--font-ui);font-size:0.9375rem;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;line-height:1.35}
+.picker-item:last-child{border-bottom:0}
+.picker-item:active{background:var(--bg-soft)}
+.picker-item-active{background:color-mix(in srgb,var(--c-pri) 14%,var(--bg-card));color:var(--c-pri);font-weight:700}
+.picker-item-label{flex:1;min-width:0}
+.picker-check{font-weight:700;color:var(--c-pri);flex-shrink:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
@@ -213,25 +233,34 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .tab-count{display:none}
   .app-title{font-size:1.3125rem}
   .panel-card{padding:16px}
-  /* Mobile Vertical Option Lists (iOS Inset Grouped Style — zero horizontal pill scrolling) */
-  .selector-rail{display:flex;flex-direction:column;gap:0;overflow:hidden;background:var(--bg-card);border:1px solid var(--bd);border-radius:14px;padding:0;box-shadow:var(--shadow-card)}
-  .selector-rail .pill-btn{width:100%;min-height:44px;padding:11px 14px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--fg);text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:0.9375rem}
-  .selector-rail .pill-btn:last-child{border-bottom:0}
-  .selector-rail .pill-btn.pill-active{background:color-mix(in srgb,var(--c-pri) 14%,var(--bg-card));color:var(--c-pri);font-weight:700}
-  .selector-rail .pill-btn.pill-active::after{content:"✓";margin-left:auto;font-weight:700;flex-shrink:0}
-  .seg-track{display:flex;flex-direction:column;width:100%;padding:0;gap:0;background:var(--bg-card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-card)}
-  .seg-btn{width:100%;text-align:left;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;font-size:0.9375rem;min-height:44px;border-radius:0;border-bottom:1px solid var(--bd);color:var(--fg)}
-  .seg-btn:last-child{border-bottom:0}
-  .seg-btn.seg-active{background:color-mix(in srgb,var(--c-pri) 14%,var(--bg-card));color:var(--c-pri);box-shadow:none}
-  .seg-btn.seg-active::after{content:"✓";font-weight:700}
-  .wb-nav-row{flex-direction:column;align-items:stretch;gap:10px}
-  .pill-row{flex-direction:column;align-items:stretch;gap:0;border-radius:12px;border:1px solid var(--bd);overflow:hidden;background:var(--bg-page)}
-  .step-pill{width:100%;min-height:44px;padding:10px 12px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--fg);font-size:0.9375rem}
-  .step-pill:last-child{border-bottom:0}
-  .step-pill.pill-active{background:var(--c-pri);color:var(--c-pri-fg)}
-  .fc-toolbar{flex-direction:column;align-items:stretch;gap:8px}
-  .btn-row{flex-direction:column;align-items:stretch;gap:6px}
-  .btn-row .btn-primary,.btn-row .btn-ghost,.btn-row .btn-ok,.btn-row .btn-warn{width:100%;justify-content:center}
+  /* Mobile Pop-Out Topic Picker replaces expanded chip rails */
+  .selector-rail{display:none!important}
+  .mobile-picker-trigger{display:flex}
+  /* Ergonomic Past-Paper Drill horizontal 3-col Segmented Control */
+  .seg-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding:4px;gap:4px;background:var(--bg-soft);border-radius:12px;border:1px solid var(--bd)}
+  .seg-btn{width:100%;justify-content:center;text-align:center;padding:6px 4px;font-size:0.78rem;line-height:1.2;min-height:42px;border-radius:9px;border:0;color:var(--fg-muted)}
+  .seg-btn.seg-active{background:var(--bg-card);color:var(--fg);box-shadow:var(--shadow-card)}
+  /* Ergonomic Whiteboard Nav: Prev | Next side-by-side + 2-col step chips */
+  .wb-nav-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+  #wb-prev{grid-column:1;grid-row:1;width:100%;min-height:44px}
+  #wb-next{grid-column:2;grid-row:1;width:100%;min-height:44px}
+  #wb-step-pills{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:100%}
+  .step-pill{width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg-soft);color:var(--fg-muted);font-size:0.8125rem;justify-content:flex-start}
+  .step-pill.pill-active{background:var(--c-pri);color:var(--c-pri-fg);border-color:var(--c-pri)}
+  /* Ergonomic Flashcards Toolbar (4-col row) & Thumb Rating Dock (2-row) */
+  .kbd-hint{display:none}
+  .fc-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .fc-toolbar .badge{align-self:flex-start}
+  .fc-toolbar .btn-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+  .fc-toolbar .btn-compact{min-height:38px;padding:6px 4px;font-size:0.8125rem;width:100%;justify-content:center}
+  .fc-rate-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .fc-rate-row .btn-ghost{grid-column:1/-1;grid-row:1;min-height:44px;width:100%}
+  .fc-rate-row .btn-warn{grid-column:1;grid-row:2;min-height:48px;width:100%}
+  .fc-rate-row .btn-ok{grid-column:2;grid-row:2;min-height:48px;width:100%}
+  /* Ergonomic SQ / Feynman action button grid */
+  .item-card .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .item-card .btn-row .btn-primary{grid-column:1/-1;width:100%}
+  .item-card .btn-row .btn-ghost{width:100%;min-height:42px;padding:6px 8px;font-size:0.875rem}
   .table-wrap{overflow-x:visible}
   .trap-table{min-width:0;display:block}
   .trap-table thead{display:none}
@@ -240,7 +269,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .trap-table td{border:0;padding:0;display:block}
   .fc-card{padding:20px 18px;min-height:240px}
   .fc-front-q{font-size:1.1875rem}
-  .fc-notes-grid,.fc-rate-row,.grid-2{grid-template-columns:1fr}
+  .fc-notes-grid,.grid-2{grid-template-columns:1fr}
   .bio-search{max-width:none}
   .svg-wrap svg{min-width:520px}
   .svg-scroll-hint{display:block}
@@ -400,6 +429,15 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       </div>
     </section>
   </main>
+  <div id="picker-backdrop" class="picker-backdrop hidden" onclick="closePickerSheet()" aria-hidden="true"></div>
+  <div id="picker-sheet" class="picker-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title">
+    <div class="picker-handle" aria-hidden="true"></div>
+    <div class="picker-head">
+      <strong id="picker-sheet-title" class="picker-title">Select Topic</strong>
+      <button type="button" class="btn-ghost btn-compact" onclick="closePickerSheet()">Done</button>
+    </div>
+    <div id="picker-sheet-list" class="picker-list"></div>
+  </div>
 </div>
 
 <script>
@@ -1969,6 +2007,7 @@ function renderWb() {
   document.getElementById('wb-step-desc').textContent = stepObj.desc;
   document.getElementById('wb-step-zh').textContent = stepObj.zh;
   document.getElementById('wb-step-callout').textContent = stepObj.callout;
+  syncMobilePicker('wb-selector', 'Whiteboard Topic');
 }
 function selectWb(idx) { activeWbIdx = idx; activeWbStep = 1; renderWb(); }
 function setWbStep(s) {
@@ -2046,6 +2085,7 @@ function renderFc() {
     else if (d !== 'ALL') count = ALL_FLASHCARDS.filter(c => c.deck === d).length;
     return '<button type="button" class="pill-btn ' + (d === activeDeck ? 'pill-active' : '') + '" onclick="selectDeck(\'' + d.replace(/'/g,"\\'") + '\')">' + escHtml(d) + ' (' + count + ')</button>';
   }).join('');
+  syncMobilePicker('fc-decks', 'Flashcard Deck');
 
   const cardBox = document.getElementById('fc-stage');
   if (!fcQueue.length) {
@@ -2103,6 +2143,7 @@ function renderMcqs() {
   document.getElementById('mcq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="activeMcqTopic=\'' + t + '\';renderMcqs()">' + escHtml(t) + '</button>'
   ).join('');
+  syncMobilePicker('mcq-filters', 'MCQ Topic');
   const list = activeMcqTopic === 'ALL' ? MCQS : MCQS.filter(m => m.topic === activeMcqTopic);
   document.getElementById('mcq-list').innerHTML = list.map((m, idx) => {
     const picked = state.mcqAns[m.id];
@@ -2138,6 +2179,7 @@ function renderSqs() {
   document.getElementById('sq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeSqTopic ? 'pill-active' : '') + '" onclick="activeSqTopic=\'' + t + '\';renderSqs()">' + escHtml(t) + '</button>'
   ).join('');
+  syncMobilePicker('sq-filters', 'SQ Topic');
   const list = activeSqTopic === 'ALL' ? STRUCTURED_QS : STRUCTURED_QS.filter(s => s.topic === activeSqTopic);
   document.getElementById('sq-list').innerHTML = list.map((sq, idx) => {
     const saved = state.sqScores[sq.id];
@@ -2210,6 +2252,7 @@ function renderTrapsTab() {
   document.getElementById('trap-filters').innerHTML = cats.map(c =>
     '<button type="button" class="pill-btn ' + (c === activeTrapCat ? 'pill-active' : '') + '" onclick="activeTrapCat=\'' + c + '\';renderTrapsTab()">' + escHtml(c) + '</button>'
   ).join('');
+  syncMobilePicker('trap-filters', 'Trap Category');
   const q = trapSearch.trim().toLowerCase();
   const list = TRAPS.filter(t => {
     const catOk = activeTrapCat === 'ALL' || t.cat === activeTrapCat;
@@ -2230,6 +2273,7 @@ function renderFeynman() {
   document.getElementById('fy-selector').innerHTML = FEYNMAN.map((f, i) =>
     '<button type="button" class="pill-btn ' + (i === activeFyIdx ? 'pill-active' : '') + '" onclick="activeFyIdx=' + i + ';renderFeynman()">' + escHtml((i + 1) + '. ' + f.title) + '</button>'
   ).join('');
+  syncMobilePicker('fy-selector', 'Feynman Topic');
   const fy = FEYNMAN[activeFyIdx];
   document.getElementById('fy-title').textContent = fy.title;
   document.getElementById('fy-zh').textContent = fy.zh;
@@ -2276,8 +2320,78 @@ function renderFyChecklist(fy, saved) {
     '<div class="model-box"><strong>Expert Model:</strong> ' + escHtml(fy.model) + '</div>';
 }
 
-// Keyboard shortcuts for Flashcards
+// Mobile Pop-Out Bottom Sheet Picker
+let activePickerRail = null;
+function syncMobilePicker(railId, label) {
+  const rail = document.getElementById(railId);
+  if (!rail) return;
+  const btns = Array.from(rail.querySelectorAll('button'));
+  if (!btns.length) return;
+  const activeBtn = btns.find(b => b.classList.contains('pill-active')) || btns[0];
+  const valText = (activeBtn.textContent || '').trim().replace(/\s+/g, ' ');
+  let trigger = document.getElementById('mp-' + railId);
+  if (!trigger) {
+    trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.id = 'mp-' + railId;
+    trigger.className = 'mobile-picker-trigger';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', () => openPickerSheet(railId, label));
+    rail.parentNode.insertBefore(trigger, rail);
+  }
+  trigger.innerHTML =
+    '<span class="mp-meta"><span class="mp-label">' + escHtml(label) + '</span>' +
+    '<span class="mp-value">' + escHtml(valText) + '</span></span>' +
+    '<span class="mp-chev" aria-hidden="true">▾</span>';
+}
+function openPickerSheet(railId, label) {
+  const rail = document.getElementById(railId);
+  const sheet = document.getElementById('picker-sheet');
+  const backdrop = document.getElementById('picker-backdrop');
+  const list = document.getElementById('picker-sheet-list');
+  const titleEl = document.getElementById('picker-sheet-title');
+  if (!rail || !sheet || !backdrop || !list) return;
+  activePickerRail = railId;
+  if (titleEl) titleEl.textContent = label || 'Select Topic';
+  const btns = Array.from(rail.querySelectorAll('button'));
+  list.innerHTML = '';
+  btns.forEach(origBtn => {
+    const isActive = origBtn.classList.contains('pill-active');
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'picker-item' + (isActive ? ' picker-item-active' : '');
+    const lbl = document.createElement('span');
+    lbl.className = 'picker-item-label';
+    lbl.textContent = (origBtn.textContent || '').trim().replace(/\s+/g, ' ');
+    row.appendChild(lbl);
+    if (isActive) {
+      const ck = document.createElement('span');
+      ck.className = 'picker-check';
+      ck.textContent = '✓';
+      row.appendChild(ck);
+    }
+    row.addEventListener('click', () => {
+      origBtn.click();
+      closePickerSheet();
+    });
+    list.appendChild(row);
+  });
+  backdrop.classList.remove('hidden');
+  sheet.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closePickerSheet() {
+  const sheet = document.getElementById('picker-sheet');
+  const backdrop = document.getElementById('picker-backdrop');
+  if (sheet) sheet.classList.add('hidden');
+  if (backdrop) backdrop.classList.add('hidden');
+  document.body.style.overflow = '';
+  activePickerRail = null;
+}
+
+// Keyboard shortcuts for Flashcards & Picker Sheet
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && activePickerRail) { closePickerSheet(); return; }
   if (activeTab !== 'fc') return;
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
   if (tag === 'input' || tag === 'textarea') return;
