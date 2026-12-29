@@ -347,14 +347,14 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     </div>
     <div class="nav-telemetry-row">
       <nav class="tab-strip" aria-label="Revision sections">
-        <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Whiteboards</span> <span class="tab-count">8</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span>Flashcards</span> <span class="tab-count">102</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Whiteboards</span> <span class="tab-count">12</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span>Flashcards</span> <span class="tab-count">122</span></button>
         <button type="button" class="tab-btn" data-tab-btn="drill" onclick="switchTab('drill')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg><span>Past-Paper Drill</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span>Exam Traps</span> <span class="tab-count">25</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feynman</span> <span class="tab-count">6</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span>Exam Traps</span> <span class="tab-count">30</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feynman</span> <span class="tab-count">9</span></button>
       </nav>
       <div class="telemetry-strip" aria-label="Progress summary">
-        <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 102</strong></span>
+        <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 122</strong></span>
         <span class="tel-dot" aria-hidden="true">·</span>
         <span class="tel-item">Review <strong id="stat-review" class="mono">0</strong></span>
         <span class="tel-dot" aria-hidden="true">·</span>
@@ -400,7 +400,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div id="fc-decks" class="selector-rail"></div>
       <div class="fc-workspace">
         <div class="fc-toolbar">
-          <span id="fc-pos" class="badge mono">1 / 102</span>
+          <span id="fc-pos" class="badge mono">1 / 122</span>
           <div class="btn-row">
             <button type="button" class="btn-ghost btn-compact" onclick="prevFc()">Prev</button>
             <button type="button" class="btn-ghost btn-compact" onclick="rebuildFcQueue(true)">Shuffle</button>
@@ -420,8 +420,8 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     <!-- TAB 3: PAST-PAPER DRILL -->
     <section data-tab-panel="drill" class="section-stack hidden">
       <div class="seg-track" role="tablist" aria-label="Drill format">
-        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">MCQs (36)</button>
-        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (20)</button>
+        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">MCQs (44)</button>
+        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (26)</button>
         <button type="button" class="seg-btn" data-drill-btn="essay" onclick="switchDrillSub('essay')">Paper 1B Essays (6)</button>
       </div>
       <div id="drill-mcq-pane" class="section-stack">
@@ -448,7 +448,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div class="panel-card item-card">
         <div class="wb-head">
           <div>
-            <h2 class="section-title">Top 25 HKEAA Exam Traps</h2>
+            <h2 class="section-title">Top 30 HKEAA Exam Traps</h2>
             <p class="muted">Compare common deductions against exact marking scheme phrasing.</p>
           </div>
           <input id="trap-search" type="search" class="bio-search" placeholder="Search traps (ADH, mucus, cuticle)..." />
@@ -1222,6 +1222,316 @@ const WHITEBOARDS = [
         <text x="697" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706">(Methane CH₄)</text>
       </g>
     </svg>`
+  },
+  {
+    id: 'wb-genetics',
+    tag: 'Paper 1 Core',
+    title: 'Molecular Genetics: Transcription, Translation & Mutation',
+    subtitle: 'DNA → mRNA（細胞核）→ 多肽鏈（核糖體）＋ 鹼基替換 vs 移碼突變',
+    rule: '**Transcription** (nucleus): DNA template → **mRNA** (`A↔U, C↔G`). **Translation** (ribosome): **codon–anticodon** matches **tRNA** → **amino acid sequence**.',
+    steps: [
+      {
+        label: '1. Transcription',
+        title: 'Transcription in the Nucleus',
+        desc: 'DNA double helix **unwinds** locally; one strand acts as the **template strand** (1)\n**RNA polymerase** links free RNA nucleotides by **complementary base pairing** (`A→U, T→A, C↔G`) (1)\nForms single-stranded **mRNA**, which leaves the nucleus via **nuclear pores** (1)',
+        zh: '核內解旋 → 模板鏈配對造 mRNA（A配U）→ 經核孔出細胞質',
+        callout: 'Trap: RNA contains **Uracil (U)**, NOT Thymine (T).'
+      },
+      {
+        label: '2. Translation',
+        title: 'Translation at the Ribosome',
+        desc: 'mRNA binds to a **ribosome**; **tRNA** carries a specific **amino acid** (1)\n**Anticodon** on tRNA pairs complementarily with **codon** (triplet of 3 bases) on mRNA (1)\nAmino acids join by **peptide bonds** into a **polypeptide**, folding into a specific 3D **protein** (1)',
+        zh: '核糖體讀 mRNA 密碼子 → tRNA 反密碼子帶胺基酸 → 肽鍵成多肽',
+        callout: 'Key: **Base sequence** of DNA determines **amino acid sequence** of protein.'
+      },
+      {
+        label: '3. Genetic Code',
+        title: 'Nature of the Genetic Code',
+        desc: '**Triplet code**: 3 consecutive bases (**codon**) code for 1 amino acid (1)\n**Degenerate**: more than one codon can code for the **same amino acid** (1)\n**Non-overlapping** and **universal** across almost all organisms (1)',
+        zh: '三聯體密碼、簡併性（多組密碼可對應同一胺基酸）、不重疊、通用',
+        callout: 'Link: Degeneracy explains why some **base substitutions** are silent.'
+      },
+      {
+        label: '4. Gene Mutation',
+        title: 'Substitution vs Deletion / Insertion (Frameshift)',
+        desc: '**Substitution**: changes 1 base → alters at most **1 codon / 1 amino acid** (may even be silent) (1)\n**Deletion / Insertion** (not a multiple of 3): shifts reading frame (**frameshift**) → alters **all downstream codons** (1)\nLeads to a completely different **amino acid sequence** → **non-functional protein** (1)',
+        zh: '替換最多改 1 個胺基酸；缺失／插入引起移碼，後面全部錯位',
+        callout: 'Exam classic: Explain why **deletion** is usually more harmful than **substitution**.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-gen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
+        </marker>
+      </defs>
+      <g data-step="1">
+        <rect x="20" y="20" width="235" height="170" rx="14" fill="rgba(59,130,246,0.10)" stroke="#2563eb" stroke-width="2"/>
+        <text x="137" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">1. Transcription (Nucleus)</text>
+        <text x="137" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">DNA template: 3'-TAC GGA-5'</text>
+        <text x="137" y="96" text-anchor="middle" font-size="12" fill="#2563eb">↓ RNA polymerase (A↔U, C↔G)</text>
+        <rect x="42" y="108" width="190" height="32" rx="8" fill="rgba(16,185,129,0.16)" stroke="#059669" stroke-width="1.5"/>
+        <text x="137" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">mRNA: 5'-AUG CCU-3'</text>
+        <text x="137" y="168" text-anchor="middle" font-size="12" fill="currentColor">Exits via nuclear pore</text>
+      </g>
+      <line x1="255" y1="105" x2="285" y2="105" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-gen)"/>
+      <g data-step="2">
+        <rect x="290" y="20" width="245" height="170" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="412" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">2. Translation (Ribosome)</text>
+        <text x="412" y="74" text-anchor="middle" font-size="12" fill="currentColor">tRNA anticodon (UAC, GGA)</text>
+        <text x="412" y="96" text-anchor="middle" font-size="12" fill="#059669">↕ pairs with mRNA codon</text>
+        <rect x="315" y="108" width="195" height="34" rx="8" fill="rgba(245,158,11,0.16)" stroke="#d97706" stroke-width="1.5"/>
+        <text x="412" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">AA₁ — AA₂ — AA₃ (Polypeptide)</text>
+        <text x="412" y="168" text-anchor="middle" font-size="12" fill="currentColor">Peptide bonds → 3D protein</text>
+      </g>
+      <line x1="535" y1="105" x2="565" y2="105" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-gen)"/>
+      <g data-step="3">
+        <rect x="570" y="20" width="210" height="170" rx="14" fill="rgba(139,92,246,0.10)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="675" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">3. Genetic Code</text>
+        <text x="675" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">• Triplet (3 bases = 1 AA)</text>
+        <text x="675" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">• Degenerate (&gt;1 codon/AA)</text>
+        <text x="675" y="136" text-anchor="middle" font-size="12" fill="currentColor">• Non-overlapping</text>
+        <text x="675" y="164" text-anchor="middle" font-size="12" fill="currentColor">• Universal</text>
+      </g>
+      <g data-step="4">
+        <rect x="20" y="212" width="760" height="90" rx="14" fill="rgba(239,68,68,0.09)" stroke="#dc2626" stroke-width="2"/>
+        <text x="400" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4. Gene Mutation Impact</text>
+        <text x="205" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Substitution: changes ≤ 1 codon</text>
+        <text x="205" y="286" text-anchor="middle" font-size="12" fill="currentColor">(may code same AA → silent)</text>
+        <line x1="400" y1="248" x2="400" y2="292" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+        <text x="595" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Deletion / Insertion: Frameshift</text>
+        <text x="595" y="286" text-anchor="middle" font-size="12" fill="currentColor">Alters ALL downstream codons → non-functional</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-plant-transport',
+    tag: 'Paper 1 Core',
+    title: 'Transpiration, Plant Transport & Support',
+    subtitle: '根毛滲透吸水 → 木質部蒸騰拉力 → 韌皮部輸糖 ＋ 草本 vs 木本支持',
+    rule: 'Water **evaporates** from mesophyll → water vapour **diffuses** out stomata → creates **transpiration pull** drawing water up **xylem**.',
+    steps: [
+      {
+        label: '1. Root Absorption',
+        title: 'Water & Mineral Uptake by Root Hair Cells',
+        desc: '**Minerals** absorbed by **active transport** (uses **ATP** from respiration) → lowers **water potential** of root hair cell sap (1)\nSoil water has **higher water potential** → **net water enters by osmosis** (1)\nAdaptations: long projection (**↑ surface area**), thin cell wall, **no cuticle** (1)',
+        zh: '主動運輸吸礦物質 → 根毛水勢低 → 滲透吸水（無角質層）',
+        callout: 'Link: Inhibiting root respiration stops active transport → slows osmosis too.'
+      },
+      {
+        label: '2. Transpiration Pull',
+        title: 'Evaporation, Diffusion & Xylem Ascent',
+        desc: 'Water **evaporates** from the **thin water film** on spongy mesophyll cells into **air spaces** (1)\nWater vapour **diffuses** out through **stomata** down a concentration gradient (1)\nLowers mesophyll **water potential** → creates **transpiration pull** drawing a continuous water column up **xylem** (aided by **cohesion**) (1)',
+        zh: '葉肉水膜蒸發 → 水汽經氣孔擴散 → 蒸騰拉力＋內聚力拉水入木質部',
+        callout: 'Trap: Water **evaporates** inside leaf, then vapour **diffuses** through stomata.'
+      },
+      {
+        label: '3. Environmental Factors',
+        title: '4 Factors Affecting Transpiration Rate',
+        desc: '**↑ Light intensity**: stomata open wider → ↑ transpiration (1)\n**↑ Temperature**: ↑ kinetic energy → faster evaporation & diffusion (1)\n**↑ Wind speed**: blows away water vapour → maintains **steep concentration gradient** (1)\n**↑ Relative humidity**: less steep gradient → **↓ transpiration** (1)',
+        zh: '光↑開氣孔、溫↑快蒸發、風↑吹走水汽維持梯度；濕度↑則減慢',
+        callout: 'Key: Bubble potometer measures **rate of water uptake**, not exact transpiration.'
+      },
+      {
+        label: '4. Xylem, Phloem & Support',
+        title: 'Xylem vs Phloem & Herbaceous vs Woody Support',
+        desc: '**Xylem**: dead, **hollow** (no end walls → low resistance), **lignified** walls (prevents collapse); water & minerals **upward only** (1)\n**Phloem** (sieve tubes + companion cells): transports **organic nutrients (sucrose)** **bidirectionally** (1)\n**Support**: **herbaceous** stems rely on **turgidity** of thin-walled cells; **woody** stems rely on **thick lignified xylem** (1)',
+        zh: '木質部中空木質化只向上；韌皮部雙向輸糖；草本靠膨壓、木本靠木質部',
+        callout: 'Trap: Wilting occurs when **transpiration rate > water absorption rate**.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-pl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0284c7"/>
+        </marker>
+      </defs>
+      <g data-step="1">
+        <rect x="20" y="180" width="225" height="120" rx="14" fill="rgba(180,83,9,0.10)" stroke="#b45309" stroke-width="2"/>
+        <text x="132" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">1. Root Hair (Soil → Root)</text>
+        <text x="132" y="232" text-anchor="middle" font-size="12" fill="currentColor">Minerals: Active transport</text>
+        <text x="132" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">Soil high ψ → Root low ψ</text>
+        <text x="132" y="278" text-anchor="middle" font-size="12" fill="currentColor">Water enters by osmosis</text>
+      </g>
+      <line x1="245" y1="220" x2="285" y2="165" stroke="#0284c7" stroke-width="3" marker-end="url(#arr-pl)"/>
+      <g data-step="2">
+        <rect x="290" y="20" width="230" height="180" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="405" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">2. Transpiration Pull</text>
+        <text x="405" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Mesophyll water film evaporates</text>
+        <text x="405" y="102" text-anchor="middle" font-size="12" fill="#0284c7">↓ Vapour diffuses out stomata</text>
+        <text x="405" y="130" text-anchor="middle" font-size="12" fill="currentColor">Creates tension in Xylem</text>
+        <text x="405" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Cohesion keeps column unbroken</text>
+        <text x="405" y="182" text-anchor="middle" font-size="12" fill="currentColor">(Passive — no ATP needed)</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="20" width="225" height="140" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="132" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">3. Rate Factors</text>
+        <text x="132" y="74" text-anchor="middle" font-size="12" fill="currentColor">↑ Light → Stomata open</text>
+        <text x="132" y="96" text-anchor="middle" font-size="12" fill="currentColor">↑ Temp → Faster evaporation</text>
+        <text x="132" y="118" text-anchor="middle" font-size="12" fill="currentColor">↑ Wind → Steeper gradient</text>
+        <text x="132" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">↑ Humidity → ↓ Rate</text>
+      </g>
+      <g data-step="4">
+        <rect x="545" y="20" width="235" height="280" rx="14" fill="rgba(139,92,246,0.08)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="662" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">4. Vascular &amp; Support</text>
+        <rect x="562" y="64" width="201" height="72" rx="10" fill="rgba(14,165,233,0.12)" stroke="#0284c7" stroke-width="1.5"/>
+        <text x="662" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">Xylem (Upward only)</text>
+        <text x="662" y="108" text-anchor="middle" font-size="12" fill="currentColor">Dead, hollow, lignified</text>
+        <text x="662" y="126" text-anchor="middle" font-size="12" fill="currentColor">Water + mineral ions</text>
+        <rect x="562" y="148" width="201" height="62" rx="10" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="1.5"/>
+        <text x="662" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Phloem (Bidirectional)</text>
+        <text x="662" y="194" text-anchor="middle" font-size="12" fill="currentColor">Organic nutrients (sucrose)</text>
+        <rect x="562" y="222" width="201" height="62" rx="10" fill="rgba(245,158,11,0.12)" stroke="#d97706" stroke-width="1.5"/>
+        <text x="662" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Support</text>
+        <text x="662" y="268" text-anchor="middle" font-size="12" fill="currentColor">Herb: turgidity · Wood: lignin</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-ecology',
+    tag: 'Paper 1 Core',
+    title: 'Ecosystems: Nitrogen Cycle & Ecological Succession',
+    subtitle: '4 類氮循環細菌（固氮・腐生・硝化・反硝化）＋ 原生 vs 次生演替',
+    rule: '**Nitrifying** = aerobic (`NH₄⁺ → NO₃⁻`); **Denitrifying** = anaerobic (`NO₃⁻ → N₂` in waterlogged soil).',
+    steps: [
+      {
+        label: '1. Nitrogen Fixation',
+        title: 'Nitrogen Fixation (N₂ → Ammonium / Organic N)',
+        desc: '**Nitrogen-fixing bacteria** (free-living in soil or mutualistic in **root nodules of leguminous plants**) convert atmospheric **N₂** into **ammonium compounds** (1)\n**Lightning** provides high energy to convert N₂ + O₂ → nitrogen oxides → dissolve in rain as **nitrates (NO₃⁻)** (1)',
+        zh: '豆科根瘤固氮菌（互利共生）＋ 閃電：將大氣 N₂ 固定入土',
+        callout: 'Key: Legume–bacteria relationship is **mutualism** (plant gives carbs, bacteria give N).'
+      },
+      {
+        label: '2. Putrefaction & Nitrification',
+        title: 'Decomposition (Putrefaction) & Nitrification',
+        desc: '**Decomposers / putrefying bacteria & fungi** break down dead organic matter / urea into **ammonium compounds (NH₄⁺)** (1)\n**Nitrifying bacteria** (**aerobic**) oxidise `NH₄⁺ → nitrites (NO₂⁻) → nitrates (NO₃⁻)` (1)\nPlants absorb **NO₃⁻** by active transport to synthesise **amino acids & proteins** (1)',
+        zh: '腐生分解者產銨 → 硝化細菌（需氧）氧化成硝酸鹽供植物吸收',
+        callout: 'Key: Ploughing soil increases **O₂** → promotes **nitrifying bacteria**.'
+      },
+      {
+        label: '3. Denitrification',
+        title: 'Denitrification in Anaerobic Soil',
+        desc: 'In **waterlogged / poorly aerated (anaerobic)** soil, **denitrifying bacteria** convert **nitrates (NO₃⁻)** back into **nitrogen gas (N₂)** (1)\nReduces soil fertility → plants suffer **nitrogen deficiency** (poor growth, yellow leaves) (1)',
+        zh: '水浸缺氧有利反硝化細菌將 NO₃⁻ 變回 N₂ 流失，令泥土貧瘠',
+        callout: 'Exam favourite: Contrast **ploughed (aerobic)** vs **waterlogged (anaerobic)** soil.'
+      },
+      {
+        label: '4. Succession & Energy',
+        title: 'Primary vs Secondary Succession & Energy Flow',
+        desc: '**Primary succession**: starts on **bare rock** (no soil/seeds) → pioneer community (lichens/mosses) → grasses → shrubs → **climax community** (slow) (1)\n**Secondary succession**: starts on **disturbed soil** (after fire/farming; soil & seeds remain) → **much faster** (1)\n**Energy flow** is **unidirectional** (~90% lost per trophic level via respiration heat, uneaten parts, faeces) (1)',
+        zh: '原生由裸岩起（慢）；次生有殘留泥土種子（快）；能量單向逐級損耗',
+        callout: 'Trap: **Energy does NOT cycle**; only **materials** (C, N) cycle.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-eco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+        </marker>
+      </defs>
+      <rect x="295" y="16" width="210" height="44" rx="10" fill="rgba(14,165,233,0.14)" stroke="#0284c7" stroke-width="2"/>
+      <text x="400" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">Atmospheric N₂ Gas</text>
+      <g data-step="1">
+        <rect x="25" y="88" width="225" height="96" rx="12" fill="rgba(16,185,129,0.12)" stroke="#059669" stroke-width="2"/>
+        <text x="137" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">1. Nitrogen Fixation</text>
+        <text x="137" y="138" text-anchor="middle" font-size="12" fill="currentColor">N-fixing bacteria (root nodules)</text>
+        <text x="137" y="160" text-anchor="middle" font-size="12" fill="currentColor">&amp; Lightning → NH₄⁺ / NO₃⁻</text>
+        <line x1="295" y1="44" x2="155" y2="86" stroke="#059669" stroke-width="2" marker-end="url(#arr-eco)"/>
+      </g>
+      <g data-step="2">
+        <rect x="285" y="88" width="230" height="96" rx="12" fill="rgba(245,158,11,0.12)" stroke="#d97706" stroke-width="2"/>
+        <text x="400" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">2. Putrefaction &amp; Nitrification</text>
+        <text x="400" y="138" text-anchor="middle" font-size="12" fill="currentColor">Decomposers: organic N → NH₄⁺</text>
+        <text x="400" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Nitrifying (+O₂): NH₄⁺ → NO₃⁻</text>
+        <line x1="250" y1="136" x2="283" y2="136" stroke="#059669" stroke-width="2" marker-end="url(#arr-eco)"/>
+      </g>
+      <g data-step="3">
+        <rect x="550" y="88" width="225" height="96" rx="12" fill="rgba(239,68,68,0.10)" stroke="#dc2626" stroke-width="2"/>
+        <text x="662" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">3. Denitrification</text>
+        <text x="662" y="138" text-anchor="middle" font-size="12" fill="currentColor">Waterlogged / anaerobic soil</text>
+        <text x="662" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">NO₃⁻ → N₂ gas (fertility loss)</text>
+        <line x1="515" y1="136" x2="548" y2="136" stroke="#059669" stroke-width="2" marker-end="url(#arr-eco)"/>
+        <line x1="650" y1="88" x2="508" y2="44" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-eco)"/>
+      </g>
+      <g data-step="4">
+        <rect x="25" y="210" width="750" height="92" rx="14" fill="rgba(139,92,246,0.08)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="400" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">4. Ecological Succession &amp; Energy Flow</text>
+        <text x="400" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Primary (bare rock, slow) vs Secondary (soil &amp; seeds remain, fast) → Climax community</text>
+        <text x="400" y="286" text-anchor="middle" font-size="12" fill="currentColor">Energy flows ONE WAY (~90% lost per trophic level as respiration heat, faeces, uneaten parts)</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-gas-exchange',
+    tag: 'Paper 1 Core',
+    title: 'Gas Exchange, Ventilation & O₂ / CO₂ Transport',
+    subtitle: '吸氣／呼氣壓力變化 ＋ 氣囊 4 大適應特徵 ＋ 氧氣 vs 二氧化碳血液運輸',
+    rule: 'Inhalation: **intercostal + diaphragm contract** → **↑ thoracic volume** → **↓ lung pressure below atmospheric** → air enters.',
+    steps: [
+      {
+        label: '1. Inhalation',
+        title: 'Ventilation Mechanism: Inhalation (Breathing In)',
+        desc: '**Intercostal muscles contract** → rib cage moves **upward and outward** (1)\n**Diaphragm muscles contract** → diaphragm **flattens** (1)\n**Volume of thoracic cavity increases** → **air pressure in lungs drops below atmospheric pressure** → air rushes into lungs (1)',
+        zh: '肋間肌＋橫膈膜收縮 → 胸腔體積↑ → 肺壓低於大氣壓 → 氣流湧入',
+        callout: 'Trap: Lungs have **no muscles** — volume expands passively with thoracic cavity.'
+      },
+      {
+        label: '2. Exhalation',
+        title: 'Ventilation Mechanism: Exhalation (Breathing Out)',
+        desc: '**Intercostal muscles relax** → rib cage moves **downward and inward** (1)\n**Diaphragm muscles relax** → diaphragm returns to **dome shape** (1)\n**Volume of thoracic cavity decreases** → **lung pressure rises above atmospheric pressure** → air is forced out (1)',
+        zh: '肋間肌＋橫膈膜舒張 → 胸腔體積↓ → 肺壓高於大氣壓 → 排出空氣',
+        callout: 'Key: Always state **pressure relative to atmospheric pressure**.'
+      },
+      {
+        label: '3. Alveoli Adaptations',
+        title: 'Adaptive Features of Air Sacs (Alveoli)',
+        desc: '**Numerous alveoli** → **large total surface area** for rapid diffusion (1)\n**One-cell thick epithelium** + capillary wall → **short diffusion distance** (1)\n**Thin water film** on inner surface → gases **dissolve** before diffusing (1)\n**Rich capillary network** + continuous ventilation → maintains **steep concentration gradient** (1)',
+        zh: '大量氣囊（大面積）、單層細胞（短距離）、水膜（溶解）、密佈微血管（維持梯度）',
+        callout: 'Rule: Always pair **feature + functional elaboration**.'
+      },
+      {
+        label: '4. O₂ & CO₂ Transport',
+        title: 'Transport of Oxygen & Carbon Dioxide in Blood',
+        desc: '**O₂ transport**: diffuses into **red blood cells** → binds reversibly with **haemoglobin** to form **oxyhaemoglobin** (bright red) (1)\n**RBC adaptations**: **biconcave disc** (↑ SA:V), **no nucleus** (more room for haemoglobin) (1)\n**CO₂ transport**: mostly carried as **hydrogencarbonate ions (HCO₃⁻)** dissolved in **blood plasma** (1)',
+        zh: 'O₂ 靠紅血球血紅蛋白成氧合血紅蛋白；CO₂ 主要化作 HCO₃⁻ 溶於血漿',
+        callout: 'Trap: Most CO₂ is transported in **plasma as HCO₃⁻**, NOT bound to haemoglobin.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <g data-step="1">
+        <rect x="20" y="18" width="370" height="132" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">1. Inhalation (Contract → Expand)</text>
+        <text x="205" y="70" text-anchor="middle" font-size="12" fill="currentColor">Intercostal contract → Ribs UP &amp; OUT</text>
+        <text x="205" y="92" text-anchor="middle" font-size="12" fill="currentColor">Diaphragm contracts → FLATTENS</text>
+        <text x="205" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">↑ Thoracic Vol → ↓ Lung Pressure &lt; Atm → Air IN</text>
+      </g>
+      <g data-step="2">
+        <rect x="410" y="18" width="370" height="132" rx="14" fill="rgba(245,158,11,0.10)" stroke="#d97706" stroke-width="2"/>
+        <text x="595" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">2. Exhalation (Relax → Recoil)</text>
+        <text x="595" y="70" text-anchor="middle" font-size="12" fill="currentColor">Intercostal relax → Ribs DOWN &amp; IN</text>
+        <text x="595" y="92" text-anchor="middle" font-size="12" fill="currentColor">Diaphragm relaxes → DOME-SHAPED</text>
+        <text x="595" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">↓ Thoracic Vol → ↑ Lung Pressure &gt; Atm → Air OUT</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="170" width="370" height="132" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="205" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">3. Alveoli (4 Adaptive Features)</text>
+        <text x="205" y="222" text-anchor="middle" font-size="12" fill="currentColor">• Numerous → large total surface area</text>
+        <text x="205" y="244" text-anchor="middle" font-size="12" fill="currentColor">• 1-cell thick wall → short diffusion distance</text>
+        <text x="205" y="266" text-anchor="middle" font-size="12" fill="currentColor">• Moist water film → gases dissolve</text>
+        <text x="205" y="288" text-anchor="middle" font-size="12" fill="currentColor">• Dense capillaries → steep gradient</text>
+      </g>
+      <g data-step="4">
+        <rect x="410" y="170" width="370" height="132" rx="14" fill="rgba(239,68,68,0.09)" stroke="#dc2626" stroke-width="2"/>
+        <text x="595" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">4. Blood Gas Transport</text>
+        <text x="595" y="224" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">O₂ → Oxyhaemoglobin (inside RBC)</text>
+        <text x="595" y="248" text-anchor="middle" font-size="12" fill="currentColor">RBC: biconcave disc, no nucleus</text>
+        <text x="595" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">CO₂ → Mainly HCO₃⁻ ions in blood plasma</text>
+      </g>
+    </svg>`
   }
 ];
 
@@ -1343,7 +1653,31 @@ const EXTRA_FLASHCARDS = [
   { id:'f99', deck:'Exam Skills', q:'How do you explain a "Disease / Defect" Q (疾病／缺損題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
   { id:'f100', deck:'Exam Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
   { id:'f101', deck:'Exam Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
-  { id:'f102', deck:'Exam Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' }
+  { id:'f102', deck:'Exam Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' },
+
+  // === Genetics & Mutation (10 new cards from @alittlecell HKDSE syllabus) ===
+  { id:'f103', deck:'Genetics & Mutation', q:'State the 4 features of the genetic code in HKDSE Biology.', zh:'遺傳密碼 4 大性質', a:'1. **Triplet code** (3 bases = 1 codon = 1 amino acid). 2. **Degenerate** (more than one codon can code for the same amino acid). 3. **Non-overlapping**. 4. **Universal** across almost all organisms.', hook:'三聯體、簡併、不重疊、通用', trap:'Degeneracy is why a base substitution can still produce the same protein.' },
+  { id:'f104', deck:'Genetics & Mutation', q:'Contrast DNA vs RNA (3 structural differences).', zh:'DNA vs RNA 三大結構分別', a:'**DNA**: **double-stranded** helix, **deoxyribose** sugar, bases **A, T, C, G**. **RNA**: **single-stranded**, **ribose** sugar, bases **A, U (uracil), C, G**.', hook:'DNA雙鏈脫氧含T；RNA單鏈核糖含U', trap:'Never pair A with T in mRNA.' },
+  { id:'f105', deck:'Genetics & Mutation', q:'Explain why a single base substitution may NOT change the protein produced.', zh:'單一鹼基替換為何未必改變蛋白質？', a:'Because the genetic code is **degenerate** (more than one codon codes for the same amino acid), the altered mRNA codon may still specify the **same amino acid**, leaving the **amino acid sequence** and 3D shape unchanged.', hook:'密碼簡併性 → 同一個胺基酸 → 3D 結構不變', trap:'Always link to **amino acid sequence** and **3D conformation**.' },
+  { id:'f106', deck:'Genetics & Mutation', q:'Differentiate Gene Mutation vs Chromosome Mutation (with 1 example each).', zh:'基因突變 vs 染色體突變', a:'**Gene mutation**: change in **base sequence of DNA** (substitution, deletion, insertion; e.g. **sickle-cell anaemia**). **Chromosome mutation**: change in **structure or number of chromosomes** (e.g. **Down syndrome** — extra chromosome 21 from non-disjunction).', hook:'基因=鹼基序列改（鐮狀血球）；染色體=數目/結構改（唐氏）', trap:'Mutagens (UV, X-rays, tar) increase mutation rate.' },
+  { id:'f107', deck:'Genetics & Mutation', q:'Define Allele, Genotype, Phenotype, Homozygous and Heterozygous.', zh:'遺傳學 5 大基礎定義', a:'**Allele**: alternative form of the same gene at the same locus. **Genotype**: genetic makeup (combination of alleles). **Phenotype**: observable trait. **Homozygous**: two identical alleles (`AA`/`aa`). **Heterozygous**: two different alleles (`Aa`).', hook:'等位基因、基因型、表現型、純合、雜合', trap:'Environment can also influence phenotype (e.g. height, skin colour).' },
+  { id:'f108', deck:'Genetics & Mutation', q:'Explain Codominance using ABO blood groups.', zh:'用 ABO 血型解釋共顯性', a:'Alleles `I^A` and `I^B` are **codominant** (both are expressed equally in `I^A I^B` → Blood Group **AB**), while both are dominant over `i` (recessive; `ii` → Blood Group **O**).', hook:'I^A 同 I^B 共顯性 → AB 型；ii 隱性 → O 型', trap:'Write `I^A`, `I^B`, `i` — not bare `A` and `B`!' },
+  { id:'f109', deck:'Genetics & Mutation', q:'Why are X-linked recessive traits (e.g. red-green colour blindness) more common in males?', zh:'為何 X 連鎖隱性遺傳病較常見於男性？', a:'Males (`XY`) have only **one X chromosome** — inheriting **one recessive allele** (`X^c Y`) expresses the trait. Females (`XX`) need **two recessive alleles** (`X^c X^c`) to be affected (a single `X^c` makes them an unaffected **carrier**).', hook:'男仔得 1 條 X 中 1 個就發病；女仔要 2 個先發病', trap:'Fathers pass X to daughters ONLY and Y to sons ONLY.' },
+  { id:'f110', deck:'Genetics & Mutation', q:'Compare Continuous vs Discontinuous variation (examples & causes).', zh:'連續變異 vs 不連續變異', a:'**Continuous**: wide range of intermediate values (bell-shaped normal curve; e.g. **height, body mass**); controlled by **many genes + environment**. **Discontinuous**: distinct categories with no intermediates (bar chart; e.g. **ABO blood group, tongue rolling**); controlled by **one or a few genes**, little environmental effect.', hook:'連續=多基因+環境（鐘形）；不連續=單/少基因（柱狀）', trap:'Always mention both genetic AND environmental factors.' },
+  { id:'f111', deck:'Genetics & Mutation', q:'Outline how Recombinant DNA produces human insulin in bacteria.', zh:'重組 DNA 技術用細菌產人類胰島素', a:'Cut human insulin gene and bacterial **plasmid** with the **same restriction enzyme** (sticky ends) → join using **DNA ligase** to form **recombinant plasmid** → insert into host **bacteria** → culture bacteria to express human insulin.', hook:'同一限制酶切 → DNA 連接酶駁 → 導入細菌大量表達', trap:'Must specify **same restriction enzyme** for complementary sticky ends.' },
+  { id:'f112', deck:'Genetics & Mutation', q:'How does DNA fingerprinting (gel electrophoresis) match a suspect or parent?', zh:'DNA 指紋（凝膠電泳）鑑定原理', a:'DNA is cut into fragments by restriction enzymes and separated by **size/length** in an electric field (**smaller fragments move faster/further**). Matching band patterns identify individuals; in paternity tests, every child band not from the mother must match the biological father.', hook:'細片段走得更快更遠；親子鑑定剔除母帶後必合父帶', trap:'DNA is negatively charged → migrates towards the **positive electrode (anode)**.' },
+
+  // === Plants, Gas & Ecology (10 new cards from @alittlecell HKDSE syllabus) ===
+  { id:'f113', deck:'Plants, Gas & Ecology', q:'Explain how stomata open in daylight (guard cell mechanism).', zh:'日間氣孔打開機制（保衛細胞）', a:'In light, guard cells photosynthesise / actively take up ions → **water potential decreases** → water enters by **osmosis** → guard cells become **turgid**. Because the **inner cell wall is thicker** than the outer wall, guard cells curve outward and the **stoma opens**.', hook:'保衛細胞滲透吸水變膨脹 → 內壁較厚向外彎 → 氣孔開', trap:'Mention **uneven wall thickness** (thicker inner wall).' },
+  { id:'f114', deck:'Plants, Gas & Ecology', q:'Why do dicot leaves usually have more stomata on the LOWER epidermis?', zh:'雙子葉植物氣孔為何多在下表皮？', a:'The lower epidermis is shaded and **cooler** (less direct sunlight), reducing **excess water loss by transpiration** while still allowing sufficient **CO₂ uptake** for photosynthesis.', hook:'下表皮背光較涼 → 減少蒸騰失水', trap:'Floating aquatic leaves (e.g. water lily) have stomata on the UPPER epidermis instead.' },
+  { id:'f115', deck:'Plants, Gas & Ecology', q:'Why does a bubble potometer NOT measure the exact rate of transpiration?', zh:'氣泡蒸騰計為何不直接等於蒸騰速率？', a:'It measures the **rate of water uptake**. A small portion of absorbed water is **used by the plant** for **photosynthesis**, **cell enlargement / turgidity**, and other metabolic reactions (not all is lost as vapour).', hook:'量到係吸水速率；少部分用於光合作用與維持膨壓', trap:'Also cut the leafy shoot **under water** to prevent air bubbles blocking xylem.' },
+  { id:'f116', deck:'Plants, Gas & Ecology', q:'Explain why a herbaceous plant wilts on a hot, windy afternoon.', zh:'炎熱大風下午草本植物枯萎原因', a:'**Rate of transpiration exceeds rate of water absorption** → thin-walled stem/leaf cells lose water by osmosis → **lose turgidity (become flaccid)** → can no longer provide mechanical support, so the plant wilts.', hook:'蒸騰 > 吸水 → 細胞失膨壓變軟 → 枯萎', trap:'Woody stems do NOT droop easily because **lignified xylem** gives rigid support.' },
+  { id:'f117', deck:'Plants, Gas & Ecology', q:'Describe the 3-step mechanism of INHALATION in humans.', zh:'人體吸氣 3 步機制', a:'1. **Intercostal muscles contract** (rib cage moves **upward and outward**) and **diaphragm contracts and flattens**. 2. **Volume of thoracic cavity increases**. 3. **Air pressure inside lungs drops below atmospheric pressure**, forcing air into the lungs.', hook:'肌收縮 → 胸腔體積↑ → 肺壓 < 大氣壓 → 空氣湧入', trap:'Never say "lungs contract" or "diaphragm moves up" during inhalation.' },
+  { id:'f118', deck:'Plants, Gas & Ecology', q:'How is most CO₂ transported from body tissues back to the lungs?', zh:'二氧化碳在血液中的主要運輸形式', a:'CO₂ diffuses into RBCs, reacts with water (catalysed by enzyme) to form carbonic acid, which dissociates into **hydrogencarbonate ions (HCO₃⁻)** that diffuse out and are transported dissolved in **blood plasma**.', hook:'主要以碳酸氫根離子（HCO₃⁻）形式溶於血漿運輸', trap:'Only a small fraction binds to haemoglobin or dissolves directly as CO₂.' },
+  { id:'f119', deck:'Plants, Gas & Ecology', q:'State 4 adaptive features of alveoli (air sacs) with their functional reasons.', zh:'氣囊 4 大適應特徵及原因', a:'1. **Numerous** → **large total surface area**. 2. **One-cell thick wall** → **short diffusion distance**. 3. **Thin water film** → **gases dissolve** before diffusing. 4. **Rich capillary network** + continuous ventilation → maintains **steep concentration gradient**.', hook:'多（面積）、薄（距離）、濕（溶解）、密血管（梯度）', trap:'Link each feature explicitly to **faster rate of gas exchange**.' },
+  { id:'f120', deck:'Plants, Gas & Ecology', q:'Compare Primary Succession vs Secondary Succession.', zh:'原生演替 vs 次生演替比較', a:'**Primary**: occurs on **barren land / bare rock** with no soil or organisms (starts with lichens/mosses; **very slow**). **Secondary**: occurs on **disturbed area** (e.g. after fire/abandoned farm) where **soil, humus and seeds remain** (**much faster**). Both progress toward a stable **climax community**.', hook:'原生無土極慢；次生有土有種子快得多', trap:'Mention **soil and seeds/spores already present** for secondary.' },
+  { id:'f121', deck:'Plants, Gas & Ecology', q:'Why are pyramids of biomass or energy better than pyramids of numbers?', zh:'為何生物量／能量金字塔比數目金字塔更準確？', a:'**Pyramid of numbers** can be **inverted** (e.g. 1 huge tree supporting thousands of caterpillars, or parasites on 1 host) because it ignores organism size. **Pyramid of energy** is **always upright** because ~90% of energy is lost at every trophic level.', hook:'大樹／寄生蟲會令數目塔倒轉；能量塔永遠正立', trap:'Energy is lost via **respiration heat**, **uneaten parts**, and **faeces/excretory wastes**.' },
+  { id:'f122', deck:'Plants, Gas & Ecology', q:'Explain how excess fertiliser runoff causes fish death (Eutrophication).', zh:'化肥流失引致富營養化及魚類死亡', a:'Nitrates/phosphates cause rapid **algal bloom** → blocks sunlight to submerged plants → algae & plants die → **aerobic bacteria/decomposers** multiply rapidly to decompose dead matter → consume large amounts of **dissolved O₂** → fish **suffocate**.', hook:'藻華遮光 → 植物死 → 好氧分解者狂耗溶氧 → 魚窒息', trap:'Algae do NOT directly poison fish in the standard O₂-depletion pathway — **decomposers** deplete O₂!' }
 ];
 
 const MCQS = [
@@ -1393,7 +1727,17 @@ const MCQS = [
   { id:'m33', topic:'Exam Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
   { id:'m34', topic:'Exam Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
   { id:'m35', topic:'Exam Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
-  { id:'m36', topic:'Exam Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' }
+  { id:'m36', topic:'Exam Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' },
+
+  // Genetics & Ecology + Gas/Plants (8 new MCQs → 44 total)
+  { id:'m37', topic:'Genetics & Ecology', q:'A DNA template strand reads 3\'-TAC GGA-5\'. What is the complementary mRNA sequence transcribed?', opts:['5\'-ATG CCT-3\'','5\'-AUG CCU-3\'','5\'-UAC GGA-3\'','5\'-TAC GGA-3\''], ans:1, exp:'轉錄配對規則為 A→U、T→A、C↔G（RNA 絕無 T），所以 TAC GGA 對應 AUG CCU。' },
+  { id:'m38', topic:'Genetics & Ecology', q:'Why does a single-base substitution sometimes have NO effect on the resulting polypeptide?', opts:['RNA polymerase repairs all substitutions automatically','The genetic code is degenerate, so the new codon may code for the same amino acid','Ribosomes skip mutated codons completely','Substitutions only occur in cytoplasm'], ans:1, exp:'遺傳密碼具簡併性（degenerate），多於一組密碼子可對應同一種胺基酸。' },
+  { id:'m39', topic:'Genetics & Ecology', q:'In DNA fingerprinting by gel electrophoresis, which fragments travel furthest towards the positive electrode?', opts:['Largest fragments','Smallest fragments','Uncharged lipid fragments','Fragments with the most uracil'], ans:1, exp:'DNA 帶負電向正極移動，體積越細（較短）嘅片段阻力越小，行得越快越遠。' },
+  { id:'m40', topic:'Genetics & Ecology', q:'Why is secondary succession after a hill fire much faster than primary succession on bare rock?', opts:['There are no decomposers left after a fire','Soil, humus and dormant seeds are already present','Pioneer lichens are not needed because rocks melt','Energy flows backwards in secondary succession'], ans:1, exp:'次生演替已有現成泥土、腐殖質及殘留種子／孢子，無須由裸岩風化開始。' },
+  { id:'m41', topic:'Genetics & Ecology', q:'Which process in the nitrogen cycle requires AEROBIC conditions in well-aerated soil?', opts:['Denitrification of NO₃⁻ to N₂','Nitrification of NH₄⁺ to NO₂⁻ and NO₃⁻','Anaerobic sludge digestion','Fermentation by yeast'], ans:1, exp:'硝化細菌屬好氧菌，需氧氣將銨化合物氧化為亞硝酸鹽及硝酸鹽；反硝化則在缺氧水浸土進行。' },
+  { id:'m42', topic:'Core & Plants', q:'During normal inhalation in humans, what happens to the diaphragm and lung air pressure?', opts:['Diaphragm relaxes (dome-shaped); lung pressure rises above atmospheric pressure','Diaphragm contracts (flattens); lung pressure drops below atmospheric pressure','Diaphragm contracts (dome-shaped); lung pressure equals atmospheric pressure','Lungs contract actively to pull air inside'], ans:1, exp:'吸氣：橫膈膜收縮變平＋肋間肌收縮 → 胸腔體積增大 → 肺內氣壓低於大氣壓 → 空氣流入。' },
+  { id:'m43', topic:'Core & Plants', q:'In what form is MOST carbon dioxide transported from respiring body tissues to the lungs?', opts:['Bound to haemoglobin inside red blood cells','As hydrogencarbonate ions (HCO₃⁻) dissolved in blood plasma','As tiny gas bubbles in arteries','Bound to plasma antibodies'], ans:1, exp:'大部分 CO₂ 以碳酸氫根離子（HCO₃⁻）形式溶於血漿運返肺部。' },
+  { id:'m44', topic:'Core & Plants', q:'Why does a leafy shoot in a bubble potometer take up slightly MORE water than it loses by transpiration?', opts:['Water evaporates out of the root hair cells','Some absorbed water is used in photosynthesis and maintaining cell turgidity','Xylem vessels store air bubbles','Stomata absorb liquid water from the air'], ans:1, exp:'蒸騰計量度吸水速率；少部分水分會用於光合作用及細胞膨脹／代謝，並非全部蒸騰散失。' }
 ];
 
 const STRUCTURED_QS = [
@@ -1662,6 +2006,86 @@ const STRUCTURED_QS = [
       { label:'less / cannot carry out photosynthesis', alts:['photosynthesis'] },
       { label:'lower food production / net food consumption → dry mass', alts:['food production','food consumption','net food','less organic matter','dry mass'] }
     ]
+  },
+
+  // Genetics, Plants, Gas & Ecology (6 new SQs → 26 total)
+  {
+    id:'sq21', topic:'Genetics & Ecology', marks:4,
+    q:'Explain why a single-base deletion near the start of a gene is usually much more harmful than a single-base substitution. (4 marks)',
+    zh:'解釋為何基因前段缺失 1 個鹼基通常比替換 1 個鹼基嚴重得多。',
+    hint:'Deletion → frameshift → alters ALL downstream codons → different amino acid sequence → non-functional protein (vs substitution changing ≤1 codon).',
+    model:'A single-base deletion causes a frameshift mutation, altering the reading frame and changing every downstream mRNA codon from that point onwards. This results in a completely different amino acid sequence (or premature stop codon), producing a non-functional protein. In contrast, a substitution alters at most one codon (and may even be silent due to the degenerate genetic code).',
+    keywords:[
+      { label:'frameshift / shifts reading frame', alts:['frameshift','reading frame'] },
+      { label:'alters all downstream codons', alts:['downstream','every codon','all subsequent','following codons'] },
+      { label:'different amino acid sequence → non-functional protein', alts:['amino acid sequence','non-functional'] },
+      { label:'substitution affects at most 1 codon / degenerate code', alts:['one codon','1 codon','single codon','degenerate','silent'] }
+    ]
+  },
+  {
+    id:'sq22', topic:'Genetics & Ecology', marks:4,
+    q:'Explain how ploughing waterlogged farmland improves soil nitrate content for crop growth. (4 marks)',
+    zh:'解釋翻鬆水浸農地如何增加泥土硝酸鹽含量以促進農作物生長。',
+    hint:'Ploughing increases O₂ (aeration) → promotes aerobic nitrifying bacteria (NH₄⁺ → NO₃⁻) AND inhibits anaerobic denitrifying bacteria (NO₃⁻ → N₂).',
+    model:'Ploughing increases aeration and oxygen content in the soil. More oxygen promotes the activity of aerobic nitrifying bacteria, which oxidise ammonium compounds into nitrates. At the same time, aerated conditions inhibit anaerobic denitrifying bacteria, reducing the conversion of nitrates into nitrogen gas. Thus, more nitrates remain for crops to synthesise proteins.',
+    keywords:[
+      { label:'increases soil oxygen / aeration', alts:['oxygen','o2','aeration','aerated'] },
+      { label:'promotes aerobic nitrifying bacteria (NH₄⁺ → NO₃⁻)', alts:['nitrifying'] },
+      { label:'inhibits anaerobic denitrifying bacteria', alts:['denitrifying'] },
+      { label:'more nitrates available for protein synthesis', alts:['nitrate','no3','protein'] }
+    ]
+  },
+  {
+    id:'sq23', topic:'Genetics & Ecology', marks:4,
+    q:'Explain how runoff of excess chemical fertilisers into a lake can lead to the death of fish. (4 marks)',
+    zh:'解釋過量化學肥料流入湖泊如何導致魚類死亡（富營養化）。',
+    hint:'Algal bloom → blocks sunlight → submerged plants/algae die → aerobic decomposers multiply → deplete dissolved O₂ → fish suffocate.',
+    model:'Excess nitrates and phosphates cause rapid growth of algae (algal bloom) on the water surface, blocking sunlight from reaching submerged aquatic plants. Submerged plants and algae die and sink. Aerobic decomposers (bacteria) multiply rapidly to break down the dead organic matter, consuming large amounts of dissolved oxygen. Fish then die due to suffocation (lack of oxygen).',
+    keywords:[
+      { label:'algal bloom / rapid algal growth', alts:['algal bloom','algae'] },
+      { label:'blocks sunlight → submerged plants die', alts:['sunlight','block','light','die'] },
+      { label:'aerobic decomposers / bacteria multiply', alts:['decomposer','bacteria'] },
+      { label:'deplete dissolved O₂ → fish suffocate', alts:['dissolved oxygen','oxygen','o2','suffocat'] }
+    ]
+  },
+  {
+    id:'sq24', topic:'Core & Plants', marks:4,
+    q:'Explain how water is drawn up from the roots to the leaves of a tall tree during the daytime. (4 marks)',
+    zh:'解釋日間水分如何由樹根被拉升至高樹樹葉（蒸騰拉力）。',
+    hint:'Evaporation from mesophyll → vapour diffuses out stomata → lower water potential → transpiration pull + cohesion in xylem.',
+    model:'Water evaporates from the thin water film on spongy mesophyll cells into air spaces, and water vapour diffuses out through stomata into the atmosphere. This lowers the water potential of mesophyll cells, creating a transpiration pull (tension) that draws water continuously up the xylem vessels from the roots, aided by cohesion between water molecules.',
+    keywords:[
+      { label:'evaporates from mesophyll cells', alts:['evaporat','mesophyll'] },
+      { label:'water vapour diffuses out through stomata', alts:['diffus','stomata','stoma'] },
+      { label:'lowers water potential → transpiration pull', alts:['water potential','transpiration pull'] },
+      { label:'continuous column up xylem (cohesion)', alts:['xylem','cohesion'] }
+    ]
+  },
+  {
+    id:'sq25', topic:'Core & Plants', marks:4,
+    q:'Describe the mechanism that causes air to move INTO the human lungs during inhalation. (4 marks)',
+    zh:'描述人體吸氣時令空氣流入肺部的機制。',
+    hint:'Intercostal muscles contract (ribs up & out) + diaphragm contracts (flattens) → thoracic volume ↑ → lung pressure < atmospheric pressure.',
+    model:'Intercostal muscles contract, moving the rib cage upward and outward, while the diaphragm muscles contract so the diaphragm flattens. This increases the volume of the thoracic cavity and lungs. Air pressure inside the lungs drops below atmospheric pressure, forcing air from outside to rush into the lungs.',
+    keywords:[
+      { label:'intercostal muscles contract → ribs upward & outward', alts:['intercostal','upward','outward'] },
+      { label:'diaphragm contracts & flattens', alts:['diaphragm','flatten'] },
+      { label:'volume of thoracic cavity increases', alts:['volume','thoracic'] },
+      { label:'lung pressure drops below atmospheric pressure', alts:['pressure','atmospheric'] }
+    ]
+  },
+  {
+    id:'sq26', topic:'Core & Plants', marks:4,
+    q:'State TWO adaptive features of human air sacs (alveoli) and explain how each facilitates gas exchange. (4 marks)',
+    zh:'寫出人體氣囊（肺泡）兩項適應特徵，並各解釋如何促進氣體交換。',
+    hint:'Pair feature + reason: one-cell thick → short diffusion distance; numerous → large SA; moist water film → dissolve gases; dense capillaries → steep gradient.',
+    model:'First, the walls of the air sacs are one-cell thick, providing a short diffusion distance for faster diffusion of O₂ and CO₂. Second, there are numerous air sacs providing a very large total surface area for gas exchange (also acceptable: moist water film dissolves gases; dense capillary network maintains a steep concentration gradient).',
+    keywords:[
+      { label:'one-cell thick / thin wall', alts:['one-cell thick','one cell thick','thin wall','epithelium'] },
+      { label:'short diffusion distance', alts:['diffusion distance','short distance'] },
+      { label:'numerous / large surface area (or moist / capillaries)', alts:['surface area','water film','moist','capillary','capillaries'] },
+      { label:'faster diffusion / dissolve gases / steep gradient', alts:['diffusion','dissolve','gradient'] }
+    ]
   }
 ];
 
@@ -1758,7 +2182,12 @@ const TRAPS = [
   { id:'t22', cat:'Coord', bad:'"Suspensory ligaments contract / lens is pushed thicker."', good:'"Ciliary muscles contract → **tension in suspensory ligaments decreases (slacken)** → lens more convex."', why:'Ligaments are passive — only tension changes.' },
   { id:'t23', cat:'Coord', bad:'"Heart valves open to prevent backflow."', good:'"Function = **prevent backflow**; cause of opening/closing = **pressure difference**."', why:'Function ≠ physical cause.' },
   { id:'t24', cat:'Plants', bad:'"Cuticle lets light through / water evaporates out of stomata."', good:'"**Cuticle** reduces excess water loss; water **evaporates** from mesophyll film, vapour **diffuses** through stomata."', why:'Exam Plant Concept double trap.' },
-  { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact Exam Drilling 1-word precision.' }
+  { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact Exam Drilling 1-word precision.' },
+  { id:'t26', cat:'Genetics', bad:'"DNA transcribes into mRNA with Thymine (T)."', good:'"mRNA uses **Uracil (U)** instead of Thymine (`A→U, T→A, C↔G`)."', why:'Classic transcription base-pairing error.' },
+  { id:'t27', cat:'Genetics', bad:'"A single-base substitution always ruins the protein."', good:'"Genetic code is **degenerate** — substitution may code the **same amino acid** (silent); **deletion** causes **frameshift**."', why:'Contrast substitution vs deletion clearly.' },
+  { id:'t28', cat:'Plants', bad:'"Bubble potometer directly measures transpiration rate."', good:'"Measures **rate of water uptake** (some water is used in **photosynthesis** & **turgidity**)."', why:'Standard HKDSE Paper 1 practical question.' },
+  { id:'t29', cat:'Gas Exchange', bad:'"Lungs expand by themselves / CO₂ is carried mainly by haemoglobin."', good:'"**Intercostal + diaphragm contract** → ↑ thoracic volume → ↓ pressure < atm; CO₂ travels mainly as **HCO₃⁻ in plasma**."', why:'Lungs have no muscles; plasma carries most CO₂.' },
+  { id:'t30', cat:'Ecology', bad:'"Energy is recycled in ecosystems / algae suffocate fish directly."', good:'"**Energy flows one way** (lost as heat); **aerobic decomposers** breaking down dead algae deplete **dissolved O₂**."', why:'Materials cycle, energy does not.' }
 ];
 
 const FEYNMAN = [
@@ -1839,6 +2268,45 @@ const FEYNMAN = [
       { label:'Produces biogas (methane CH₄) + digested sludge', alts:['methane','ch4','biogas'] }
     ],
     model:'In secondary treatment (activated sludge), compressed air supplies oxygen so aerobic bacteria oxidise dissolved organic waste into CO₂, water and mineral salts, drastically lowering BOD so the discharged effluent won\'t suffocate aquatic life. Settled sludge is then pumped to an airtight anaerobic digester (zero O₂), where anaerobic bacteria break it down into methane biogas (fuel) and stabilised, reduced-volume sludge.'
+  },
+  {
+    id:'fy7', title:'Transcription → Translation & Frameshift Mutation',
+    zh:'用自己說話講清：DNA 點樣變蛋白質？點解少 1 個鹼基會大件事過換 1 個？',
+    prompt:'Explain how a DNA gene directs protein synthesis, and why deleting 1 base near the start is usually worse than substituting 1 base.',
+    links:[
+      { label:'Transcription in nucleus: DNA template → mRNA (A↔U, C↔G)', alts:['transcription','nucleus','mrna','template'] },
+      { label:'Translation at ribosome: tRNA anticodon pairs with mRNA codon', alts:['translation','ribosome','trna','codon','anticodon'] },
+      { label:'Amino acids linked into polypeptide → 3D protein', alts:['amino acid','polypeptide','peptide'] },
+      { label:'Deletion causes frameshift → alters all downstream codons', alts:['frameshift','downstream','reading frame','all'] },
+      { label:'Substitution alters ≤1 codon (degenerate code may be silent)', alts:['substitution','degenerate','same amino acid','one codon','silent'] }
+    ],
+    model:'During transcription in the nucleus, DNA unwinds and one template strand guides RNA polymerase to form complementary mRNA (using U instead of T). At a ribosome in the cytoplasm (translation), tRNA anticodons pair with mRNA codons to bring specific amino acids in order, forming a polypeptide that folds into a protein. Deleting 1 base causes a frameshift that alters every downstream codon and amino acid sequence, yielding a non-functional protein, whereas a substitution affects at most one codon and may even be silent because the genetic code is degenerate.'
+  },
+  {
+    id:'fy8', title:'Transpiration Pull from Soil to Atmosphere',
+    zh:'唔睇書，由泥土水講到樹頂氣孔：點解水可以無需 ATP 升上高樹？',
+    prompt:'Trace how water moves from soil into root hairs and all the way up a tall tree without using ATP in the xylem.',
+    links:[
+      { label:'Root hairs take up minerals (active transport) → lower cell ψ', alts:['root hair','mineral','active transport'] },
+      { label:'Water enters root by osmosis down water potential gradient', alts:['osmosis','water potential'] },
+      { label:'Water evaporates from mesophyll water film into air spaces', alts:['evaporat','mesophyll'] },
+      { label:'Water vapour diffuses out through stomata', alts:['diffus','stomata','stoma'] },
+      { label:'Transpiration pull + cohesion draws unbroken column up xylem', alts:['transpiration pull','xylem','cohesion'] }
+    ],
+    model:'Root hair cells absorb minerals by active transport, lowering their water potential so soil water enters by osmosis. In leaves, water evaporates from the moist film on spongy mesophyll cells into air spaces and water vapour diffuses out through stomata. This lowers mesophyll water potential and generates a transpiration pull that draws a continuous water column passively up hollow, lignified xylem vessels, held together by cohesion between water molecules.'
+  },
+  {
+    id:'fy9', title:'Nitrogen Cycle & Waterlogged Soil Effect',
+    zh:'解釋泥土 4 類細菌點運作，同埋點解農田浸水會令農作物缺氮？',
+    prompt:'Explain how nitrogen moves from the air into plants and back, and why waterlogged soil reduces crop yield.',
+    links:[
+      { label:'Nitrogen-fixing bacteria (root nodules) / lightning fix N₂', alts:['nitrogen-fixing','nitrogen fixing','root nodule','lightning'] },
+      { label:'Decomposers convert dead organic matter into NH₄⁺', alts:['decomposer','putref','ammonium','nh4'] },
+      { label:'Aerobic nitrifying bacteria oxidise NH₄⁺ → NO₃⁻', alts:['nitrifying','aerobic','no3','nitrate'] },
+      { label:'Plants absorb NO₃⁻ to synthesise amino acids / proteins', alts:['protein','amino acid','absorb'] },
+      { label:'Waterlogged (anaerobic) soil favours denitrifying bacteria (NO₃⁻ → N₂)', alts:['waterlogged','anaerobic','denitrifying','n2'] }
+    ],
+    model:'Nitrogen-fixing bacteria in legume root nodules (and lightning) convert atmospheric N₂ into ammonium or nitrates, while decomposers break down dead organic matter into NH₄⁺. In aerated soil, aerobic nitrifying bacteria oxidise NH₄⁺ into nitrates (NO₃⁻), which plants absorb to synthesise amino acids and proteins. When farmland becomes waterlogged and anaerobic, nitrification slows and anaerobic denitrifying bacteria convert useful NO₃⁻ back into N₂ gas, lowering soil fertility.'
   }
 ];
 
@@ -2118,7 +2586,7 @@ function setWbStep(s) {
 }
 
 // === TAB 2: FLASHCARDS ===
-const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
+const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Mutation', 'Plants, Gas & Ecology', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
 function rebuildFcQueue(shuffle = false) {
   let cards = ALL_FLASHCARDS;
   if (activeDeck === 'Review Queue') {
@@ -2288,7 +2756,7 @@ function renderDrill() {
 }
 
 function renderMcqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Core & Plants', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Core & Plants', 'Exam Skills'];
   document.getElementById('mcq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="activeMcqTopic=\'' + t + '\';renderMcqs()">' + escHtml(t) + '</button>'
   ).join('');
@@ -2337,7 +2805,7 @@ function pickMcq(id, oi) {
 }
 
 function renderSqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Core & Plants', 'Exam Skills'];
   document.getElementById('sq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeSqTopic ? 'pill-active' : '') + '" onclick="activeSqTopic=\'' + t + '\';renderSqs()">' + escHtml(t) + '</button>'
   ).join('');
