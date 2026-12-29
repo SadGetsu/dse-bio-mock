@@ -134,6 +134,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 .step-pill.pill-active .step-num{background:var(--c-sky);color:#FFFFFF}
 .tag-mini{display:inline-block;font-size:0.75rem;opacity:.85;margin-right:4px;font-weight:700}
 .section-title{margin:0;font-family:var(--font-display);font-size:1.45rem;font-weight:800;letter-spacing:-0.015em;line-height:1.25;color:var(--fg)}
+.video-heading{margin-top:24px}
 .step-h{margin:0;font-family:var(--font-display);font-size:1.1875rem;font-weight:800;line-height:1.32;color:var(--fg)}
 .wb-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
 .wb-head .muted{margin:4px 0 0}
@@ -342,6 +343,24 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .progress-track{width:100%;flex:1 0 100%;height:4px;margin-top:2px}
 }
 
+/* Chapter Notes 24-Ch Mastery Reader */
+.notes-head-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
+.notes-md { font-size:0.96rem; line-height:1.72; color:var(--text, inherit); }
+.notes-md h3 { margin:16px 0 8px; font-size:1.05rem; font-weight:700; color:var(--accent, #2563eb); border-bottom:1px solid var(--border, rgba(128,128,128,.2)); padding-bottom:4px; }
+.notes-md h4 { margin:12px 0 6px; font-size:0.96rem; font-weight:700; }
+.notes-md p { margin:6px 0 10px; }
+.notes-md ul, .notes-md ol { margin:6px 0 12px 20px; padding:0; }
+.notes-md li { margin:5px 0; }
+.notes-md code { font-family:ui-monospace,Consolas,monospace; font-size:0.86em; padding:1px 5px; border-radius:4px; background:rgba(128,128,128,.14); }
+.notes-accordion { border:1px solid var(--border, rgba(128,128,128,.25)); border-radius:12px; padding:12px 16px; background:var(--surface, transparent); }
+.notes-accordion > summary { cursor:pointer; font-weight:700; font-size:1rem; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.notes-accordion > summary::-webkit-details-marker { display:none; }
+.notes-accordion > summary::after { content:'▾'; opacity:.7; transition:transform .15s; }
+.notes-accordion[open] > summary::after { transform:rotate(180deg); }
+.notes-accordion-body { margin-top:12px; }
+.notes-selftest { border-left:4px solid var(--accent, #2563eb); padding:12px 16px; border-radius:8px; background:rgba(37,99,235,.06); }
+.notes-jump-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+
 </style>
 </head>
 <body>
@@ -375,10 +394,11 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     <div class="nav-telemetry-row">
       <nav class="tab-strip" aria-label="Revision sections">
         <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tab-lbl-full">Whiteboards</span><span class="tab-lbl-short">Boards</span> <span class="tab-count">16</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span class="tab-lbl-full">Flashcards</span><span class="tab-lbl-short">Cards</span> <span class="tab-count">150</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span class="tab-lbl-full">Flashcards</span><span class="tab-lbl-short">Cards</span> <span id="cnt-fc" class="tab-count">222</span></button>
         <button type="button" class="tab-btn" data-tab-btn="drill" onclick="switchTab('drill')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg><span class="tab-lbl-full">Past-Paper Drill</span><span class="tab-lbl-short">Drill</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="tab-lbl-full">Exam Traps</span><span class="tab-lbl-short">Traps</span> <span class="tab-count">35</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-lbl-full">Feynman</span><span class="tab-lbl-short">Feynman</span> <span class="tab-count">12</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="tab-lbl-full">Traps &amp; Videos</span><span class="tab-lbl-short">Traps</span> <span id="cnt-traps" class="tab-count">80</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-lbl-full">Feynman</span><span class="tab-lbl-short">Feynman</span> <span id="cnt-fy" class="tab-count">22</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="notes" onclick="switchTab('notes')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-lbl-full">5** Chapter Notes</span><span class="tab-lbl-short">Notes</span> <span id="cnt-notes" class="tab-count">24</span></button>
       </nav>
       <div class="telemetry-strip" aria-label="Progress summary">
         <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 150</strong></span>
@@ -450,9 +470,9 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     <!-- TAB 3: PAST-PAPER DRILL -->
     <section data-tab-panel="drill" class="section-stack hidden">
       <div class="seg-track" role="tablist" aria-label="Drill format">
-        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">Random MCQs (60)</button>
-        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (32)</button>
-        <button type="button" class="seg-btn" data-drill-btn="essay" onclick="switchDrillSub('essay')">Paper 1B Essays (6)</button>
+        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">Random MCQs (<span id="cnt-mcq">110</span>)</button>
+        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (<span id="cnt-sq">56</span>)</button>
+        <button type="button" class="seg-btn" data-drill-btn="essay" onclick="switchDrillSub('essay')">Paper 1B Essays (<span id="cnt-essay">14</span>)</button>
       </div>
       <div id="drill-mcq-pane" class="section-stack">
         <div class="filter-bar">
@@ -478,7 +498,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div class="panel-card item-card">
         <div class="wb-head">
           <div>
-            <h2 class="section-title">Top 35 HKEAA Exam Traps</h2>
+            <h2 class="section-title">Top <span id="cnt-traps-head">80</span> HKEAA &amp; Exam Deduction Traps</h2>
             <p class="muted">Compare common deductions against exact marking scheme phrasing.</p>
           </div>
           <input id="trap-search" type="search" class="bio-search" placeholder="Search traps (ADH, mucus, cuticle)..." />
@@ -492,6 +512,10 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
             <tbody id="trap-rows"></tbody>
           </table>
         </div>
+      </div>
+      <div class="section-stack">
+        <h2 class="section-title video-heading">Verified YouTube Revision Map</h2>
+        <div id="video-groups" class="grid-2"></div>
       </div>
     </section>
 
@@ -511,6 +535,22 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
         <div id="fy-result" class="section-stack"></div>
       </div>
     </section>
+
+    <!-- TAB 6: 24-CHAPTER 5** MASTERY NOTES -->
+    <section data-tab-panel="notes" class="section-stack hidden">
+      <div class="panel-card item-card">
+        <div class="notes-head-controls">
+          <div>
+            <h2 class="section-title">24-Chapter 5** EMI Mastery Notes</h2>
+            <p class="muted">Distilled from all 157 full-course video lessons (Compulsory + Elective E1) — HKEAA Marking Scheme keywords, answer frameworks, traps &amp; self-test drills.</p>
+          </div>
+          <input id="notes-search" type="search" class="bio-search" placeholder="Search all 24 chapters (ADH, Calvin, PCR, catalase)..." />
+        </div>
+        <div id="notes-groups" class="selector-rail"></div>
+        <div id="notes-chapters" class="selector-rail"></div>
+      </div>
+      <div id="notes-viewer" class="section-stack"></div>
+    </section>
   </main>
   <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
   <div id="picker-backdrop" class="picker-backdrop hidden" onclick="closePickerSheet()" aria-hidden="true"></div>
@@ -524,6 +564,10 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   </div>
 </div>
 
+<script src="bio_packs_24ch.js"></script>
+<script src="bio_enrich_partA.js"></script>
+<script src="bio_enrich_partB.js"></script>
+<script src="bio_enrich_partC.js"></script>
 <script>
 /* HKDSE Biology (EMI) Full Mock Revision Suite - Complete Data Module (Part 1: Whiteboards + Flashcards) */
 const WHITEBOARDS = [
@@ -1951,23 +1995,23 @@ const FLASHCARDS = [
  { id:'f88', deck:'Examiner Traps', q:'❌ "During exercise, lack of O₂ is the main signal for faster breathing." → Fix it.', zh:'陷阱修正：E1 運動呼吸訊號', a:'✅ "**High blood CO₂ (lowering blood pH)** is detected by **chemoreceptors**, stimulating the **medulla oblongata** to increase rate and depth of breathing."', hook:'主導信號係 CO₂ / pH，唔係 O₂。', trap:'Direct E1 Paper 2 marking scheme point.' }
 ];
 
-/* HKDSE Biology (EMI) Full Mock Revision Suite - Data Module Part 2 (Exam Skills + MCQs + SQs + Essays + Traps + Feynman + Videos) */
+/* HKDSE Biology (EMI) Full Mock Revision Suite - Data Module Part 2 (DSE EGG Skills + MCQs + SQs + Essays + Traps + Feynman + Videos) */
 const EXTRA_FLASHCARDS = [
- // === Exam Skills: Data Analysis & Experiment (14 cards → total 102 flashcards!) ===
- { id:'f89', deck:'Exam Skills', q:'State the 2-mark formula for writing a "Conclusion" in Data Analysis.', zh:'實驗結論 2 分公式', a:'(1) **Data comparison** (usually comparing each group against the **Control**) + (2) **Direct answer to the Aim** (e.g. **promote / inhibit / no effect**). Check plural "conclusions"!', hook:'比較對照組數據 + 直接答 Aim（promote/inhibit/no effect）', trap:'Don\'t stop at quoting numbers without answering the Aim.' },
- { id:'f90', deck:'Exam Skills', q:'What MUST you calculate when two groups start with DIFFERENT initial totals?', zh:'基數不同時嚴禁比較淨數', a:'Calculate the **proportion / percentage** (e.g. `54/72 = 75%` vs `63/210 = 30%`) or **percentage decrease / percentage change** — NEVER compare raw counts.', hook:'總數唔同必轉百分比（%）或比例。', trap:'Classic Exam trap (mice sites & acne BPO trial).' },
- { id:'f91', deck:'Exam Skills', q:'How should you phrase a Control group\'s change if it ALSO drops 40% while treatment drops 80%?', zh:'對照組自身亦有變化點寫？', a:'"The reduction is **not due to [treatment] alone**, because the **control group also showed a 40% decrease** (other factors contributed)."', hook:'對照組跌咗就一定要話 not due to X alone。', trap:'Never claim full causation ignoring the control drop.' },
- { id:'f92', deck:'Exam Skills', q:'Give the exact IV wording for (a) boiled vs fresh liver, and (b) with vs without enzyme X.', zh:'自變項（IV）精準寫法', a:'(a) **`the type of liver`** (distinct categories). (b) **`the presence of enzyme X`** (present vs absent).', hook:'唔同種類用 the type of；有無用 the presence of', trap:'Don\'t list raw values like "boiled liver and fresh liver" as the IV name.' },
- { id:'f93', deck:'Exam Skills', q:'Distinguish "DV" vs "Method of measurement" in an iodine starch digestibility test.', zh:'間接 DV vs 量度方法', a:'**DV**: `digestibility of starchy food` (conceptual variable). **Method of measurement**: `intensity of blue-black colour in iodine test`.', hook:'概念變項 ≠ 顏色深淺量度指標', trap:'If DV is directly measurable (volume of juice), either is fine.' },
- { id:'f94', deck:'Exam Skills', q:'Why add an equal volume of distilled water to a Control tube in an enzyme inhibitor experiment?', zh:'對照組加等量水嘅真正原因', a:'To keep the **total volume** constant, so that the **substrate / enzyme concentration** remains the same across all set-ups (ensuring a **fair test**).', hook:'等量水 → 總體積不變 → 濃度不變。', trap:'Don\'t just write "to make it a fair test" without naming volume & concentration.' },
- { id:'f95', deck:'Exam Skills', q:'Why use (a) a cut-and-glued stem control, and (b) a cream-base-without-BPO control?', zh:'操作對照（切開再黏回）vs 無藥膏基質對照', a:'(a) **Control set-up (cut & glued stem)** proves the **cutting procedure itself has no effect** on the results. (b) **Control set-up (cream base without BPO)** isolates the active ingredient — never "no cream", which adds a second IV.', hook:'切開再黏回＝排除操作傷害；無BPO藥膏＝排除基質效應', trap:'Both ensure difference in DV is due to IV only.' },
- { id:'f96', deck:'Exam Skills', q:'Why repeat trials, and how do you "confirm" results?', zh:'重複試驗 vs Confirm 結果', a:'Repeat trials to increase **reliability** by reducing **individual difference / random error** (NEVER write "human error"). To **confirm**, repeat the experiment **to check if a similar pattern of results is obtained**.', hook:'禁寫 human error；confirm 要寫 similar pattern of results', trap:'Also know: test strips giving only a range = **semi-quantitative**.' },
- { id:'f97', deck:'Exam Skills', q:'Why does a heart valve open/close, vs what is its function?', zh:'心瓣開關原因 vs 功能', a:'**Function**: **prevent backflow of blood**. **Cause of opening/closing**: **pressure difference** across the two sides of the valve.', hook:'功能=防倒流；開關原因=壓力差。', trap:'Answering "prevent backflow" to a "why does it open" Q scores 0.' },
- { id:'f98', deck:'Exam Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling (tissue fluid build-up)**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to low plasma protein → higher blood ψ → less water returns by osmosis → swelling (tissue fluid build-up).' },
- { id:'f99', deck:'Exam Skills', q:'How do you explain a "Disease / Defect" Q (疾病／缺損題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
- { id:'f100', deck:'Exam Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
- { id:'f101', deck:'Exam Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
- { id:'f102', deck:'Exam Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' },
+ // === DSE EGG Skills: Data Analysis & Experiment (14 cards → total 102 flashcards!) ===
+ { id:'f89', deck:'DSE EGG Skills', q:'State the 2-mark formula for writing a "Conclusion" in Data Analysis.', zh:'DSE EGG 結論 2 分公式', a:'(1) **Data comparison** (usually comparing each group against the **Control**) + (2) **Direct answer to the Aim** (e.g. **promote / inhibit / no effect**). Check plural "conclusions"!', hook:'比較對照組數據 + 直接答 Aim（promote/inhibit/no effect）', trap:'Don\'t stop at quoting numbers without answering the Aim.' },
+ { id:'f90', deck:'DSE EGG Skills', q:'What MUST you calculate when two groups start with DIFFERENT initial totals?', zh:'基數不同時嚴禁比較淨數', a:'Calculate the **proportion / percentage** (e.g. `54/72 = 75%` vs `63/210 = 30%`) or **percentage decrease / percentage change** — NEVER compare raw counts.', hook:'總數唔同必轉百分比（%）或比例。', trap:'Classic DSE EGG trap (mice sites & acne BPO trial).' },
+ { id:'f91', deck:'DSE EGG Skills', q:'How should you phrase a Control group\'s change if it ALSO drops 40% while treatment drops 80%?', zh:'對照組自身亦有變化點寫？', a:'"The reduction is **not due to [treatment] alone**, because the **control group also showed a 40% decrease** (other factors contributed)."', hook:'對照組跌咗就一定要話 not due to X alone。', trap:'Never claim full causation ignoring the control drop.' },
+ { id:'f92', deck:'DSE EGG Skills', q:'Give the exact IV wording for (a) boiled vs fresh liver, and (b) with vs without enzyme X.', zh:'自變項（IV）精準寫法', a:'(a) **`the type of liver`** (distinct categories). (b) **`the presence of enzyme X`** (present vs absent).', hook:'唔同種類用 the type of；有無用 the presence of', trap:'Don\'t list raw values like "boiled liver and fresh liver" as the IV name.' },
+ { id:'f93', deck:'DSE EGG Skills', q:'Distinguish "DV" vs "Method of measurement" in an iodine starch digestibility test.', zh:'間接 DV vs 量度方法', a:'**DV**: `digestibility of starchy food` (conceptual variable). **Method of measurement**: `intensity of blue-black colour in iodine test`.', hook:'概念變項 ≠ 顏色深淺量度指標', trap:'If DV is directly measurable (volume of juice), either is fine.' },
+ { id:'f94', deck:'DSE EGG Skills', q:'Why add an equal volume of distilled water to a Control tube in an enzyme inhibitor experiment?', zh:'對照組加等量水嘅真正原因', a:'To keep the **total volume** constant, so that the **substrate / enzyme concentration** remains the same across all set-ups (ensuring a **fair test**).', hook:'等量水 → 總體積不變 → 濃度不變。', trap:'Don\'t just write "to make it a fair test" without naming volume & concentration.' },
+ { id:'f95', deck:'DSE EGG Skills', q:'Why use (a) a cut-and-glued stem control, and (b) a cream-base-without-BPO control?', zh:'操作對照（切開再黏回）vs 無藥膏基質對照', a:'(a) **Control set-up (cut & glued stem)** proves the **cutting procedure itself has no effect** on the results. (b) **Control set-up (cream base without BPO)** isolates the active ingredient — never "no cream", which adds a second IV.', hook:'切開再黏回＝排除操作傷害；無BPO藥膏＝排除基質效應', trap:'Both ensure difference in DV is due to IV only.' },
+ { id:'f96', deck:'DSE EGG Skills', q:'Why repeat trials, and how do you "confirm" results?', zh:'重複試驗 vs Confirm 結果', a:'Repeat trials to increase **reliability** by reducing **individual difference / random error** (NEVER write "human error"). To **confirm**, repeat the experiment **to check if a similar pattern of results is obtained**.', hook:'禁寫 human error；confirm 要寫 similar pattern of results', trap:'Also know: test strips giving only a range = **semi-quantitative**.' },
+ { id:'f97', deck:'DSE EGG Skills', q:'Why does a heart valve open/close, vs what is its function?', zh:'心瓣開關原因 vs 功能', a:'**Function**: **prevent backflow of blood**. **Cause of opening/closing**: **pressure difference** across the two sides of the valve.', hook:'功能=防倒流；開關原因=壓力差。', trap:'Answering "prevent backflow" to a "why does it open" Q scores 0.' },
+ { id:'f98', deck:'DSE EGG Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling (tissue fluid build-up)**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to low plasma protein → higher blood ψ → less water returns by osmosis → swelling (tissue fluid build-up).' },
+ { id:'f99', deck:'DSE EGG Skills', q:'How do you explain a "Disease / Defect" Q (DSE EGG 雜病題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
+ { id:'f100', deck:'DSE EGG Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
+ { id:'f101', deck:'DSE EGG Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
+ { id:'f102', deck:'DSE EGG Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' },
 
  // === Genetics & Mutation (10 new cards from @alittlecell HKDSE syllabus) ===
  { id:'f103', deck:'Genetics & Mutation', q:'State the 4 features of the genetic code in HKDSE Biology.', zh:'遺傳密碼 4 大性質', a:'1. **Triplet code** (3 bases = 1 codon = 1 amino acid). 2. **Degenerate** (more than one codon can code for the same amino acid). 3. **Non-overlapping**. 4. **Universal** across almost all organisms.', hook:'三聯體、簡併、不重疊、通用', trap:'Degeneracy is why a base substitution can still produce the same protein.' },
@@ -2048,7 +2092,7 @@ const MCQS = [
  // Photo & Resp (6)
  { id:'m15', topic:'Photo & Resp', q:'Where does the O₂ gas released during photosynthesis come from directly?', opts:['Carbon dioxide fixation in the stroma','Photolysis of water on the thylakoid membrane','Breakdown of glucose in the cytoplasm','Reduction of 3-C compound to triose phosphate'], ans:1, exp:'氧氣源自光化學反應中「水之光解（photolysis of water）」：H₂O → H⁺ + e⁻ + O₂。' },
  { id:'m16', topic:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after a plant is placed in complete darkness?', opts:['Enzymes in the Calvin cycle are denatured in the dark','ATP and NADPH from photochemical reactions are no longer supplied','CO₂ cannot enter through stomata in the light','Water photolysis consumes all glucose'], ans:1, exp:'卡爾文循環雖不直接需光，但依賴光反應持續供應 ATP 和 NADPH。' },
- { id:'m17', topic:'Photo & Resp', q:'On a graph of photosynthesis rate against temperature, at 35°C photosynthesis rate equals respiration rate. Which term applies?', opts:['It is the compensation point','It is the light saturation point','There is no net gas exchange (NOT called compensation point)','Temperature is no longer affecting enzymes'], ans:2, exp:'超經典陷阱：Compensation point 只適用於 X 軸為 **light intensity**。溫度圖只可寫 no net gas exchange。' },
+ { id:'m17', topic:'Photo & Resp', q:'On a graph of photosynthesis rate against temperature, at 35°C photosynthesis rate equals respiration rate. Which term applies?', opts:['It is the compensation point','It is the light saturation point','There is no net gas exchange (NOT called compensation point)','Temperature is no longer affecting enzymes'], ans:2, exp:'DSE EGG 超經典陷阱：Compensation point 只適用於 X 軸為 **light intensity**。溫度圖只可寫 no net gas exchange。' },
  { id:'m18', topic:'Photo & Resp', q:'Which stage of aerobic respiration releases CO₂?', opts:['Glycolysis and ETC','Link reaction and Krebs cycle','Glycolysis only','Oxidative phosphorylation on cristae'], ans:1, exp:'糖解作用與電子傳遞鏈均不釋放 CO₂；CO₂ 只於線粒體基質嘅 Link reaction 和 Krebs cycle 釋出。' },
  { id:'m19', topic:'Photo & Resp', q:'What is the exact role of oxygen in aerobic respiration?', opts:['Combines with glucose in glycolysis','Acts as the final electron acceptor at the ETC on the inner mitochondrial membrane, forming water','Carries electrons to the Calvin cycle','Converts pyruvate directly to lactic acid'], ans:1, exp:'O₂ 在線粒體內膜電子傳遞鏈末端作最終電子受體，結合 H⁺ 與 e⁻ 生成 H₂O。' },
  { id:'m20', topic:'Photo & Resp', q:'Which correctly contrasts anaerobic respiration in human muscle vs yeast?', opts:['Muscle: lactic acid + CO₂; Yeast: ethanol only','Muscle: lactic acid (NO CO₂); Yeast: ethanol + CO₂','Both produce CO₂ and a large amount of ATP','Both occur inside the mitochondrial matrix'], ans:1, exp:'兩者均於細胞質行 glycolysis 淨產少量 ATP（2 ATP）；人類肌肉產乳酸（無 CO₂。），酵母產乙醇 + CO₂。' },
@@ -2057,23 +2101,23 @@ const MCQS = [
  { id:'m21', topic:'Coord & Immunity', q:'When focusing on a NEAR object, what happens in the human eye?', opts:['Ciliary muscles relax → suspensory ligaments tighten → lens thinner','Ciliary muscles contract → tension in suspensory ligaments decreases → lens becomes thicker / more convex','Suspensory ligaments contract → lens pushed flatter','Circular iris muscles relax → pupil dilates'], ans:1, exp:'看近物：睫狀肌收縮 → 懸韌帶張力下降（slacken，❌ 不可寫韌帶收縮）→ 晶狀體靠彈性變厚更凸。' },
  { id:'m22', topic:'Coord & Immunity', q:'A patient can feel pain when a leg is pricked, but cannot voluntarily move the leg and has no knee-jerk reflex. Where is the damage?', opts:['Sensory neurone','Cerebrum','Motor neurone','Eardrum'], ans:2, exp:'感覺到痛證明感覺神經與大腦完好；不能動且無膝跳反射 → 運動神經元（motor neurone）受損。' },
  { id:'m23', topic:'Coord & Immunity', q:'Why is nerve transmission across a synapse unidirectional?', opts:['Impulses bounce off the myelin sheath','Neurotransmitter vesicles exist only on the presynaptic side and receptors only on the postsynaptic side','The synaptic cleft prevents diffusion backwards','ATP is only found in the postsynaptic cell'], ans:1, exp:'單向傳導關鍵：囊泡只存在於突觸前膜一側，特異受體只存在於突觸後膜一側。' },
- { id:'m24', topic:'Coord & Immunity', q:'Which is a CHEMICAL barrier rather than a physical barrier?', opts:['Skin keratin layer','Mucus in the trachea','Lysozyme in tears and saliva','Blood clot fibrin mesh'], ans:2, exp:'重點陷阱：Mucus 只係**物理屏障**（困住病原體，不殺菌）；胃酸、溶菌酶（lysozyme）、皮脂先係化學屏障。' },
+ { id:'m24', topic:'Coord & Immunity', q:'Which is a CHEMICAL barrier rather than a physical barrier?', opts:['Skin keratin layer','Mucus in the trachea','Lysozyme in tears and saliva','Blood clot fibrin mesh'], ans:2, exp:'DSE EGG 重點陷阱：Mucus 只係**物理屏障**（困住病原體，不殺菌）；胃酸、溶菌酶（lysozyme）、皮脂先係化學屏障。' },
  { id:'m25', topic:'Coord & Immunity', q:'On an antibody graph, there is a sudden vertical (~90°) spike immediately after Day 20. What caused it?', opts:['First vaccination dose','Booster vaccination dose','Injection of ready-made antibodies (artificial passive immunity)','Memory cells differentiating instantly'], ans:2, exp:'即使係二次免疫（booster）仍需短暫潛伏期上升；零延遲垂直暴升 = 直接注射現成抗體（被動免疫）。' },
  { id:'m26', topic:'Coord & Immunity', q:'Which cellular adaptation enables plasma cells to secrete large amounts of antibodies?', opts:['Large central vacuole and chloroplasts','Abundant rough ER and abundant mitochondria','Absence of ribosomes and thin cuticle','Thick lignified walls'], ans:1, exp:'2025 LQ 考點：抗體屬蛋白質 → 需大量粗糙內質網（rER）合成 + 大量線粒體供 ATP。' },
 
  // Compulsory Core & Plants (5)
  { id:'m27', topic:'Core & Plants', q:'What happens to a red blood cell placed in a concentrated sucrose solution?', opts:['Becomes turgid','Undergoes plasmolysis and becomes flaccid','Loses water by osmosis and undergoes shrinks and becomes wrinkled','Bursts (bursts)'], ans:2, exp:'紅血球無細胞壁：高滲失水皺縮（shrinking and wrinkling）；低滲脹爆（bursting）。切忌寫 flaccid / plasmolysis。' },
- { id:'m28', topic:'Core & Plants', q:'Why does inhibiting root respiration also reduce water absorption by osmosis?', opts:['Osmosis directly consumes ATP','Less ATP → less active transport of minerals → less steep water potential gradient → less osmosis','Water stops evaporating from leaves immediately','Xylem walls collapse without ATP'], ans:1, exp:'經典串連題：主動運輸礦物質減慢 → 根毛細胞內水勢冇咁低 → 水勢梯度變平緩 → 滲透吸水同步下降。' },
+ { id:'m28', topic:'Core & Plants', q:'Why does inhibiting root respiration also reduce water absorption by osmosis?', opts:['Osmosis directly consumes ATP','Less ATP → less active transport of minerals → less steep water potential gradient → less osmosis','Water stops evaporating from leaves immediately','Xylem walls collapse without ATP'], ans:1, exp:'DSE EGG 經典串連題：主動運輸礦物質減慢 → 根毛細胞內水勢冇咁低 → 水勢梯度變平緩 → 滲透吸水同步下降。' },
  { id:'m29', topic:'Core & Plants', q:'An unaffected father and unaffected mother have an affected daughter. Which inheritance pattern is RULED OUT?', opts:['Autosomal recessive','Autosomal dominant','X-linked recessive','Codominance'], ans:2, exp:'患病女兒若屬 X-linked recessive（X^a X^a），必由父親繼承一條 X^a，即父親必患病，與「父親正常」矛盾。因此排除 X-linked recessive。' },
- { id:'m30', topic:'Core & Plants', q:'What is the primary function of the waxy cuticle on a leaf epidermis?', opts:['To allow sunlight to pass through','To reduce/prevent excess water loss by evaporation','To absorb CO₂ from the air','To store starch'], ans:1, exp:'陷阱：Cuticle 功能係減少水分蒸發流失，切勿寫「透光」。' },
+ { id:'m30', topic:'Core & Plants', q:'What is the primary function of the waxy cuticle on a leaf epidermis?', opts:['To allow sunlight to pass through','To reduce/prevent excess water loss by evaporation','To absorb CO₂ from the air','To store starch'], ans:1, exp:'DSE EGG 陷阱：Cuticle 功能係減少水分蒸發流失，切勿寫「透光」。' },
  { id:'m31', topic:'Core & Plants', q:'Why does waterlogged soil often cause nitrogen deficiency in crop plants?', opts:['Too much water promotes nitrogen-fixing bacteria','Anaerobic conditions favour denitrifying bacteria converting NO₃⁻ to N₂ gas','Nitrifying bacteria convert N₂ into proteins','Roots burst'], ans:1, exp:'水浸缺氧（anaerobic）有利反硝化細菌將有用嘅 NO₃⁻ 還原成 N₂ 氣體散失。' },
 
- // Exam Skills: Data Analysis & Experiment (5)
- { id:'m32', topic:'Exam Skills', q:'In an acne trial, initial count is 28.1 (Group A) and 44.2 (Group B). How must you compare BPO effectiveness?', opts:['Compare raw decrease directly','Compare percentage decrease because initial baselines differ','Ignore Group A completely','Calculate the average of 28.1 and 44.2'], ans:1, exp:'初始基數不同時嚴禁比較淨減量，必須計 percentage decrease 才公平。' },
- { id:'m33', topic:'Exam Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
- { id:'m34', topic:'Exam Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
- { id:'m35', topic:'Exam Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
- { id:'m36', topic:'Exam Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' },
+ // DSE EGG Skills: Data Analysis & Experiment (5)
+ { id:'m32', topic:'DSE EGG Skills', q:'In an acne trial, initial count is 28.1 (Group A) and 44.2 (Group B). How must you compare BPO effectiveness?', opts:['Compare raw decrease directly','Compare percentage decrease because initial baselines differ','Ignore Group A completely','Calculate the average of 28.1 and 44.2'], ans:1, exp:'初始基數不同時嚴禁比較淨減量，必須計 percentage decrease 才公平。' },
+ { id:'m33', topic:'DSE EGG Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
+ { id:'m34', topic:'DSE EGG Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
+ { id:'m35', topic:'DSE EGG Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
+ { id:'m36', topic:'DSE EGG Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' },
 
  // Genetics & Ecology + Gas/Plants (8 new MCQs → 44 total)
  { id:'m37', topic:'Genetics & Ecology', q:'A DNA template strand reads 3\'-TAC GGA-5\'. What is the complementary mRNA sequence transcribed?', opts:['5\'-ATG CCT-3\'','5\'-AUG CCU-3\'','5\'-UAC GGA-3\'','5\'-TAC GGA-3\''], ans:1, exp:'轉錄配對規則為 A→U、T→A、C↔G（RNA 絕無 T），所以 TAC GGA 對應 AUG CCU。' },
@@ -2244,7 +2288,7 @@ const STRUCTURED_QS = [
  {
  id:'sq11', topic:'Photo & Resp', marks:3,
  q:'Why does a plant wilt on a hot, sunny afternoon even if the soil contains some water? (3 marks)',
- zh:'解釋炎熱下午植物枯萎的原因（完整鏈）。',
+ zh:'解釋炎熱下午植物枯萎的原因（DSE EGG 完整鏈）。',
  hint:'Transpiration > absorption → net water loss → thin-walled cells flaccid & plasmolysed → loss of turgidity.',
  model:'High temperature and light intensity raise the transpiration rate above the rate of water absorption, causing a net water loss. Thin-walled mesophyll, cortex and pith cells lose water by osmosis and become flaccid and plasmolysed. The loss of turgidity removes support, causing the plant to wilt.',
  keywords:[
@@ -2271,7 +2315,7 @@ const STRUCTURED_QS = [
  {
  id:'sq13', topic:'Coord & Immunity', marks:4,
  q:'Explain how Botox (which blocks neurotransmitter release at the neuromuscular junction) prevents muscle contraction. (4 marks)',
- zh:'實戰題：解釋肉毒桿菌素於神經肌肉接點如何阻止肌肉收縮。',
+ zh:'DSE EGG Drilling：解釋肉毒桿菌素於神經肌肉接點如何阻止肌肉收縮。',
  hint:'Vesicles/neurotransmitter → synaptic cleft → receptors on muscle membrane → electrical impulse → contraction.',
  model:'Botox prevents synaptic vesicles from releasing neurotransmitters into the synaptic cleft. Therefore, neurotransmitters cannot bind to specific receptors on the muscle fibre membrane. No electrical impulse is generated along the muscle fibre, so the muscle cannot contract.',
  keywords:[
@@ -2297,7 +2341,7 @@ const STRUCTURED_QS = [
  {
  id:'sq15', topic:'Coord & Immunity', marks:4,
  q:'Explain why an inflamed insect bite becomes RED and SWOLLEN. (4 marks)',
- zh:'模擬題：解釋發炎患處為何又紅又腫。',
+ zh:'DSE EGG Xmas Mock：解釋發炎患處為何又紅又腫。',
  hint:'Red = vasodilation of arterioles → blood flow. Swollen = capillary permeability ↑ → tissue fluid accumulates (formation > removal).',
  model:'Histamine causes vasodilation of arterioles, increasing blood flow to the skin surface so the area turns red. Histamine also increases the permeability of capillary walls, causing more fluid to leak out. Tissue fluid accumulates because the rate of formation exceeds the rate of removal, resulting in swelling.',
  keywords:[
@@ -2308,11 +2352,11 @@ const STRUCTURED_QS = [
  ]
  },
 
- // Exam Skills & Core (5)
+ // DSE EGG Skills & Core (5)
  {
- id:'sq16', topic:'Exam Skills', marks:4,
+ id:'sq16', topic:'DSE EGG Skills', marks:4,
  q:'In coeliac disease, intestinal villi become flattened. Explain why this causes watery diarrhoea. (4 marks)',
- zh:'實戰題：乳糜瀉絨毛變平，解釋為何引致水樣腹瀉。',
+ zh:'DSE EGG Drilling：乳糜瀉絨毛變平，解釋為何引致水樣腹瀉。',
  hint:'Smaller SA → less food absorbed → lumen ψ drops → less steep ψ gradient → less water absorbed by osmosis.',
  model:'Flattened villi have a smaller surface area for absorption, so fewer digested food molecules (e.g. glucose and amino acids) are absorbed and more remain in the intestinal lumen. This lowers the water potential of the lumen contents, creating a less steep water potential gradient between the lumen and blood. Consequently, less water is absorbed by osmosis, leaving watery faeces (diarrhoea).',
  keywords:[
@@ -2323,7 +2367,7 @@ const STRUCTURED_QS = [
  ]
  },
  {
- id:'sq17', topic:'Exam Skills', marks:4,
+ id:'sq17', topic:'DSE EGG Skills', marks:4,
  q:'In a pedigree, unaffected parents (I-1, I-2) have an affected daughter (II-3). Deduce whether the condition is dominant or recessive, and whether it can be X-linked recessive. (4 marks)',
  zh:'父母正常（I-1, I-2）生下患病女兒（II-3）：推斷顯隱性並檢驗是否可為 X-linked recessive。',
  hint:'Step 1: unaffected × unaffected → affected = recessive. Step 2: affected daughter (X^a X^a) must get X^a from father (I-1), who is unaffected.',
@@ -2336,9 +2380,9 @@ const STRUCTURED_QS = [
  ]
  },
  {
- id:'sq18', topic:'Exam Skills', marks:3,
+ id:'sq18', topic:'DSE EGG Skills', marks:3,
  q:'An acne cream trial drops lesions from 28.1 to 14.0 (non-inflammatory) and 44.2 to 13.3 (inflammatory). Evaluate effectiveness across the two types. (3 marks)',
- zh:'模擬題：初始暗瘡數目不同，評估 BPO 對兩類暗瘡的成效。',
+ zh:'DSE EGG Xmas Mock：初始暗瘡數目不同，評估 BPO 對兩類暗瘡的成效。',
  hint:'Calculate percentage decrease. Non-inf = ~50.2%; Inf = ~69.9%. Compare AND conclude.',
  model:'Both types decrease after treatment, showing the cream is effective. Because initial numbers differ (28.1 vs 44.2), compare percentage decrease: non-inflammatory fell by 50.2% ((28.1−14.0)/28.1), whereas inflammatory fell by 69.9% ((44.2−13.3)/44.2). Thus, the cream is more effective for inflammatory acne than non-inflammatory acne.',
  keywords:[
@@ -2348,9 +2392,9 @@ const STRUCTURED_QS = [
  ]
  },
  {
- id:'sq19', topic:'Exam Skills', marks:3,
+ id:'sq19', topic:'DSE EGG Skills', marks:3,
  q:'In a plant stem ringing experiment, a control stem is cut and glued back together. Why is this control set-up needed? (3 marks)',
- zh:'實驗題：說明「切開再黏回」對照實驗的目的。',
+ zh:'DSE EGG Exp 2：說明「切開再黏回」對照實驗的目的。',
  hint:'Cutting procedure itself has NO effect → ensures DV difference is due to removal of vascular tissue ONLY.',
  model:'This control set-up proves that the cutting and gluing procedure itself has no effect on the results. It ensures that any difference in growth or sugar transport in the experimental stems is due to the removal of the specific vascular tissue (phloem or xylem) alone.',
  keywords:[
@@ -2360,9 +2404,9 @@ const STRUCTURED_QS = [
  ]
  },
  {
- id:'sq20', topic:'Exam Skills', marks:3,
+ id:'sq20', topic:'DSE EGG Skills', marks:3,
  q:'Explain why a seedling planted in magnesium-deficient solution has a lower dry mass than one in complete nutrient solution. (3 marks)',
- zh:'疾病／缺損題：解釋缺鎂幼苗乾重較低的原因。',
+ zh:'DSE EGG 雜病題：解釋缺鎂幼苗乾重較低的原因。',
  hint:'No Mg → no chlorophyll → less photosynthesis → lower food production (net food consumption) → lower dry mass.',
  model:'Magnesium is essential for chlorophyll synthesis. Without magnesium, less chlorophyll is synthesised, so the seedling cannot carry out photosynthesis efficiently. Food production falls below food consumption (net food consumption), resulting in less organic matter accumulated and a lower dry mass.',
  keywords:[
@@ -2557,12 +2601,12 @@ const ESSAYS = [
  cmark:['Separate clear paragraphs for arteries, veins & contrast','Used "elastic recoil" (not just heart pumping)','Mentioned "valves prevent backflow" + "skeletal muscle contraction"','No confusion between capillaries and veins']
  },
  {
- id:'es3', year:'2018 Paper 1B Q11', title:'Journey of a Carbon Atom (Dinosaur → Fossil → Sharon\'s Breath)',
+ id:'es3', year:'2018 Paper 1B Q11', title:'Journey of a Carbon Atom (Dinosaur → Fossil → Human Breath)',
  zh:'碳循環旅程（恐龍 → 化石 → 人類呼氣）',
  paragraphs:[
  'Paragraph 1 — Burial & Fossilisation: Organic carbon compounds in the dinosaur were buried under sediment under high pressure & temperature over millions of years without full decomposition → formed fossil fuels (coal/oil).',
  'Paragraph 2 — Release to Atmosphere: Humans extract and burn fossil fuels (combustion) → releases carbon dioxide (CO₂) into the atmosphere.',
- 'Paragraph 3 — Food Chain to Human: Terrestrial plants absorb CO₂ during photosynthesis → synthesise glucose/starch/organic compounds → ingested by Sharon (or livestock then Sharon) → digested & absorbed → broken down via aerobic respiration in cells → exhaled as CO₂.'
+ 'Paragraph 3 — Food Chain to Human: Terrestrial plants absorb CO₂ during photosynthesis → synthesise glucose/starch/organic compounds → ingested by a human (or livestock then a human) → digested & absorbed → broken down via aerobic respiration in cells → exhaled as CO₂.'
  ],
  connectors:['Over millions of years,','During combustion,','Subsequently,','Finally, through respiration,'],
  cmark:['Logical chronological flow from past to present','Named EVERY transformation (fossilisation → combustion → photosynthesis → ingestion → respiration)','No skipped arrow (e.g. plant must fix CO₂ before animal eats it)','Exact terms: decomposition, combustion, aerobic respiration']
@@ -2607,7 +2651,7 @@ const TRAPS = [
  { id:'t3', cat:'Enzymes', bad:'"Enzymes are denatured/killed at low temperature."', good:'"Low temp → ↓ **kinetic energy** → **inactive (reversible)**, NOT denatured."', why:'Enzymes are proteins, not living cells; only high heat/extreme pH denatures.' },
  { id:'t4', cat:'Evolution', bad:'"Antibiotics kill viruses & make resistant bacteria increase in number."', good:'"Antibiotics target **bacteria only**; **random mutation** occurs first; **proportion** of resistant bacteria increases."', why:'Two traps: viruses are acellular + natural selection uses PROPORTION.' },
  { id:'t5', cat:'Photo & Resp', bad:'"CO₂ or temperature is limiting at plateau (on a light graph)."', good:'"At plateau, light intensity is **no longer limiting**; **other factor(s)** become limiting."', why:'Don\'t blindly guess CO₂/temp unless shown in data.' },
- { id:'t6', cat:'Photo & Resp', bad:'"Compensation point at 35°C (on a temperature graph)."', good:'"**Compensation point** ONLY applies when **light intensity** is on the X-axis."', why:'Exam Plant Concept trap — write "no net gas exchange" instead.' },
+ { id:'t6', cat:'Photo & Resp', bad:'"Compensation point at 35°C (on a temperature graph)."', good:'"**Compensation point** ONLY applies when **light intensity** is on the X-axis."', why:'DSE EGG Plant Concept trap — write "no net gas exchange" instead.' },
  { id:'t7', cat:'Photo & Resp', bad:'"Respiration produces energy."', good:'"Respiration **releases energy** (to synthesise **ATP**)."', why:'Energy cannot be created or destroyed.' },
  { id:'t8', cat:'E1', bad:'"Blood capillaries constrict / move deeper in cold weather."', good:'"**Skin arterioles constrict (vasoconstriction)** → less blood flows through surface capillaries."', why:'Capillaries have no muscle wall and never move.' },
  { id:'t9', cat:'E1', bad:'"Sweating cools the body because sweat is cold."', good:'"**Evaporation of sweat absorbs latent heat of vaporisation** from the body."', why:'Sweating fails to cool well in high humidity.' },
@@ -2619,14 +2663,14 @@ const TRAPS = [
  { id:'t15', cat:'E3', bad:'"Use antiseptic on lab bench / disinfectant on skin."', good:'"**Disinfectant** = non-living surfaces; **antiseptic** = living skin/wounds."', why:'Always state living vs non-living surface.' },
  { id:'t16', cat:'E3', bad:'"Incubate school agar plates at 37°C."', good:'"Incubate at **25–30°C** to avoid culturing **human pathogens**."', why:'37°C is human body temperature.' },
  { id:'t17', cat:'Immunity', bad:'"Vaccination blocks pathogens / Day 20 spike = booster."', good:'"Vaccine forms **memory cells** (faster/stronger secondary response); vertical spike = **antibody injection (passive)**."', why:'Active vs passive curve recognition.' },
- { id:'t18', cat:'Immunity', bad:'"Mucus is a chemical barrier that kills bacteria."', good:'"**Mucus** is a **physical barrier** (traps only); gastric acid / lysozyme are **chemical barriers**."', why:'Exam Disease Part 2 trap.' },
- { id:'t19', cat:'Exam Skills', bad:'"Control = fair test / Repeat reduces human error."', good:'"Control **omits/inactivates IV** (due to IV only); repeat increases **reliability** (reduces **individual difference**)."', why:'Zero marks for vague "human error" or "fair test".' },
- { id:'t20', cat:'Exam Skills', bad:'"Site B has more black mice (63 > 54)."', good:'"Initial totals differ → compare **proportion (%)** or **percentage decrease** (`54/72=75% vs 63/210=30%`)."', why:'Always normalise different baselines.' },
- { id:'t21', cat:'Exam Skills', bad:'"Area R dropped 80%, so male release caused all the drop."', good:'"Reduction is **not due to release alone** because **control Area S also dropped 40%**."', why:'Never ignore control group movement.' },
+ { id:'t18', cat:'Immunity', bad:'"Mucus is a chemical barrier that kills bacteria."', good:'"**Mucus** is a **physical barrier** (traps only); gastric acid / lysozyme are **chemical barriers**."', why:'DSE EGG Disease Part 2 trap.' },
+ { id:'t19', cat:'DSE EGG Skills', bad:'"Control = fair test / Repeat reduces human error."', good:'"Control **omits/inactivates IV** (due to IV only); repeat increases **reliability** (reduces **individual difference**)."', why:'Zero marks for vague "human error" or "fair test".' },
+ { id:'t20', cat:'DSE EGG Skills', bad:'"Site B has more black mice (63 > 54)."', good:'"Initial totals differ → compare **proportion (%)** or **percentage decrease** (`54/72=75% vs 63/210=30%`)."', why:'Always normalise different baselines.' },
+ { id:'t21', cat:'DSE EGG Skills', bad:'"Area R dropped 80%, so male release caused all the drop."', good:'"Reduction is **not due to release alone** because **control Area S also dropped 40%**."', why:'Never ignore control group movement.' },
  { id:'t22', cat:'Coord', bad:'"Suspensory ligaments contract / lens is pushed thicker."', good:'"Ciliary muscles contract → **tension in suspensory ligaments decreases (slacken)** → lens more convex."', why:'Ligaments are passive — only tension changes.' },
  { id:'t23', cat:'Coord', bad:'"Heart valves open to prevent backflow."', good:'"Function = **prevent backflow**; cause of opening/closing = **pressure difference**."', why:'Function ≠ physical cause.' },
- { id:'t24', cat:'Plants', bad:'"Cuticle lets light through / water evaporates out of stomata."', good:'"**Cuticle** reduces excess water loss; water **evaporates** from mesophyll film, vapour **diffuses** through stomata."', why:'Exam Plant Concept double trap.' },
- { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact Exam Drilling 1-word precision.' },
+ { id:'t24', cat:'Plants', bad:'"Cuticle lets light through / water evaporates out of stomata."', good:'"**Cuticle** reduces excess water loss; water **evaporates** from mesophyll film, vapour **diffuses** through stomata."', why:'DSE EGG Plant Concept double trap.' },
+ { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact DSE EGG Drilling 1-word precision.' },
  { id:'t26', cat:'Genetics', bad:'"DNA transcribes into mRNA with Thymine (T)."', good:'"mRNA uses **Uracil (U)** instead of Thymine (`A→U, T→A, C↔G`)."', why:'Classic transcription base-pairing error.' },
  { id:'t27', cat:'Genetics', bad:'"A single-base substitution always ruins the protein."', good:'"Genetic code is **degenerate** — substitution may code the **same amino acid** (silent); **deletion** causes **frameshift**."', why:'Contrast substitution vs deletion clearly.' },
  { id:'t28', cat:'Plants', bad:'"Bubble potometer directly measures transpiration rate."', good:'"Measures **rate of water uptake** (some water is used in **photosynthesis** & **turgidity**)."', why:'Standard HKDSE Paper 1 practical question.' },
@@ -2798,7 +2842,39 @@ const FEYNMAN = [
   }
 ];
 
+const VIDEO_RESOURCES = [
+ { group:'@alittlecell 全範圍速查 + UNI.BIOLOGY E1', color:'accent', items:[
+ { title:'@alittlecell E1 Ch1 Water [字幕已驗證]', url:'https://www.youtube.com/watch?v=Nw0oToLHvw4', note:'19m36s — 泌尿系統、腎元超濾/proximal convoluted tubule、ADH、透析逆流' },
+ { title:'@alittlecell E1 Ch2 Thermoreg [字幕已驗證]', url:'https://www.youtube.com/watch?v=KNW24uWL6t4', note:'⚠ 逐字稿口誤講 capillaries，DSE 必寫 arterioles' },
+ { title:'@alittlecell Body Defence [字幕已驗證]', url:'https://www.youtube.com/watch?v=596msggzT8M', note:'18m50s — 屏障、吞噬、B 細胞增殖與分化' },
+ { title:'@alittlecell Photosynthesis & Respiration (13m KO)', url:'https://www.youtube.com/watch?v=1PD5neCXsio', note:'考前 13 分鐘光暗反應＋呼吸步驟總整理' },
+ { title:'@alittlecell Basic Genetics (55m)', url:'https://www.youtube.com/watch?v=zUGTTTjMyeo', note:'遺傳圖譜、交叉圖與分子遺傳基礎' },
+ { title:'@alittlecell Cell Cycle & Division (30m)', url:'https://www.youtube.com/watch?v=ebSkQcka70g', note:'Mitosis vs Meiosis 比較與變異來源' },
+ { title:'@alittlecell Nitrogen Cycle Crash Course', url:'https://www.youtube.com/watch?v=e-L2j3s8Xm4', note:'4 類氮循環細菌速記' },
+ { title:'@alittlecell Molecular Genetics (18m 課文重點)', url:'https://www.youtube.com/watch?v=a1020Miop9E', note:'轉錄、轉譯、遺傳密碼性質、基因與染色體突變' },
+ { title:'@alittlecell Transpiration & Plant Transport (30m 課文重點)', url:'https://www.youtube.com/watch?v=jNIdzFJM260', note:'蒸騰作用、氣孔、蒸騰計、根毛吸水、木質部/韌皮部與支持' },
+ { title:'@alittlecell Gas Exchange in Humans (25m 課文重點)', url:'https://www.youtube.com/watch?v=Lu9CUnrzW9I', note:'換氣機制、氣囊適應特徵、O₂/CO₂ 運輸' },
+ { title:'@alittlecell Mastering Ecosystems (18m 課文重點)', url:'https://www.youtube.com/watch?v=jBafzrpj8WM', note:'生態關係、原生/次生演替、能量流與物質循環' },
+ { title:'UNI.BIOLOGY E1 Ch1 Osmoreg [字幕已驗證]', url:'https://www.youtube.com/watch?v=fgn_GW3KFA0', note:'Mindmap 版滲透調節關鍵字' },
+ { title:'UNI.BIOLOGY E1 Ch2 Thermoreg [字幕已驗證]', url:'https://www.youtube.com/watch?v=MVG15kltN-M', note:'Mindmap 版體溫調節' },
+ { title:'UNI.BIOLOGY E1 Ch3 Gas Content [章節時間戳]', url:'https://www.youtube.com/watch?v=lv0HMgfxagQ', note:'00:47 Breathing · 08:36 Heart · 14:25 Exercise · 20:01 BP graph' },
+ { title:'UNI.BIOLOGY E1 Ch4 Repro Cycle [章節時間戳]', url:'https://www.youtube.com/watch?v=ZJ9onI7_iT8', note:'00:49 Hormones · 03:20 Interactions · 09:21 Fertilisation' }
+ ]}
+];
 
+
+// Merge 24-chapter 5** enrichment modules (Parts A, B, C)
+(function mergeBioEnrichments() {
+  const mods = [window.BIO_ENRICH_A, window.BIO_ENRICH_B, window.BIO_ENRICH_C].filter(Boolean);
+  for (const m of mods) {
+    if (Array.isArray(m.flashcards)) EXTRA_FLASHCARDS.push(...m.flashcards);
+    if (Array.isArray(m.mcqs)) MCQS.push(...m.mcqs);
+    if (Array.isArray(m.structuredQs)) STRUCTURED_QS.push(...m.structuredQs);
+    if (Array.isArray(m.essays)) ESSAYS.push(...m.essays);
+    if (Array.isArray(m.traps)) TRAPS.push(...m.traps);
+    if (Array.isArray(m.feynman)) FEYNMAN.push(...m.feynman);
+  }
+})();
 
 const ALL_FLASHCARDS = FLASHCARDS.concat(EXTRA_FLASHCARDS);
 const STORAGE_KEY = 'hkdse_bio_mock_progress_v2';
@@ -3025,6 +3101,7 @@ function switchTab(tab) {
   if (tab === 'drill') renderDrill();
   if (tab === 'traps') renderTrapsTab();
   if (tab === 'fy') renderFeynman();
+  if (tab === 'notes') renderNotesTab();
 }
 
 // === TAB 1: WHITEBOARDS ===
@@ -3093,7 +3170,7 @@ function setWbStep(s) {
 }
 
 // === TAB 2: FLASHCARDS ===
-const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Mutation', 'Plants, Gas & Ecology', 'Digestion & Circulation', 'Repro, Growth & Cells', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
+const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Mutation', 'Plants, Gas & Ecology', 'Digestion & Circulation', 'Repro, Growth & Cells', 'Compulsory Core', 'DSE EGG Skills', 'Examiner Traps'];
 function rebuildFcQueue(forceShuffle = false) {
   let cards = ALL_FLASHCARDS;
   if (activeDeck === 'Review Queue') {
@@ -3322,7 +3399,7 @@ function reshuffleMcqs() {
   showToast('MCQs shuffled randomly');
 }
 function renderMcqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'DSE EGG Skills'];
   document.getElementById('mcq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="setMcqTopic(\'' + t + '\')">' + escHtml(t) + '</button>'
   ).join('');
@@ -3421,7 +3498,7 @@ function pickMcq(id, oi) {
 }
 
 function renderSqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'DSE EGG Skills'];
   document.getElementById('sq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeSqTopic ? 'pill-active' : '') + '" onclick="activeSqTopic=\'' + t + '\';renderSqs()">' + escHtml(t) + '</button>'
   ).join('');
@@ -3525,6 +3602,18 @@ function renderTrapsTab() {
       '<td class="trap-good">' + renderMdInline(t.good) + '<div class="trap-why">' + escHtml(t.why) + '</div></td>' +
     '</tr>'
   ).join('') || '<tr><td colspan="3" class="muted">No matching traps.</td></tr>';
+
+  const vgEl = document.getElementById('video-groups');
+  if (vgEl && Array.isArray(VIDEO_RESOURCES) && VIDEO_RESOURCES.length) {
+    vgEl.innerHTML = VIDEO_RESOURCES.map(g =>
+      '<div class="panel-card item-card">' +
+        '<div class="video-group-title">' + escHtml(g.group) + '</div>' +
+        '<ul class="video-list">' + g.items.map(it =>
+          '<li><a href="' + escHtml(it.url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(it.title) + '</a><span class="muted"> — ' + escHtml(it.note) + '</span></li>'
+        ).join('') + '</ul>' +
+      '</div>'
+    ).join('');
+  }
 }
 
 // === TAB 5: FEYNMAN ===
@@ -3734,6 +3823,131 @@ function toggleFontSize() {
   if (btn) btn.textContent = isLg ? 'A+' : 'A';
 }
 
+// === TAB 6: 24-CHAPTER 5** MASTERY NOTES ===
+let activeNoteGroup = 'ALL';
+let activeNoteId = null;
+let noteSearch = '';
+
+function cleanBioMath(s) {
+  return String(s || '')
+    .replace(/\$\$([\s\S]*?)\$\$/g, (_, inner) => '`' + inner.trim() + '`')
+    .replace(/\$([^$\n]+)\$/g, (_, inner) => inner
+      .replace(/\\text\{([^}]+)\}/g, '$1')
+      .replace(/\\xrightarrow\{([^}]+)\}/g, ' —[$1]→ ')
+      .replace(/\\rightarrow|\\to/g, '→')
+      .replace(/\\times/g, '×')
+      .replace(/\\infty/g, '∞')
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '$1/$2')
+      .replace(/_2/g, '₂').replace(/_3/g, '₃').replace(/_4/g, '₄').replace(/_6/g, '₆').replace(/_{12}/g, '₁₂')
+      .replace(/\^\{([^}]+)\}/g, '^$1').replace(/\\,/g, ' ').replace(/\\;/g, ' ')
+    );
+}
+
+function renderNotesMd(md) {
+  const lines = cleanBioMath(md).split(/\r?\n/);
+  const out = [];
+  let inUl = false, inOl = false;
+  const closeLists = () => {
+    if (inUl) { out.push('</ul>'); inUl = false; }
+    if (inOl) { out.push('</ol>'); inOl = false; }
+  };
+  for (const raw of lines) {
+    const t = raw.trim();
+    if (!t || t === '---') { closeLists(); continue; }
+    if (t.startsWith('### ')) { closeLists(); out.push('<h3>' + renderMdInline(t.slice(4)) + '</h3>'); continue; }
+    if (t.startsWith('#### ')) { closeLists(); out.push('<h4>' + renderMdInline(t.slice(5)) + '</h4>'); continue; }
+    if (/^[-*]\s+/.test(t)) {
+      if (inOl) { out.push('</ol>'); inOl = false; }
+      if (!inUl) { out.push('<ul>'); inUl = true; }
+      out.push('<li>' + renderMdInline(t.replace(/^[-*]\s+/, '')) + '</li>');
+      continue;
+    }
+    if (/^\d+\.\s+/.test(t)) {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (!inOl) { out.push('<ol>'); inOl = true; }
+      out.push('<li>' + renderMdInline(t.replace(/^\d+\.\s+/, '')) + '</li>');
+      continue;
+    }
+    closeLists();
+    out.push('<p>' + renderMdInline(t) + '</p>');
+  }
+  closeLists();
+  return out.join('');
+}
+
+function selectNoteGroup(g) { activeNoteGroup = g; activeNoteId = null; renderNotesTab(); }
+function selectNoteCh(id) { activeNoteId = id; renderNotesTab(); }
+
+function renderNotesTab() {
+  const packs = Array.isArray(window.BIO_PACKS_24CH) ? window.BIO_PACKS_24CH : [];
+  const grpEl = document.getElementById('notes-groups');
+  const chEl = document.getElementById('notes-chapters');
+  const viewEl = document.getElementById('notes-viewer');
+  if (!grpEl || !chEl || !viewEl) return;
+
+  const groups = ['ALL', 'Core Physiology & Plants', 'Ecology, Energy & Health', 'Genetics & Evolution', 'E1 Human Physiology'];
+  grpEl.innerHTML = groups.map(g => {
+    const cnt = g === 'ALL' ? packs.length : packs.filter(p => p.group === g).length;
+    const lbl = g === 'ALL' ? ('All (' + cnt + ')') : (g + ' (' + cnt + ')');
+    return '<button type="button" class="pill-btn ' + (activeNoteGroup === g ? 'pill-active' : '') + '" onclick="selectNoteGroup(\'' + g.replace(/'/g, "\\'") + '\')">' + escHtml(lbl) + '</button>';
+  }).join('');
+
+  const q = noteSearch.trim().toLowerCase();
+  const filtered = packs.filter(p => {
+    if (activeNoteGroup !== 'ALL' && p.group !== activeNoteGroup) return false;
+    if (!q) return true;
+    const hay = (p.title + ' ' + p.overview + ' ' + p.frameworks + ' ' + p.keyPoints + ' ' + p.selfTest).toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (!filtered.length) {
+    chEl.innerHTML = '';
+    viewEl.innerHTML = '<div class="panel-card item-card"><p class="muted">No matching chapters for "' + escHtml(noteSearch) + '".</p></div>';
+    return;
+  }
+  if (!activeNoteId || !filtered.some(p => p.id === activeNoteId)) activeNoteId = filtered[0].id;
+  chEl.innerHTML = filtered.map(p =>
+    '<button type="button" class="pill-btn ' + (p.id === activeNoteId ? 'pill-active' : '') + '" onclick="selectNoteCh(\'' + p.id + '\')">' + escHtml(p.title) + '</button>'
+  ).join('');
+
+  const cur = filtered.find(p => p.id === activeNoteId) || filtered[0];
+  viewEl.innerHTML =
+    '<div class="panel-card item-card">' +
+      '<div class="wb-head"><div><span class="badge">' + escHtml(cur.group) + '</span><h2 class="section-title" style="margin-top:6px;">' + escHtml(cur.title) + '</h2></div></div>' +
+      '<div class="rule-banner"><strong>5** One-Line Core:</strong> ' + renderMdInline(cleanBioMath(cur.overview)) + '</div>' +
+      '<div class="notes-jump-row">' +
+        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'fc\')">Practice Flashcards</button>' +
+        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'mcq\')">Practice MCQs</button>' +
+        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'sq\')">Auto-Graded SQs</button>' +
+        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'traps\')">Deduction Traps</button>' +
+      '</div>' +
+    '</div>' +
+    '<details class="notes-accordion" open>' +
+      '<summary>HKEAA Marking Scheme Keywords, 5** Answer Frameworks &amp; Deduction Traps</summary>' +
+      '<div class="notes-accordion-body notes-md">' + renderNotesMd(cur.frameworks) + '</div>' +
+    '</details>' +
+    '<details class="notes-accordion"' + (q ? ' open' : '') + '>' +
+      '<summary>Full Timestamped Lesson Key Points (Click to Expand / Collapse)</summary>' +
+      '<div class="notes-accordion-body notes-md">' + renderNotesMd(cur.keyPoints) + '</div>' +
+    '</details>' +
+    '<div class="panel-card item-card notes-selftest">' +
+      '<h3 style="margin:0 0 8px;">Active-Recall Self-Test Questions (No Spoilers)</h3>' +
+      '<div class="notes-md">' + renderNotesMd(cur.selfTest) + '</div>' +
+    '</div>';
+}
+
+function syncDynamicCounts() {
+  const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  setTxt('cnt-fc', ALL_FLASHCARDS.length);
+  setTxt('cnt-mcq', MCQS.length);
+  setTxt('cnt-sq', STRUCTURED_QS.length);
+  setTxt('cnt-essay', ESSAYS.length);
+  setTxt('cnt-traps', TRAPS.length);
+  setTxt('cnt-traps-head', TRAPS.length);
+  setTxt('cnt-fy', FEYNMAN.length);
+  setTxt('cnt-notes', Array.isArray(window.BIO_PACKS_24CH) ? window.BIO_PACKS_24CH.length : 0);
+}
+
 function initApp() {
   const isOffline = document.documentElement.hasAttribute('data-offline');
   if (isOffline) {
@@ -3752,8 +3966,11 @@ function initApp() {
   } catch (e) {}
   const searchEl = document.getElementById('trap-search');
   if (searchEl) searchEl.addEventListener('input', e => { trapSearch = e.target.value; renderTrapsTab(); });
+  const notesSearchEl = document.getElementById('notes-search');
+  if (notesSearchEl) notesSearchEl.addEventListener('input', e => { noteSearch = e.target.value; renderNotesTab(); });
   const fyIn = document.getElementById('fy-input');
   if (fyIn) fyIn.addEventListener('input', updateFyLiveMeter);
+  syncDynamicCounts();
   bindFcSwipe();
   rebuildFcQueue(true);
   rebuildMcqQueue(false);
