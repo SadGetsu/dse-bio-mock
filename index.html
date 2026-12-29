@@ -74,6 +74,20 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 .timer-val{font-weight:800;font-size:0.875rem;min-width:44px;color:var(--fg)}
 .nav-ico{width:16px;height:16px;flex-shrink:0}
 .btn-confirm-danger{background:var(--bg-err-soft)!important;border-color:var(--c-err)!important;color:var(--c-err)!important}
+.btn-rand-on{background:var(--bg-sky-soft)!important;border-color:var(--c-sky)!important;border-bottom-color:var(--c-sky-dark)!important;color:var(--c-sky-dark)!important}
+/* Duolingo Single-Card Random MCQ Arena */
+.mcq-arena{max-width:780px;margin:4px auto 0;display:flex;flex-direction:column;gap:12px}
+.mcq-arena-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.mcq-arena-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.streak-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:10px;background:var(--bg-warn-soft);border:2px solid var(--c-warn);color:var(--c-warn-dark);font-size:0.75rem;font-weight:800}
+.arena-bar-track{width:100%;height:12px;border-radius:999px;background:var(--bg-soft);border:2px solid var(--bd);overflow:hidden}
+.arena-bar-fill{position:relative;height:100%;border-radius:999px;background:var(--c-pri);transition:width 260ms cubic-bezier(0.22,1,0.36,1)}
+.arena-bar-fill::after{content:"";position:absolute;top:2px;left:6px;right:6px;height:3px;border-radius:999px;background:rgba(255,255,255,0.38)}
+.mcq-stage-q{font-family:var(--font-display);font-size:1.1875rem;font-weight:800;line-height:1.45}
+.mcq-arena-foot{display:flex;justify-content:flex-end;align-items:center;padding-top:4px}
+.mcq-next-btn{width:100%;min-height:50px;font-size:1rem}
+.mcq-done-card{max-width:600px;margin:8px auto;padding:36px 24px}
+.done-trophy{width:56px;height:56px;margin:0 auto 12px;border-radius:18px;background:var(--bg-warn-soft);border:2px solid var(--c-warn);color:var(--c-warn-dark);display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800}
 .filter-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .filter-bar-main{flex:1;min-width:220px}
 .mini-seg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--bg-soft);border:2px solid var(--bd);flex-shrink:0}
@@ -163,6 +177,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 /* Signature Tactile Flashcard */
 .fc-workspace{max-width:760px;margin:8px auto 0;display:flex;flex-direction:column;gap:14px}
 .fc-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.fc-top-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fc-card{position:relative;overflow:hidden;background:var(--bg-card);border:2px solid var(--bd);border-bottom:6px solid var(--bd);border-radius:24px;padding:28px 30px 24px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;cursor:pointer;box-shadow:var(--shadow-card);transition:transform 200ms cubic-bezier(0.22,1,0.36,1),border-color 160ms ease}
 .fc-card:hover{transform:translateY(-2px);border-color:var(--c-sky)}
 .fc-top-band{position:absolute;top:0;left:0;right:0;height:6px;background:var(--c-sky)}
@@ -359,14 +374,14 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     </div>
     <div class="nav-telemetry-row">
       <nav class="tab-strip" aria-label="Revision sections">
-        <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tab-lbl-full">Whiteboards</span><span class="tab-lbl-short">Boards</span> <span class="tab-count">12</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span class="tab-lbl-full">Flashcards</span><span class="tab-lbl-short">Cards</span> <span class="tab-count">122</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tab-lbl-full">Whiteboards</span><span class="tab-lbl-short">Boards</span> <span class="tab-count">16</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span class="tab-lbl-full">Flashcards</span><span class="tab-lbl-short">Cards</span> <span class="tab-count">150</span></button>
         <button type="button" class="tab-btn" data-tab-btn="drill" onclick="switchTab('drill')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg><span class="tab-lbl-full">Past-Paper Drill</span><span class="tab-lbl-short">Drill</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="tab-lbl-full">Exam Traps</span><span class="tab-lbl-short">Traps</span> <span class="tab-count">30</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-lbl-full">Feynman</span><span class="tab-lbl-short">Feynman</span> <span class="tab-count">9</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="tab-lbl-full">Exam Traps</span><span class="tab-lbl-short">Traps</span> <span class="tab-count">35</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-lbl-full">Feynman</span><span class="tab-lbl-short">Feynman</span> <span class="tab-count">12</span></button>
       </nav>
       <div class="telemetry-strip" aria-label="Progress summary">
-        <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 122</strong></span>
+        <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 150</strong></span>
         <span class="tel-dot" aria-hidden="true">·</span>
         <span class="tel-item">Review <strong id="stat-review" class="mono">0</strong></span>
         <span class="tel-dot" aria-hidden="true">·</span>
@@ -412,11 +427,14 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div id="fc-decks" class="selector-rail"></div>
       <div class="fc-workspace">
         <div class="fc-toolbar">
-          <span id="fc-pos" class="badge mono">1 / 122</span>
+          <div class="fc-top-meta">
+            <span id="fc-pos" class="badge mono">1 / 150</span>
+            <button type="button" id="fc-rand-btn" class="btn-ghost btn-compact btn-rand-on" onclick="toggleFcRandom()">Random: ON</button>
+          </div>
           <div class="btn-row">
             <button type="button" class="btn-ghost btn-compact" onclick="prevFc()">Prev</button>
+            <button type="button" class="btn-ghost btn-compact" onclick="surpriseFc()">Random</button>
             <button type="button" class="btn-ghost btn-compact" onclick="rebuildFcQueue(true)">Shuffle</button>
-            <button type="button" class="btn-ghost btn-compact" onclick="nextFc()">Next</button>
             <button type="button" id="fc-reset-btn" class="btn-ghost btn-compact danger-text" onclick="armResetProgress()">Reset</button>
           </div>
         </div>
@@ -432,8 +450,8 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     <!-- TAB 3: PAST-PAPER DRILL -->
     <section data-tab-panel="drill" class="section-stack hidden">
       <div class="seg-track" role="tablist" aria-label="Drill format">
-        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">MCQs (44)</button>
-        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (26)</button>
+        <button type="button" class="seg-btn" data-drill-btn="mcq" onclick="switchDrillSub('mcq')">Random MCQs (60)</button>
+        <button type="button" class="seg-btn" data-drill-btn="sq" onclick="switchDrillSub('sq')">Structured Qs (32)</button>
         <button type="button" class="seg-btn" data-drill-btn="essay" onclick="switchDrillSub('essay')">Paper 1B Essays (6)</button>
       </div>
       <div id="drill-mcq-pane" class="section-stack">
@@ -460,7 +478,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div class="panel-card item-card">
         <div class="wb-head">
           <div>
-            <h2 class="section-title">Top 30 HKEAA Exam Traps</h2>
+            <h2 class="section-title">Top 35 HKEAA Exam Traps</h2>
             <p class="muted">Compare common deductions against exact marking scheme phrasing.</p>
           </div>
           <input id="trap-search" type="search" class="bio-search" placeholder="Search traps (ADH, mucus, cuticle)..." />
@@ -1544,7 +1562,291 @@ const WHITEBOARDS = [
  <text x="595" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">CO₂ → Mainly HCO₃⁻ ions in blood plasma</text>
  </g>
  </svg>`
- }
+ },
+  {
+    id: 'wb-digestion',
+    tag: 'Paper 1 Core',
+    title: 'Human Nutrition: Digestion, Villi & Liver',
+    subtitle: '消化道各段酶與膽汁乳化 ＋ 小腸絨毛吸收（微血管 vs 乳糜管）＋ 肝門靜脈與肝臟功能',
+    rule: '**Bile** has **NO enzymes** (physical **emulsification** only). **Glucose/amino acids** → **blood capillaries** → **hepatic portal vein**; **lipids** → **lacteal**.',
+    steps: [
+      {
+        label: '1. Enzymes & Bile',
+        title: 'Chemical Digestion & Bile Emulsification',
+        desc: '**Mouth**: salivary **amylase** breaks starch → maltose (pH ~7) (1)\n**Stomach**: **pepsin** (protease) breaks proteins → peptides; **HCl** provides acidic pH (~2) & kills bacteria (1)\n**Duodenum**: **bile** (from liver, stored in gall bladder) **emulsifies lipids** into small oil droplets (**increases surface area** for **lipase**; **NO enzymes**) (1)\n**Pancreatic & intestinal juices**: amylase/carbohydrases → **glucose**; proteases → **amino acids**; lipase → **fatty acids & glycerol** (1)',
+        zh: '口澱粉酶、胃蛋白酶+HCl、十二指腸膽汁物理乳化（無酶）＋ 胰液腸液完全消化',
+        callout: 'Trap: Bile is **physical digestion** (emulsification), NOT chemical digestion.'
+      },
+      {
+        label: '2. Villi Adaptations',
+        title: 'Adaptive Features of Small Intestine & Villi',
+        desc: 'Very **long**, folded inner wall, **numerous villi** & **microvilli** → **large surface area** for absorption (1)\n**One-cell thick epithelium** → **short diffusion distance** (1)\n**Dense capillary network** + **lacteal** → quickly carry away absorbed food to maintain a **steep concentration gradient** (1)',
+        zh: '長、皺褶、絨毛＋微絨毛（大面積）；單層上皮（短距離）；密微血管＋乳糜管（維持梯度）',
+        callout: 'Key: Water-soluble food absorbed by **diffusion & active transport**.'
+      },
+      {
+        label: '3. Absorption Routes',
+        title: 'Blood Capillaries vs Lacteal',
+        desc: '**Water-soluble** molecules (**glucose, amino acids, minerals, water-soluble vitamins**) → enter **blood capillaries** → **hepatic portal vein** → **liver** (1)\n**Fatty acids & glycerol** recombine into lipid droplets inside epithelial cells → enter **lacteal** → **lymphatic system** → bloodstream (1)\n**Water** is absorbed by **osmosis** as food absorption raises lumen water potential (1)',
+        zh: '水溶性養分入微血管經肝門靜脈入肝；脂質入乳糜管經淋巴入血；水靠滲透吸收',
+        callout: 'Link: Flattened villi → less food absorbed → lumen water potential stays low → watery diarrhoea.'
+      },
+      {
+        label: '4. Liver Assimilation',
+        title: 'Roles of the Liver After Absorption',
+        desc: '**Regulates blood glucose**: converts excess glucose → **glycogen** (under **insulin**) (1)\n**Deamination**: breaks down **excess amino acids** (cannot be stored) into **urea** (excreted by kidneys) + carbohydrate part (1)\nProduces **bile**, stores iron & fat-soluble vitamins (A, D), and **detoxifies** alcohol/drugs (1)',
+        zh: '肝臟：儲肝糖、脫氨將多餘胺基酸變尿素、造膽汁、儲鐵及脂溶性維他命、解毒',
+        callout: 'Key: Excess amino acids are **NOT stored** — they undergo **deamination**.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr-dig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+        </marker>
+      </defs>
+      <g data-step="1">
+        <rect x="20" y="18" width="370" height="134" rx="14" fill="rgba(245,158,11,0.10)" stroke="#d97706" stroke-width="2"/>
+        <text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">1. Digestion Along Gut</text>
+        <text x="205" y="70" text-anchor="middle" font-size="12" fill="currentColor">Mouth: Amylase (starch → maltose)</text>
+        <text x="205" y="92" text-anchor="middle" font-size="12" fill="currentColor">Stomach: Pepsin + HCl (pH 2, kills bacteria)</text>
+        <text x="205" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">Duodenum: Bile emulsifies lipids (NO enzymes!)</text>
+        <text x="205" y="136" text-anchor="middle" font-size="12" fill="currentColor">End products: Glucose · Amino acids · Fatty acids + Glycerol</text>
+      </g>
+      <g data-step="2">
+        <rect x="410" y="18" width="370" height="134" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="595" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">2. Small Intestine &amp; Villi</text>
+        <text x="595" y="72" text-anchor="middle" font-size="12" fill="currentColor">• Long + folded + villi + microvilli → huge SA</text>
+        <text x="595" y="96" text-anchor="middle" font-size="12" fill="currentColor">• 1-cell thick epithelium → short diffusion distance</text>
+        <text x="595" y="120" text-anchor="middle" font-size="12" fill="currentColor">• Rich capillaries + lacteal → steep gradient</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="172" width="370" height="130" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="205" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">3. Two Absorption Pathways</text>
+        <text x="205" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Capillaries → Hepatic Portal Vein → Liver</text>
+        <text x="205" y="246" text-anchor="middle" font-size="12" fill="currentColor">(Glucose, amino acids, water-soluble vitamins)</text>
+        <text x="205" y="274" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Lacteal → Lymph → Bloodstream</text>
+        <text x="205" y="292" text-anchor="middle" font-size="12" fill="currentColor">(Fatty acids + glycerol recombined into lipids)</text>
+      </g>
+      <line x1="390" y1="237" x2="408" y2="237" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-dig)"/>
+      <g data-step="4">
+        <rect x="410" y="172" width="370" height="130" rx="14" fill="rgba(139,92,246,0.09)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="595" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">4. Liver Functions</text>
+        <text x="595" y="224" text-anchor="middle" font-size="12" fill="currentColor">• Excess glucose → glycogen (insulin)</text>
+        <text x="595" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">• Deamination: excess amino acids → urea</text>
+        <text x="595" y="272" text-anchor="middle" font-size="12" fill="currentColor">• Makes bile · Stores Fe &amp; Vit A/D · Detoxifies</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-heart',
+    tag: 'Paper 1 Core',
+    title: 'Transport in Humans: Heart, Vessels & Tissue Fluid',
+    subtitle: '雙循環＋心瓣開關原理 ＋ 動／靜／微血管比較 ＋ 組織液形成（超濾）與回流（滲透＋淋巴）',
+    rule: '**Double circulation** separates oxygenated & deoxygenated blood. **Tissue fluid**: formed by **ultrafiltration**, returned by **osmosis** + **lymph vessels**.',
+    steps: [
+      {
+        label: '1. Double Circulation',
+        title: 'Pulmonary vs Systemic Circulation & Heart Chambers',
+        desc: '**Right side** pumps **deoxygenated blood** via **pulmonary artery** to lungs (low pressure, prevents capillary damage) (1)\n**Left ventricle** has a **thicker muscular wall** than right ventricle → pumps **oxygenated blood** at **higher pressure** via **aorta** to the whole body (1)\n**Septum** separates left & right sides so oxygenated & deoxygenated blood do not mix (1)',
+        zh: '右心泵缺氧血去肺（低壓）；左心室肌壁最厚泵含氧血去全身（高壓）；中隔防混合',
+        callout: 'Key: **Pulmonary artery** carries deoxygenated blood; **pulmonary vein** carries oxygenated blood.'
+      },
+      {
+        label: '2. Heart Valves',
+        title: 'Bicuspid, Tricuspid & Semilunar Valves',
+        desc: '**Function** of all valves: **prevent backflow of blood** (1)\n**Cause** of opening/closing: **blood pressure difference** on the two sides of the valve (1)\n**Heart tendons** hold tricuspid/bicuspid valves so they do not turn inside out during ventricular contraction (1)',
+        zh: '心瓣功能＝防倒流；開關原因＝兩側血壓差；腱索防心瓣翻入心房',
+        callout: 'Trap: Never answer "prevent backflow" when asked **why** a valve opens/closes.'
+      },
+      {
+        label: '3. Blood Vessels',
+        title: 'Arteries vs Veins vs Capillaries',
+        desc: '**Arteries**: thick muscular & elastic wall, narrow lumen, high pressure → **elastic recoil** maintains steady flow (1)\n**Capillaries**: **one-cell thick** wall (short diffusion distance), **huge total cross-sectional area** → slow blood flow for exchange (1)\n**Veins**: thin wall, wide lumen, low pressure → **valves** + **skeletal muscle contraction** push blood back to heart (1)',
+        zh: '動脈厚彈高壓；微血管單層慢流交換；靜脈薄大腔有瓣靠骨骼肌擠回心臟',
+        callout: 'Key: Blood flows **slowest** in capillaries (largest total cross-sectional area).'
+      },
+      {
+        label: '4. Tissue Fluid & Lymph',
+        title: 'Formation & Return of Tissue Fluid (F-U-R-O)',
+        desc: '**Arteriole end**: **high hydrostatic pressure** forces water & small soluble molecules out (**ultrafiltration**); plasma proteins & RBCs stay inside (1)\n**Venule end**: remaining **plasma proteins** give blood a **lower water potential** than tissue fluid → most water returns by **osmosis** (1)\nRemaining excess tissue fluid drains into **lymph capillaries** → returned to bloodstream via veins near heart (1)',
+        zh: '動脈端高靜水壓超濾成組織液；靜脈端血漿蛋白降血水勢，水靠滲透回血，餘下入淋巴管',
+        callout: 'Link: Blocked lymph vessels or low plasma protein → **swelling (tissue fluid build-up)**.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <g data-step="1">
+        <rect x="20" y="18" width="370" height="134" rx="14" fill="rgba(239,68,68,0.09)" stroke="#dc2626" stroke-width="2"/>
+        <text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">1. Double Circulation</text>
+        <text x="205" y="70" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="700">Right side (Deoxy): Vena cava → RA → RV → Pulm. Artery</text>
+        <text x="205" y="94" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">Left side (Oxy): Pulm. Vein → LA → LV → Aorta</text>
+        <text x="205" y="118" text-anchor="middle" font-size="12" fill="currentColor">Left ventricle = thickest muscular wall (pumps further)</text>
+        <text x="205" y="138" text-anchor="middle" font-size="12" fill="currentColor">Septum prevents mixing of blood</text>
+      </g>
+      <g data-step="2">
+        <rect x="410" y="18" width="370" height="134" rx="14" fill="rgba(139,92,246,0.09)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="595" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">2. Heart Valves</text>
+        <text x="595" y="72" text-anchor="middle" font-size="12" fill="currentColor">• Function: prevent backflow of blood</text>
+        <text x="595" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">• Opening/Closing: blood pressure difference</text>
+        <text x="595" y="122" text-anchor="middle" font-size="12" fill="currentColor">• Heart tendons prevent inversion into atria</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="172" width="370" height="130" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="205" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">3. Arteries · Capillaries · Veins</text>
+        <text x="205" y="224" text-anchor="middle" font-size="12" fill="currentColor">Artery: thick elastic wall → elastic recoil</text>
+        <text x="205" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">Capillary: 1-cell thick · slowest flow (huge area)</text>
+        <text x="205" y="274" text-anchor="middle" font-size="12" fill="currentColor">Vein: thin wall, wide lumen, valves + muscle squeeze</text>
+      </g>
+      <g data-step="4">
+        <rect x="410" y="172" width="370" height="130" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="595" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">4. Tissue Fluid (F-U-R-O)</text>
+        <text x="595" y="224" text-anchor="middle" font-size="12" fill="currentColor">Arteriole end: High pressure → Ultrafiltration out</text>
+        <text x="595" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Venule end: Plasma proteins lower ψ → Osmosis in</text>
+        <text x="595" y="274" text-anchor="middle" font-size="12" fill="currentColor">Excess fluid → Lymph capillaries → Blood</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-repro-growth',
+    tag: 'Paper 1 Core',
+    title: 'Reproduction, Placenta & Seed Germination',
+    subtitle: '蟲媒 vs 風媒花、胎盤交換與防混合 ＋ 種子萌發乾重變化曲線 ＋ 拮抗肌與關節',
+    rule: 'In the **placenta**, **maternal and foetal blood NEVER mix**. During **seed germination**, dry mass **drops first** (respiration) then **rises** (photosynthesis).',
+    steps: [
+      {
+        label: '1. Plant Repro',
+        title: 'Insect vs Wind Pollination & Fruit / Seed Formation',
+        desc: '**Insect-pollinated**: bright large petals, nectar/scent, sticky/spiky pollen, anthers & stigma inside flower (1)\n**Wind-pollinated**: small dull petals, no nectar, abundant light smooth pollen, **long hanging anthers** & **feathery stigma** (1)\nAfter fertilisation: **ovule → seed**; **ovary → fruit**; **zygote → embryo** (1)',
+        zh: '蟲媒鮮豔有蜜花粉黏；風媒輕滑多量、長花藥羽毛柱頭；胚珠變種子、子房變果實',
+        callout: 'Key: **Self-pollination** reduces variation; **cross-pollination** increases genetic variation.'
+      },
+      {
+        label: '2. Placenta',
+        title: 'Human Fertilisation & Placenta Adaptations',
+        desc: 'Fertilisation occurs in the **oviduct**; embryo implants in uterine lining; **umbilical cord** connects foetus to **placenta** (1)\n**Placenta**: finger-like **villi** (↑ surface area), thin membrane (short diffusion distance) for **O₂, glucose, amino acids, antibodies** (mother → foetus) and **CO₂, urea** (foetus → mother) (1)\n**Maternal & foetal blood NEVER mix**: protects foetus from **high maternal blood pressure**, **different blood groups**, and some pathogens (1)',
+        zh: '輸卵管受精；胎盤絨毛交換養分廢物；母胎血液永不混合（防高血壓與血型排斥）',
+        callout: 'Trap: **Umbilical vein** carries oxygenated nutrient-rich blood TO foetus; **umbilical artery** carries wastes AWAY.'
+      },
+      {
+        label: '3. Germination Curve',
+        title: 'Seed Germination & Dry Mass Curve',
+        desc: '**Conditions for germination**: **water** (activates enzymes), **oxygen** (aerobic respiration), **warmth** (enzyme activity) (1)\n**Stage 1 (Dry mass FALLS)**: stored food (starch) is broken down by **respiration** to release energy for growth (no green leaves yet) (1)\n**Stage 2 (Dry mass RISES)**: first **green leaves** unfold → **rate of photosynthesis > rate of respiration** → net food production (1)',
+        zh: '萌發三條件：水、氧、暖；乾重先跌（只呼吸耗儲糧）後升（長綠葉光合＞呼吸）',
+        callout: 'Key: Dry mass measures **organic matter only** (water removed by oven drying).'
+      },
+      {
+        label: '4. Movement & Joints',
+        title: 'Antagonistic Muscles, Tendons, Ligaments & Joints',
+        desc: 'Muscles only **pull** when contracting → work in **antagonistic pairs** (bending arm: **biceps contracts, triceps relaxes**) (1)\n**Tendons** (inelastic): attach **muscle to bone** to transmit pulling force; **Ligaments** (elastic): hold **bone to bone** at a joint (1)\n**Hinge joint** (elbow/knee): movement in **one plane**; **Ball-and-socket** (shoulder/hip): movement in **all planes** (1)',
+        zh: '拮抗肌成對拉動（屈臂二頭收三頭鬆）；肌腱無彈性連肌骨；韌帶連骨骨；鉸鏈單面、球窩多面',
+        callout: 'Trap: **Cartilage** reduces friction & absorbs shock; **synovial fluid** lubricates the joint.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <g data-step="1">
+        <rect x="20" y="18" width="370" height="132" rx="14" fill="rgba(245,158,11,0.10)" stroke="#d97706" stroke-width="2"/>
+        <text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">1. Flowering Plant Reproduction</text>
+        <text x="205" y="70" text-anchor="middle" font-size="12" fill="currentColor">Insect: bright petals, nectar, sticky pollen</text>
+        <text x="205" y="92" text-anchor="middle" font-size="12" fill="currentColor">Wind: feathery stigma, hanging anthers, light pollen</text>
+        <text x="205" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Ovule → Seed · Ovary → Fruit · Zygote → Embryo</text>
+      </g>
+      <g data-step="2">
+        <rect x="410" y="18" width="370" height="132" rx="14" fill="rgba(239,68,68,0.09)" stroke="#dc2626" stroke-width="2"/>
+        <text x="595" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">2. Placenta (Mother ↔ Foetus)</text>
+        <text x="595" y="70" text-anchor="middle" font-size="12" fill="currentColor">To foetus: O₂, glucose, amino acids, antibodies</text>
+        <text x="595" y="92" text-anchor="middle" font-size="12" fill="currentColor">From foetus: CO₂, urea (via umbilical arteries)</text>
+        <text x="595" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Blood NEVER mixes (protects from high BP &amp; clots)</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="170" width="370" height="132" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="205" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">3. Seed Germination Dry Mass Curve</text>
+        <line x1="55" y1="280" x2="365" y2="280" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="55" y1="280" x2="55" y2="208" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M58,236 Q155,274 205,272 Q265,264 355,212" fill="none" stroke="#059669" stroke-width="3"/>
+        <text x="128" y="232" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Drops (Respiration)</text>
+        <text x="296" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">Rises (Photo &gt; Resp)</text>
+      </g>
+      <g data-step="4">
+        <rect x="410" y="170" width="370" height="132" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="595" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">4. Muscles, Tendons &amp; Joints</text>
+        <text x="595" y="222" text-anchor="middle" font-size="12" fill="currentColor">Flex arm: Biceps contracts · Triceps relaxes</text>
+        <text x="595" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">Tendon: Muscle–Bone (inelastic) · Ligament: Bone–Bone</text>
+        <text x="595" y="272" text-anchor="middle" font-size="12" fill="currentColor">Hinge (1 plane: elbow) · Ball-and-socket (all: shoulder)</text>
+      </g>
+    </svg>`
+  },
+  {
+    id: 'wb-cell-bio',
+    tag: 'Paper 1 Core',
+    title: 'Cells, Food Tests, Ear & Speciation',
+    subtitle: '流動鑲嵌膜 ＋ 5 大食物測試 ＋ 耳朵聽覺與平衡 ＋ 細胞器與物種形成（地理隔離）',
+    rule: '**Fluid mosaic**: phospholipid bilayer + mobile proteins. **Speciation**: **geographical isolation** → different selection pressures → **cannot interbreed**.',
+    steps: [
+      {
+        label: '1. Fluid Mosaic',
+        title: 'Cell Membrane (Fluid Mosaic Model) & Transport',
+        desc: '**Phospholipid bilayer**: hydrophilic heads face outward, hydrophobic tails face inward → allows small **non-polar / lipid-soluble** molecules to diffuse across (1)\n**Channel / carrier proteins** embedded in bilayer allow **polar / charged** substances & **active transport** (uses ATP against concentration gradient) (1)\n**Fluid**: molecules move laterally; **Mosaic**: proteins scattered in bilayer (1)',
+        zh: '磷脂雙層（頭親水尾疏水，脂溶性直過）；蛋白通道／載體助極性及主動運輸',
+        callout: 'Key: High temp / organic solvents (alcohol) dissolve phospholipids → membrane becomes **leaky**.'
+      },
+      {
+        label: '2. 5 Food Tests',
+        title: 'Standard HKDSE Food Tests (Reagent → Positive)',
+        desc: '**Reducing sugar** (glucose/maltose, NOT sucrose): **Benedict\'s solution + boil** → **brick-red precipitate** (1)\n**Starch**: **Iodine solution** → **blue-black** (1)\n**Protein**: **Albustix paper** (yellow→green) or **Biuret test** (blue→violet) (1)\n**Vitamin C**: **DCPIP** → **decolourises (blue → colourless)**; **Lipids**: **Grease spot test** → translucent spot (1)',
+        zh: '還原糖本立德煮出磚紅、澱粉碘液藍黑、維C令DCPIP褪色、脂留半透明油漬',
+        callout: 'Trap: **Sucrose** is a **non-reducing sugar** — gives negative Benedict\'s test.'
+      },
+      {
+        label: '3. Ear & Hearing',
+        title: 'Human Ear: Hearing vs Balance',
+        desc: '**Sound path**: ear drum → **ear bones** amplify vibrations → **oval window** → fluid in **cochlea** → sensory hair cells → **auditory nerve** → cerebrum (1)\n**Eustachian tube**: equalises air pressure on both sides of the ear drum (1)\n**Balance**: **semicircular canals** detect head rotation/movement → impulses to **cerebellum** (1)',
+        zh: '鼓膜→聽小骨放大→卵圓窗→耳蝸毛細胞→聽神經；耳咽管平衡氣壓；半規管測平衡去小腦',
+        callout: 'Key: **Round window** relieves fluid pressure waves in the cochlea.'
+      },
+      {
+        label: '4. Speciation & CHD',
+        title: 'Speciation, Classification & Non-Infectious Diseases',
+        desc: '**Speciation**: population separated by **geographical barrier** (isolation) → different **random mutations** & **selection pressures** → over generations, populations become so different they **cannot interbreed to produce fertile offspring** (1)\n**6 Kingdoms** (Bacteria, Archaea, Protista, Fungi, Plantae, Animalia) + **Dichotomous key** (paired contrasting features) (1)\n**Coronary heart disease**: fatty deposits (**plaques**) narrow **coronary arteries** → ↓ O₂ to cardiac muscle → heart attack (1)',
+        zh: '地理隔離＋不同選擇壓力→無法交配產育性後代（新物種）；冠心病＝冠狀動脈收窄缺氧',
+        callout: 'Trap: Speciation ends with **reproductive isolation (cannot produce fertile offspring)**.'
+      }
+    ],
+    svg: `
+    <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+      <g data-step="1">
+        <rect x="20" y="18" width="370" height="132" rx="14" fill="rgba(14,165,233,0.10)" stroke="#0284c7" stroke-width="2"/>
+        <text x="205" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">1. Fluid Mosaic Membrane</text>
+        <text x="205" y="70" text-anchor="middle" font-size="12" fill="currentColor">Phospholipid bilayer: non-polar/lipid molecules diffuse</text>
+        <text x="205" y="94" text-anchor="middle" font-size="12" fill="currentColor">Channel &amp; carrier proteins: ions, glucose, active transport</text>
+        <text x="205" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Heat / Alcohol dissolves lipids → membrane leaks</text>
+      </g>
+      <g data-step="2">
+        <rect x="410" y="18" width="370" height="132" rx="14" fill="rgba(245,158,11,0.10)" stroke="#d97706" stroke-width="2"/>
+        <text x="595" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">2. Five HKDSE Food Tests</text>
+        <text x="595" y="68" text-anchor="middle" font-size="12" fill="currentColor">Benedict\'s + boil → Brick-red (Reducing sugar)</text>
+        <text x="595" y="88" text-anchor="middle" font-size="12" fill="currentColor">Iodine → Blue-black (Starch) · DCPIP → Colourless (Vit C)</text>
+        <text x="595" y="108" text-anchor="middle" font-size="12" fill="currentColor">Biuret / Albustix → Protein · Grease spot → Lipid</text>
+        <text x="595" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">Note: Sucrose = non-reducing sugar.</text>
+      </g>
+      <g data-step="3">
+        <rect x="20" y="170" width="370" height="132" rx="14" fill="rgba(139,92,246,0.09)" stroke="#7c3aed" stroke-width="2"/>
+        <text x="205" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">3. Human Ear (Hearing &amp; Balance)</text>
+        <text x="205" y="222" text-anchor="middle" font-size="12" fill="currentColor">Ear drum → Ear bones (amplify) → Oval window</text>
+        <text x="205" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">→ Cochlea (hair cells) → Auditory nerve → Cerebrum</text>
+        <text x="205" y="272" text-anchor="middle" font-size="12" fill="currentColor">Eustachian tube: pressure · Semicircular canals: balance</text>
+      </g>
+      <g data-step="4">
+        <rect x="410" y="170" width="370" height="132" rx="14" fill="rgba(16,185,129,0.10)" stroke="#059669" stroke-width="2"/>
+        <text x="595" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#059669">4. Speciation &amp; Health</text>
+        <text x="595" y="222" text-anchor="middle" font-size="12" fill="currentColor">Geographical isolation → different selection pressures</text>
+        <text x="595" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">→ Cannot interbreed to produce fertile offspring</text>
+        <text x="595" y="272" text-anchor="middle" font-size="12" fill="currentColor">CHD: Plaque narrows coronary artery → heart muscle ↓ O₂</text>
+      </g>
+    </svg>`
+  }
 ];
 
 const FLASHCARDS = [
@@ -1689,7 +1991,39 @@ const EXTRA_FLASHCARDS = [
  { id:'f119', deck:'Plants, Gas & Ecology', q:'State 4 adaptive features of alveoli (air sacs) with their functional reasons.', zh:'氣囊 4 大適應特徵及原因', a:'1. **Numerous** → **large total surface area**. 2. **One-cell thick wall** → **short diffusion distance**. 3. **Thin water film** → **gases dissolve** before diffusing. 4. **Rich capillary network** + continuous ventilation → maintains **steep concentration gradient**.', hook:'多（面積）、薄（距離）、濕（溶解）、密血管（梯度）', trap:'Link each feature explicitly to **faster rate of gas exchange**.' },
  { id:'f120', deck:'Plants, Gas & Ecology', q:'Compare Primary Succession vs Secondary Succession.', zh:'原生演替 vs 次生演替比較', a:'**Primary**: occurs on **barren land / bare rock** with no soil or organisms (starts with lichens/mosses; **very slow**). **Secondary**: occurs on **disturbed area** (e.g. after fire/abandoned farm) where **soil, organic matter and seeds remain** (**much faster**). Both progress toward a stable **climax community**.', hook:'原生無土極慢；次生有土有種子快得多', trap:'Mention **soil and seeds/spores already present** for secondary.' },
  { id:'f121', deck:'Plants, Gas & Ecology', q:'Why are pyramids of biomass or energy better than pyramids of numbers?', zh:'為何生物量／能量金字塔比數目金字塔更準確？', a:'**Pyramid of numbers** can be **inverted** (e.g. 1 huge tree supporting thousands of caterpillars, or parasites on 1 host) because it ignores organism size. **Pyramid of energy** is **always upright** because ~90% of energy is lost at every trophic level.', hook:'大樹／寄生蟲會令數目塔倒轉；能量塔永遠正立', trap:'Energy is lost via **respiration heat**, **uneaten parts**, and **faeces/excretory wastes**.' },
- { id:'f122', deck:'Plants, Gas & Ecology', q:'Explain how excess fertiliser runoff causes fish death (Eutrophication).', zh:'化肥流失引致富營養化及魚類死亡', a:'Nitrates/phosphates cause rapid **algal bloom** → blocks sunlight to submerged plants → algae & plants die → **aerobic bacteria/decomposers** multiply rapidly to decompose dead matter → consume large amounts of **dissolved O₂** → fish **suffocate**.', hook:'藻華遮光 → 植物死 → 好氧分解者狂耗溶氧 → 魚窒息', trap:'Algae do NOT directly poison fish in the standard O₂-depletion pathway — **decomposers** deplete O₂!' }
+ { id:'f122', deck:'Plants, Gas & Ecology', q:'Explain how excess fertiliser runoff causes fish death (Eutrophication).', zh:'化肥流失引致富營養化及魚類死亡', a:'Nitrates/phosphates cause rapid **algal bloom** → blocks sunlight to submerged plants → algae & plants die → **aerobic bacteria/decomposers** multiply rapidly to decompose dead matter → consume large amounts of **dissolved O₂** → fish **suffocate**.', hook:'藻華遮光 → 植物死 → 好氧分解者狂耗溶氧 → 魚窒息', trap:'Algae do NOT directly poison fish in the standard O₂-depletion pathway — **decomposers** deplete O₂!' },
+
+  // === Digestion & Circulation (14 new cards) ===
+  { id:'f123', deck:'Digestion & Circulation', q:'State the 2 roles of bile in human digestion.', zh:'膽汁在消化中的 2 大作用', a:'1. **Bile salts emulsify lipids** into tiny oil droplets → **increases surface area** for **lipase** to act on (physical digestion). 2. **Alkaline** bile neutralises acidic chyme from stomach and provides **optimum alkaline pH** for pancreatic & intestinal enzymes.', hook:'乳化油脂增表面積（物理消化）＋ 鹼性中和胃酸', trap:'Bile contains **NO digestive enzymes**!' },
+  { id:'f124', deck:'Digestion & Circulation', q:'State the 2 functions of hydrochloric acid (HCl) in gastric juice.', zh:'胃液鹽酸的 2 大功能', a:'1. Provides an **acidic medium (pH ~2)** for **pepsin (protease)** to work optimally. 2. **Kills most bacteria** ingested with food (chemical barrier).', hook:'低 pH 俾胃蛋白酶運作 ＋ 殺死隨食物入口的細菌', trap:'HCl does NOT digest protein directly — **pepsin** does.' },
+  { id:'f125', deck:'Digestion & Circulation', q:'Compare what enters blood capillaries vs the lacteal inside an intestinal villus.', zh:'絨毛微血管 vs 乳糜管各吸收什麼？', a:'**Blood capillaries**: **glucose, amino acids**, mineral salts, water-soluble vitamins (carried via **hepatic portal vein** to liver). **Lacteal**: **fatty acids & glycerol** (recombined into lipid droplets) and fat-soluble vitamins (via **lymphatic system** to bloodstream).', hook:'水溶性入微血管去肝；脂質入乳糜管經淋巴回血', trap:'Most water is absorbed by **osmosis** after food absorption raises lumen water potential.' },
+  { id:'f126', deck:'Digestion & Circulation', q:'What happens to excess amino acids in the liver?', zh:'肝臟如何處理多餘胺基酸？', a:'Excess amino acids **cannot be stored**; they undergo **deamination** in the **liver**, where the nitrogen-containing group is converted into **urea** (excreted by kidneys in urine) and the remaining part forms carbohydrate/lipid.', hook:'不可儲存 → 肝臟脫氨（deamination）→ 尿素經腎排出', trap:'Urea is MADE in the **liver**, EXCRETED by the **kidneys**!' },
+  { id:'f127', deck:'Digestion & Circulation', q:'Compare the composition of blood in the hepatic portal vein vs hepatic vein right after a meal.', zh:'飯後肝門靜脈 vs 肝靜脈血液成分比較', a:'After a meal, **hepatic portal vein** has **higher glucose & amino acids** (just absorbed from small intestine). **Hepatic vein** has **lower glucose** (excess converted to **glycogen**), **more urea** (from deamination), and **less O₂ / more CO₂**.', hook:'入肝高糖高胺基酸；出肝糖較穩定、多尿素', trap:'During fasting, hepatic vein has HIGHER glucose (glycogen broken down).' },
+  { id:'f128', deck:'Digestion & Circulation', q:'Why is the muscular wall of the left ventricle thicker than the right ventricle?', zh:'左心室肌壁為何比右心室厚？', a:'The **left ventricle** pumps blood over a **longer distance** to the **whole body** (systemic circulation), requiring a **greater pumping force / higher blood pressure** than the right ventricle (which only pumps to nearby **lungs**).', hook:'左心室泵全身距離長 → 需更大推力與更高血壓', trap:'Both ventricles pump the **SAME volume** of blood per beat.' },
+  { id:'f129', deck:'Digestion & Circulation', q:'State the role of the septum and heart tendons in the human heart.', zh:'心臟中隔與腱索的功能', a:'**Septum**: separates left and right sides of the heart so **oxygenated and deoxygenated blood do not mix**. **Heart tendons**: hold tricuspid and bicuspid valves in place to prevent them from **turning inside out** when ventricles contract.', hook:'中隔防含氧／缺氧血混合；腱索防瓣膜翻轉', trap:'Remember **pulmonary artery** carries deoxygenated blood and **pulmonary vein** carries oxygenated blood.' },
+  { id:'f130', deck:'Digestion & Circulation', q:'Why does blood flow SLOWEST inside capillaries?', zh:'血液在微血管流速為何最慢？', a:'Although each capillary is very narrow, capillaries branch extensively so their **total cross-sectional area is the largest** of all blood vessels. Slow flow allows **more time for thorough exchange** of gases, nutrients and wastes.', hook:'分支極多 → 總橫截面積最大 → 減速方便充分交換', trap:'Never say "narrow lumen makes blood slow" — it is **large total cross-sectional area**!' },
+  { id:'f131', deck:'Digestion & Circulation', q:'Explain how tissue fluid is formed and how it returns to the bloodstream.', zh:'組織液如何形成及回流血液？', a:'**Arteriole end**: **high hydrostatic pressure** forces water and small molecules out through capillary walls (**ultrafiltration**; plasma proteins & RBCs remain). **Venule end**: plasma proteins give blood a **lower water potential**, so most water returns by **osmosis**; the rest drains into **lymph vessels** and returns to veins near the heart.', hook:'動脈端高壓超濾出；靜脈端靠血漿蛋白滲透回流＋淋巴管回收', trap:'Tissue fluid has NO RBCs and almost NO plasma proteins.' },
+  { id:'f132', deck:'Digestion & Circulation', q:'State 2 functions of the lymphatic system.', zh:'淋巴系統 2 大功能', a:'1. **Returns excess tissue fluid** to the bloodstream (prevents swelling). 2. **Transports absorbed lipids** from lacteals in the small intestine to the blood (and **lymph nodes** filter pathogens & house lymphocytes).', hook:'回收多餘組織液防腫 ＋ 運載小腸吸收的脂質 ＋ 免疫防禦', trap:'Lymph has no heart pump — moved by **skeletal muscle contraction & valves**.' },
+  { id:'f133', deck:'Digestion & Circulation', q:'Explain how coronary heart disease (CHD) leads to a heart attack.', zh:'冠心病如何引致心臟病發？', a:'Fatty deposits (**plaques**) build up on the inner wall of **coronary arteries**, narrowing the lumen (or a blood clot blocks it) → **reduced blood & O₂ supply to cardiac muscle cells** → muscle cells cannot respire aerobically and **die** (heart attack).', hook:'脂肪斑塊收窄冠狀動脈 → 心肌缺氧壞死', trap:'Risk factors: high-fat diet, smoking, lack of exercise, obesity, high blood pressure.' },
+  { id:'f134', deck:'Digestion & Circulation', q:'Define Cancer and contrast Benign vs Malignant tumours.', zh:'癌症定義及良性 vs 惡性腫瘤', a:'**Cancer** results from **uncontrolled mitotic cell division** due to DNA mutation. **Benign tumour**: stays localised (surrounded by capsule), does not spread. **Malignant tumour**: invades nearby tissues and **spreads via blood/lymph** to form secondary tumours.', hook:'突變致失控有絲分裂；惡性會擴散至其他器官', trap:'Carcinogens (tar in cigarette smoke, UV, X-rays) increase mutation risk.' },
+  { id:'f135', deck:'Digestion & Circulation', q:'Compare Red Blood Cells, White Blood Cells (Phagocytes/Lymphocytes) and Platelets.', zh:'紅血球、白血球與血小板比較', a:'**RBC**: biconcave disc, no nucleus, contains **haemoglobin** to carry O₂. **Phagocyte**: lobed nucleus, engulfs & digests pathogens (**phagocytosis**). **Lymphocyte**: large round nucleus, produces **antibodies** / destroys infected cells. **Platelets**: cell fragments aiding **blood clotting**.', hook:'紅運氧、吞噬菌、淋巴產抗體、血小板凝血', trap:'Platelets are **cell fragments**, not whole cells.' },
+  { id:'f136', deck:'Digestion & Circulation', q:'State 2 roles of blood clotting at a skin wound.', zh:'傷口凝血的 2 大功能', a:'1. **Prevents further blood loss** from damaged vessels. 2. Forms a **physical barrier** to stop **pathogens** from entering the body.', hook:'止血 ＋ 物理屏障阻擋病原體入侵', trap:'Fibrinogen (soluble) converts to insoluble **fibrin** mesh trapping RBCs.' },
+
+  // === Repro, Growth & Cells (14 new cards → 150 total!) ===
+  { id:'f137', deck:'Repro, Growth & Cells', q:'State the 5 standard HKDSE Food Tests and their positive results.', zh:'5 大食物測試及陽性結果', a:'**Reducing sugar** (glucose/maltose): **Benedict\'s solution + boil** → **brick-red precipitate**. **Starch**: **Iodine** → **blue-black**. **Protein**: **Albustix** (yellow→green) or **Biuret** (blue→violet). **Vitamin C**: **DCPIP** → **decolourises**. **Lipid**: **Grease spot** → translucent spot.', hook:'糖磚紅、澱藍黑、蛋紫/綠、維C褪色、脂透光', trap:'**Sucrose** is a **non-reducing sugar** → stays blue in Benedict\'s test.' },
+  { id:'f138', deck:'Repro, Growth & Cells', q:'Explain the Fluid Mosaic Model of the cell membrane.', zh:'細胞膜流動鑲嵌模型', a:'Consists of a **phospholipid bilayer** (**hydrophilic heads** facing out, **hydrophobic tails** facing in) with **protein molecules** embedded/scattered throughout (**mosaic**). Phospholipids and proteins can **move laterally** (**fluid**).', hook:'磷脂雙層（頭外尾內）＋ 蛋白鑲嵌 ＋ 可橫向流動', trap:'**Alcohol** or **high temperature** damages the phospholipid bilayer → cell leaks pigment.' },
+  { id:'f139', deck:'Repro, Growth & Cells', q:'Compare Prokaryotic cells (bacteria) vs Eukaryotic cells (animals/plants).', zh:'原核細胞 vs 真核細胞比較', a:'**Prokaryotic**: **no true nucleus** (circular DNA free in cytoplasm), **no membrane-bound organelles** (no mitochondria/ER/chloroplasts), smaller. **Eukaryotic**: **true nucleus** enclosed by nuclear membrane, **membrane-bound organelles** present, larger.', hook:'原核無真核無膜細胞器；真核有核膜及線粒體等', trap:'BOTH prokaryotes and eukaryotes have **cell membrane, cytoplasm, DNA and ribosomes**!' },
+  { id:'f140', deck:'Repro, Growth & Cells', q:'Compare Light Microscope vs Electron Microscope.', zh:'光學顯微鏡 vs 電子顯微鏡', a:'**Light microscope**: uses light, lower magnification & resolution, shows **colour**, can view **living specimens**. **Electron microscope**: uses electron beam, **much higher magnification & resolution**, black-and-white images, specimens must be **dead** (in vacuum).', hook:'光鏡可睇活物有色；電鏡極高解像度但標本必死', trap:'Remember total magnification = eyepiece × objective; image is **inverted**.' },
+  { id:'f141', deck:'Repro, Growth & Cells', q:'Compare Insect-pollinated vs Wind-pollinated flowers (4 features).', zh:'蟲媒花 vs 風媒花 4 項比較', a:'**Insect**: large brightly coloured petals, **nectar & scent**, heavier **sticky/spiky pollen**, anthers & stigma inside flower. **Wind**: small dull/absent petals, no nectar, abundant **light smooth pollen**, **long hanging anthers** & **feathery stigma** outside.', hook:'蟲媒鮮香黏花粉；風媒輕滑多量、羽毛柱頭懸垂花藥', trap:'Explain HOW feathery stigma helps: **large surface area to catch airborne pollen**.' },
+  { id:'f142', deck:'Repro, Growth & Cells', q:'What do the ovule, ovary, zygote and petals become after fertilisation in a flower?', zh:'受精後花各部分變化', a:'**Ovule → seed**; **ovary → fruit**; **ovary wall → fruit wall**; **zygote → embryo**; **petals, sepals & stamens** usually wither and drop off.', hook:'胚珠→種子；子房→果實；合子→胚胎', trap:'Fruit dispersal (wind/animal/water/explosive) **reduces overcrowding & competition** with parent plant.' },
+  { id:'f143', deck:'Repro, Growth & Cells', q:'Why must maternal blood and foetal blood NEVER mix in the placenta?', zh:'胎盤中母體與胎兒血液為何絕不可混合？', a:'1. Prevents **high maternal blood pressure** from bursting delicate foetal capillaries. 2. Prevents **clumping of blood cells** if mother and foetus have **different blood groups**. 3. Reduces transfer of some **pathogens**.', hook:'防母體高血壓整爆胎兒微血管 ＋ 防不同血型凝集', trap:'Exchange occurs by **diffusion & active transport** across thin membranes.' },
+  { id:'f144', deck:'Repro, Growth & Cells', q:'Explain the shape of the DRY MASS curve during seed germination.', zh:'種子萌發期乾重曲線先跌後升原因', a:'**First drops**: stored food (starch) is broken down by **respiration** to release energy for growth while no green leaves exist. **Then rises**: green leaves unfold and **rate of photosynthesis exceeds rate of respiration**, producing net new organic matter.', hook:'先跌＝呼吸耗儲糧；後升＝長綠葉光合＞呼吸', trap:'**Fresh mass** rises right away because seed absorbs **water**, so dry mass is used to measure true growth.' },
+  { id:'f145', deck:'Repro, Growth & Cells', q:'Compare Primary growth vs Secondary growth in plants, and the 3 zones of a root tip.', zh:'植物初生／次生生長及根尖三區', a:'**Root tip zones**: 1. **Region of cell division** (apical meristem — mitosis), 2. **Region of elongation** (vacuole takes in water → cells lengthen), 3. **Region of differentiation** (cells specialise into xylem/phloem/root hairs). **Primary growth** increases length; **secondary growth** (cambium) increases thickness.', hook:'分裂區（有絲分裂）→ 伸長區（吸水拉長）→ 分化區（變木質/根毛）', trap:'Cell **elongation** contributes most to root lengthening.' },
+  { id:'f146', deck:'Repro, Growth & Cells', q:'Trace the pathway of sound vibrations from the ear drum to the brain, plus the role of the Eustachian tube.', zh:'聽覺傳導路徑及耳咽管作用', a:'**Ear drum** vibrates → **ear bones** amplify vibrations → **oval window** → fluid in **cochlea** vibrates → **sensory hair cells** trigger impulses → **auditory nerve** → **cerebrum** (interpreted as sound). **Eustachian tube** equalises air pressure across ear drum.', hook:'鼓膜→聽小骨放大→卵圓窗→耳蝸毛細胞→聽神經→大腦', trap:'**Semicircular canals** detect **head movement / balance** (sent to **cerebellum**), NOT hearing.' },
+  { id:'f147', deck:'Repro, Growth & Cells', q:'Compare Tendons vs Ligaments, and Hinge joint vs Ball-and-socket joint.', zh:'肌腱 vs 韌帶；鉸鏈關節 vs 球窩關節', a:'**Tendon**: **inelastic** fibrous tissue connecting **muscle to bone** (transmits pulling force). **Ligament**: **elastic**, holds **bone to bone** and prevents dislocation. **Hinge joint** (elbow/knee): movement in **one plane**. **Ball-and-socket** (shoulder/hip): movement in **all planes**.', hook:'肌腱無彈連肌骨；韌帶連骨骨；鉸鏈單面、球窩多面', trap:'Why must tendons be inelastic? So **pulling force is transmitted efficiently** without stretching.' },
+  { id:'f148', deck:'Repro, Growth & Cells', q:'Explain how the biceps and triceps work together to BEND and STRAIGHTEN the arm.', zh:'二頭肌與三頭肌如何拮抗屈伸手臂？', a:'Muscles can only **pull** (never push), so they work as an **antagonistic pair**: **Bending (flexing)**: **biceps contracts**, **triceps relaxes**. **Straightening (extending)**: **triceps contracts**, **biceps relaxes**.', hook:'肌肉只懂拉唔懂推：屈臂二頭收三頭鬆；伸臂相反', trap:'Always name **both** muscles (one contracts, the other relaxes).' },
+  { id:'f149', deck:'Repro, Growth & Cells', q:'How does Speciation occur after Geographical Isolation?', zh:'地理隔離如何引致新物種形成（Speciation）？', a:'A **geographical barrier** (river/mountain) splits a population into two isolated groups (no interbreeding) → different **random mutations** arise & different environments exert different **selection pressures** → over many generations, they become so genetically different that they **cannot interbreed to produce fertile offspring**.', hook:'地理隔離 → 各自突變＋不同選擇壓力 → 無法交配產育性後代', trap:'Always include **"cannot interbreed to produce fertile offspring"**!' },
+  { id:'f150', deck:'Repro, Growth & Cells', q:'List the 6 Kingdoms of life and 2 rules for writing a Scientific Name (binomial).', zh:'六界分類及雙名法書寫規則', a:'**6 Kingdoms**: **Bacteria, Archaea, Protista, Fungi, Plantae, Animalia**. **Binomial name** (e.g. *Homo sapiens*): 1. **Genus** (capital first letter) + **species** (all lowercase). 2. Written in **italics** (or **underlined separately** when handwritten).', hook:'細古原真植動；屬名大階＋種名小階＋斜體或分開劃底線', trap:'Species = organisms that can **interbreed to produce fertile offspring**.' }
 ];
 
 const MCQS = [
@@ -1749,7 +2083,25 @@ const MCQS = [
  { id:'m41', topic:'Genetics & Ecology', q:'Which process in the nitrogen cycle requires AEROBIC conditions in well-aerated soil?', opts:['Denitrification of NO₃⁻ to N₂','Nitrification of NH₄⁺ to NO₂⁻ and NO₃⁻','Anaerobic sludge digestion','Fermentation by yeast'], ans:1, exp:'硝化細菌屬好氧菌，需氧氣將銨化合物氧化為亞硝酸鹽及硝酸鹽；反硝化則在缺氧水浸土進行。' },
  { id:'m42', topic:'Core & Plants', q:'During normal inhalation in humans, what happens to the diaphragm and lung air pressure?', opts:['Diaphragm relaxes (dome-shaped); lung pressure rises above atmospheric pressure','Diaphragm contracts (flattens); lung pressure drops below atmospheric pressure','Diaphragm contracts (dome-shaped); lung pressure equals atmospheric pressure','Lungs contract actively to pull air inside'], ans:1, exp:'吸氣：橫膈膜收縮變平＋肋間肌收縮 → 胸腔體積增大 → 肺內氣壓低於大氣壓 → 空氣流入。' },
  { id:'m43', topic:'Core & Plants', q:'In what form is MOST carbon dioxide transported from respiring body tissues to the lungs?', opts:['Bound to haemoglobin inside red blood cells','As hydrogencarbonate ions (HCO₃⁻) dissolved in blood plasma','As tiny gas bubbles in arteries','Bound to plasma antibodies'], ans:1, exp:'大部分 CO₂ 以碳酸氫根離子（HCO₃⁻）形式溶於血漿運返肺部。' },
- { id:'m44', topic:'Core & Plants', q:'Why does a leafy shoot in a bubble potometer take up slightly MORE water than it loses by transpiration?', opts:['Water evaporates out of the root hair cells','Some absorbed water is used in photosynthesis and maintaining cell turgidity','Xylem vessels store air bubbles','Stomata absorb liquid water from the air'], ans:1, exp:'蒸騰計量度吸水速率；少部分水分會用於光合作用及細胞膨脹／代謝，並非全部蒸騰散失。' }
+ { id:'m44', topic:'Core & Plants', q:'Why does a leafy shoot in a bubble potometer take up slightly MORE water than it loses by transpiration?', opts:['Water evaporates out of the root hair cells','Some absorbed water is used in photosynthesis and maintaining cell turgidity','Xylem vessels store air bubbles','Stomata absorb liquid water from the air'], ans:1, exp:'蒸騰計量度吸水速率；少部分水分會用於光合作用及細胞膨脹／代謝，並非全部蒸騰散失。' },
+
+  // Digestion, Circulation, Repro, Growth & Cells (16 new MCQs → 60 total!)
+  { id:'m45', topic:'Digestion & Circulation', q:'How does bile help in the digestion of lipids in the duodenum?', opts:['Contains lipase to hydrolyse lipids into fatty acids','Emulsifies lipids into tiny droplets to increase surface area for lipase','Digests lipids into glycerol chemically','Lowers the pH of the duodenum to pH 2'], ans:1, exp:'膽汁不含消化酶，透過乳化作用（物理消化）將大油滴分散成微細油滴，增加脂肪酶接觸表面積。' },
+  { id:'m46', topic:'Digestion & Circulation', q:'Which substance is absorbed mainly into the LACTEAL of an intestinal villus rather than blood capillaries?', opts:['Glucose','Amino acids','Fatty acids and glycerol (recombined into lipids)','Mineral salts'], ans:2, exp:'脂肪酸與甘油於上皮細胞內重組為脂質微粒，進入乳糜管經淋巴系統匯入血液。' },
+  { id:'m47', topic:'Digestion & Circulation', q:'Right after a high-protein meal, how does blood in the hepatic vein compare with the hepatic portal vein?', opts:['Lower urea and higher amino acids','Higher urea due to deamination of excess amino acids in the liver','Higher starch concentration','Zero oxygen'], ans:1, exp:'肝臟不能儲存多餘胺基酸，經脫氨作用轉化為尿素，故肝靜脈尿素濃度高於肝門靜脈。' },
+  { id:'m48', topic:'Digestion & Circulation', q:'Why is the muscular wall of the left ventricle much thicker than that of the right ventricle?', opts:['It pumps a larger volume of blood per beat','It pumps blood over a longer distance to the whole body at higher pressure','It receives blood directly from the vena cava','It contains more valves than the right ventricle'], ans:1, exp:'左右心室每搏泵血量相同，但左心室要泵血至全身（距離更長），需更大推力與更高血壓。' },
+  { id:'m49', topic:'Digestion & Circulation', q:'Why does blood flow slowest inside capillary beds?', opts:['Capillaries have the thickest muscular walls','Capillaries have the largest total cross-sectional area','Capillary valves stop the blood completely','Blood pressure is highest inside capillaries'], ans:1, exp:'微血管分支極多，總橫截面積最大，令流速最慢，提供充裕時間作物質交換。' },
+  { id:'m50', topic:'Digestion & Circulation', q:'At the venule end of a capillary bed, what drives most tissue fluid back into the blood?', opts:['Active transport by red blood cells','Osmosis due to lower blood water potential created by plasma proteins','High hydrostatic pressure in the tissue fluid','Gravity pulling fluid downward'], ans:1, exp:'血漿蛋白過大未能濾出，留在血中令血液水勢低於組織液，水分因而藉滲透作用回流。' },
+  { id:'m51', topic:'Digestion & Circulation', q:'Which blood vessel carries OXYGENATED blood directly back to the left atrium of the heart?', opts:['Pulmonary artery','Pulmonary vein','Vena cava','Hepatic portal vein'], ans:1, exp:'肺靜脈把剛於肺部完成氣體交換的含氧血運返左心房；肺動脈則載缺氧血去肺。' },
+  { id:'m52', topic:'Digestion & Circulation', q:'How does plaque build-up inside a coronary artery cause a heart attack?', opts:['Stops blood from entering the lungs','Narrows the lumen, reducing O₂ supply to cardiac muscle cells so they die','Prevents insulin from entering the liver','Reverses the direction of blood flow in veins'], ans:1, exp:'斑塊收窄冠狀動脈管腔，令心肌細胞缺氧無法進行需氧呼吸而壞死。' },
+  { id:'m53', topic:'Core & Plants', q:'Which food test gives a NEGATIVE (remains blue) result with pure sucrose solution?', opts:['Benedict\'s test (boiling)','Hydrolysis with acid then Benedict\'s test','Iodine test for starch','DCPIP test for Vitamin C'], ans:0, exp:'蔗糖（sucrose）屬非還原糖，直接做本立德測試會呈陰性（維持藍色）；葡萄糖與麥芽糖先呈磚紅沉澱。' },
+  { id:'m54', topic:'Core & Plants', q:'Why does beetroot tissue leak red pigment rapidly when placed in 50% alcohol or boiled water?', opts:['Cellulose cell wall turns into glucose','Phospholipids dissolve / membrane proteins denature, destroying differential permeability','Vacuole actively pumps red pigment out','Alcohol creates a steeper osmosis gradient'], ans:1, exp:'酒精溶解磷脂、高溫令膜蛋白變性，破壞細胞膜之選擇通透性，令液泡色素漏出。' },
+  { id:'m55', topic:'Core & Plants', q:'Which structure is present in BOTH prokaryotic bacteria and eukaryotic plant cells?', opts:['Mitochondria','Nuclear membrane','Ribosomes','Chloroplasts'], ans:2, exp:'原核與真核細胞均擁有細胞膜、細胞質、DNA 及核糖體（ribosomes）；原核細胞無核膜及有膜細胞器。' },
+  { id:'m56', topic:'Core & Plants', q:'Which feature is typical of a WIND-pollinated flower?', opts:['Brightly coloured large petals and nectar','Long hanging anthers and feathery stigma','Heavy sticky pollen grains','Strong sweet scent'], ans:1, exp:'風媒花無須吸引昆蟲，具外露長花藥（易被風吹散輕滑花粉）及羽毛狀柱頭（大面積捕捉花粉）。' },
+  { id:'m57', topic:'Core & Plants', q:'Why do maternal blood and foetal blood NEVER mix in the placenta?', opts:['Foetal blood contains no red blood cells','To protect fragile foetal capillaries from high maternal blood pressure and prevent blood-group clumping','To stop glucose from reaching the foetus','Because the umbilical cord has no blood vessels'], ans:1, exp:'防母體高血壓壓爆胎兒微血管、防母胎血型不合凝集，並減少部分病原體直接進入胎兒。' },
+  { id:'m58', topic:'Core & Plants', q:'Why does the DRY MASS of a germinating seed decrease during the first few days?', opts:['Water evaporates out of the seed','Stored food is broken down by respiration to release energy before green leaves develop','Photosynthesis uses up all the starch','Mineral salts diffuse out of the root'], ans:1, exp:'未長出綠葉前無法光合作用，只能靠呼吸作用消耗儲存澱粉放能生長，故乾重先下跌。' },
+  { id:'m59', topic:'Coord & Immunity', q:'Which structure in the human ear detects head rotation and helps maintain body balance?', opts:['Cochlea','Eustachian tube','Semicircular canals','Ear bones'], ans:2, exp:'半規管偵測頭部轉動並把神經脈衝傳至小腦維持平衡；耳蝸負責聽覺、耳咽管平衡鼓膜兩側氣壓。' },
+  { id:'m60', topic:'Coord & Immunity', q:'Why must tendons connecting skeletal muscles to bones be INELASTIC?', opts:['To allow bones to stretch longer','To transmit the pulling force of muscle contraction efficiently to move the bone','To lubricate the joint cavity','To store calcium ions for growth'], ans:1, exp:'肌腱若具彈性會在肌肉收縮時被拉長而抵銷拉力；無彈性才能有效把拉力傳至骨骼。' }
 ];
 
 const STRUCTURED_QS = [
@@ -2098,7 +2450,87 @@ const STRUCTURED_QS = [
  { label:'numerous / large surface area (or moist / capillaries)', alts:['surface area','water film','moist','capillary','capillaries'] },
  { label:'faster diffusion / dissolve gases / steep gradient', alts:['diffusion','dissolve','gradient'] }
  ]
- }
+ },
+
+  // Digestion, Circulation, Repro, Growth & Cells (6 new SQs → 32 total!)
+  {
+    id:'sq27', topic:'Digestion & Circulation', marks:4,
+    q:'Explain why a patient whose bile duct is blocked has difficulty digesting fatty food. (4 marks)',
+    zh:'解釋膽管阻塞患者為何難以消化高脂食物。',
+    hint:'No bile reaches duodenum → no emulsification of lipids → smaller surface area for lipase → slower chemical digestion of lipids (also less alkaline pH).',
+    model:'When the bile duct is blocked, bile cannot reach the duodenum. Without bile salts, lipids cannot be emulsified into tiny oil droplets, resulting in a much smaller surface area for lipase to act on. Furthermore, acidic chyme is not neutralised to the optimum alkaline pH for lipase, so the rate of lipid digestion decreases greatly.',
+    keywords:[
+      { label:'bile cannot reach duodenum', alts:['bile','duodenum'] },
+      { label:'no emulsification into small droplets', alts:['emulsif','droplet'] },
+      { label:'smaller surface area for lipase', alts:['surface area','lipase'] },
+      { label:'slower lipid digestion / less optimum alkaline pH', alts:['alkaline','slower','rate of','decreases'] }
+    ]
+  },
+  {
+    id:'sq28', topic:'Digestion & Circulation', marks:4,
+    q:'Explain how tissue fluid is formed at the arteriole end of a capillary bed and how most of it returns at the venule end. (4 marks)',
+    zh:'解釋組織液如何在微血管動脈端形成，以及大部分如何在靜脈端回流血液。',
+    hint:'Arteriole end: high hydrostatic pressure → ultrafiltration (plasma proteins stay). Venule end: lower water potential in blood → osmosis back in.',
+    model:'At the arteriole end, high hydrostatic blood pressure forces water and small soluble molecules out through the thin capillary wall (ultrafiltration), forming tissue fluid, while large plasma proteins remain in the blood. At the venule end, blood pressure is lower and the retained plasma proteins give blood a lower water potential than tissue fluid, so most water returns into the blood by osmosis.',
+    keywords:[
+      { label:'high hydrostatic pressure → ultrafiltration', alts:['hydrostatic','blood pressure','ultrafiltration'] },
+      { label:'plasma proteins remain in blood', alts:['plasma protein','too large'] },
+      { label:'blood has lower water potential at venule end', alts:['water potential','venule'] },
+      { label:'water returns by osmosis', alts:['osmosis'] }
+    ]
+  },
+  {
+    id:'sq29', topic:'Core & Plants', marks:4,
+    q:'Explain why maternal blood and foetal blood must NOT mix in the placenta, and state how nutrients still reach the foetus. (4 marks)',
+    zh:'解釋胎盤中母體與胎兒血液為何不可混合，並說明養分如何傳予胎兒。',
+    hint:'Protects from high maternal blood pressure + prevents clumping from different blood groups; exchange via diffusion & active transport across thin villi.',
+    model:'Maternal and foetal blood do not mix in order to protect the delicate foetal capillaries from high maternal blood pressure and to prevent clumping of red blood cells if their blood groups differ (also reduces pathogen transfer). Nutrients such as glucose, amino acids and oxygen cross the thin placenta membrane by diffusion and active transport into foetal capillaries.',
+    keywords:[
+      { label:'protects from high maternal blood pressure', alts:['blood pressure','burst'] },
+      { label:'prevents clumping / different blood groups', alts:['blood group','clump','agglutin'] },
+      { label:'thin placenta membrane / villi', alts:['placenta','villi','thin','membrane'] },
+      { label:'diffusion and active transport', alts:['diffusion','active transport'] }
+    ]
+  },
+  {
+    id:'sq30', topic:'Core & Plants', marks:4,
+    q:'Explain why the dry mass of a germinating bean seedling first decreases and then increases after Day 6. (4 marks)',
+    zh:'解釋萌發豆苗乾重為何先下降，於第 6 日後再上升。',
+    hint:'Days 1–6: no green leaves → stored starch broken down by respiration → dry mass falls. After Day 6: green leaves unfold → photosynthesis rate > respiration rate → net food gain.',
+    model:'Initially, the seedling has no green leaves to carry out photosynthesis, so stored food (starch) is broken down by respiration to release energy for growth, causing dry mass to decrease. After Day 6, green leaves unfold and carry out photosynthesis at a rate faster than respiration, producing net organic matter so dry mass increases.',
+    keywords:[
+      { label:'no green leaves / no photosynthesis initially', alts:['no green leaves','no leaves','cannot photosynthes'] },
+      { label:'stored food broken down by respiration', alts:['respiration','stored food','starch'] },
+      { label:'green leaves unfold → photosynthesis', alts:['green leaves','photosynthesis'] },
+      { label:'rate of photosynthesis > rate of respiration', alts:['faster than respiration','exceeds respiration','greater than respiration','net organic'] }
+    ]
+  },
+  {
+    id:'sq31', topic:'Coord & Immunity', marks:4,
+    q:'Explain how the biceps, triceps and tendons work together to bend the human forearm upward. (4 marks)',
+    zh:'解釋二頭肌、三頭肌與肌腱如何協作令前臂向上屈曲。',
+    hint:'Antagonistic pair: biceps contracts while triceps relaxes; inelastic tendon transmits pulling force from biceps to radius bone across the elbow hinge joint.',
+    model:'The biceps and triceps act as an antagonistic pair of muscles. To bend the forearm upward, the biceps contracts while the triceps relaxes. Because tendons are inelastic, the pulling force generated by the contracting biceps is transmitted efficiently to the forearm bone (radius), pulling it upward at the elbow hinge joint.',
+    keywords:[
+      { label:'antagonistic pair', alts:['antagonistic'] },
+      { label:'biceps contracts & triceps relaxes', alts:['biceps contracts','triceps relaxes'] },
+      { label:'inelastic tendon transmits pulling force', alts:['tendon','inelastic','pulling force'] },
+      { label:'pulls forearm bone upward at hinge joint', alts:['forearm','radius','hinge','bone'] }
+    ]
+  },
+  {
+    id:'sq32', topic:'Genetics & Ecology', marks:4,
+    q:'Explain how a single species of birds separated by a wide mountain range can evolve into two different species over millions of years. (4 marks)',
+    zh:'解釋同一雀鳥族群被高山分隔數百萬年後，如何演化成兩個不同物種（Speciation）。',
+    hint:'Geographical isolation (no interbreeding) → different random mutations + different environmental selection pressures → different traits selected → eventually cannot interbreed to produce fertile offspring.',
+    model:'The mountain range causes geographical isolation, preventing the two populations from interbreeding. Different random mutations occur independently in each group, and different environmental conditions exert different selection pressures favouring different advantageous traits. Over many generations, genetic differences accumulate until the two groups can no longer interbreed to produce fertile offspring, forming two distinct species.',
+    keywords:[
+      { label:'geographical isolation / no interbreeding', alts:['geographical isolation','isolated','preventing','interbreed'] },
+      { label:'different random mutations', alts:['mutation'] },
+      { label:'different selection pressures / environments', alts:['selection pressure','natural selection','environment'] },
+      { label:'cannot interbreed to produce fertile offspring', alts:['fertile offspring','no longer interbreed','cannot interbreed'] }
+    ]
+  }
 ];
 
 const ESSAYS = [
@@ -2199,7 +2631,12 @@ const TRAPS = [
  { id:'t27', cat:'Genetics', bad:'"A single-base substitution always ruins the protein."', good:'"Genetic code is **degenerate** — substitution may code the **same amino acid** (silent); **deletion** causes **frameshift**."', why:'Contrast substitution vs deletion clearly.' },
  { id:'t28', cat:'Plants', bad:'"Bubble potometer directly measures transpiration rate."', good:'"Measures **rate of water uptake** (some water is used in **photosynthesis** & **turgidity**)."', why:'Standard HKDSE Paper 1 practical question.' },
  { id:'t29', cat:'Gas Exchange', bad:'"Lungs expand by themselves / CO₂ is carried mainly by haemoglobin."', good:'"**Intercostal + diaphragm contract** → ↑ thoracic volume → ↓ pressure < atm; CO₂ travels mainly as **HCO₃⁻ in plasma**."', why:'Lungs have no muscles; plasma carries most CO₂.' },
- { id:'t30', cat:'Ecology', bad:'"Energy is recycled in ecosystems / algae suffocate fish directly."', good:'"**Energy flows one way** (lost as heat); **aerobic decomposers** breaking down dead algae deplete **dissolved O₂**."', why:'Materials cycle, energy does not.' }
+ { id:'t30', cat:'Ecology', bad:'"Energy is recycled in ecosystems / algae suffocate fish directly."', good:'"**Energy flows one way** (lost as heat); **aerobic decomposers** breaking down dead algae deplete **dissolved O₂**."', why:'Materials cycle, energy does not.' },
+  { id:'t31', cat:'Digestion', bad:'"Bile digests fats chemically using bile enzymes."', good:'"Bile contains **NO enzymes** — bile salts **emulsify** lipids (**physical digestion**) to increase surface area for **lipase**."', why:'Classic Paper 1A/1B misconception.' },
+  { id:'t32', cat:'Circulation', bad:'"Left ventricle pumps a larger volume of blood than right ventricle."', good:'"Both pump the **same volume**; left ventricle has a **thicker muscular wall** to pump at **higher pressure** to the whole body."', why:'Volume per beat is equal; distance & pressure differ.' },
+  { id:'t33', cat:'Movement', bad:'"Ligaments attach muscle to bone; muscles push bones back."', good:'"**Tendons** (inelastic) attach **muscle to bone**; **ligaments** attach **bone to bone**; muscles only **pull** in antagonistic pairs."', why:'Never swap tendon and ligament.' },
+  { id:'t34', cat:'Repro & Growth', bad:'"Mother blood flows directly into foetus / seed fresh mass measures growth."', good:'"Maternal & foetal blood **never mix** in placenta; **dry mass** measures organic growth (drops first by respiration, then rises)."', why:'Fresh mass fluctuates with water uptake.' },
+  { id:'t35', cat:'Cells & Evolution', bad:'"Sucrose turns Benedict\'s brick-red / bacteria have mitochondria."', good:'"**Sucrose** is a **non-reducing sugar** (stays blue); bacteria are **prokaryotic** (no nucleus or mitochondria, but have **ribosomes**)."', why:'High-frequency MC distractors.' }
 ];
 
 const FEYNMAN = [
@@ -2319,7 +2756,46 @@ const FEYNMAN = [
  { label:'Waterlogged (anaerobic) soil favours denitrifying bacteria (NO₃⁻ → N₂)', alts:['waterlogged','anaerobic','denitrifying','n2'] }
  ],
  model:'Nitrogen-fixing bacteria in legume root nodules (and lightning) convert atmospheric N₂ into ammonium or nitrates, while decomposers break down dead organic matter into NH₄⁺. In aerated soil, aerobic nitrifying bacteria oxidise NH₄⁺ into nitrates (NO₃⁻), which plants absorb to synthesise amino acids and proteins. When farmland becomes waterlogged and anaerobic, nitrification slows and anaerobic denitrifying bacteria convert useful NO₃⁻ back into N₂ gas, lowering soil fertility.'
- }
+ },
+  {
+    id:'fy10', title:'Bile, Villi Absorption & Liver Deamination',
+    zh:'由食入一餐肉同油講起：膽汁無酶點幫消化？養分經邊兩條路入血？多餘胺基酸去邊？',
+    prompt:'Explain how lipids and proteins are digested and absorbed in the small intestine, and what the liver does with excess amino acids.',
+    links:[
+      { label:'Bile emulsifies lipids (NO enzymes) → ↑ surface area for lipase', alts:['bile','emulsif','surface area','lipase'] },
+      { label:'Amino acids enter villus blood capillaries → hepatic portal vein', alts:['amino acid','capillar','hepatic portal'] },
+      { label:'Fatty acids & glycerol recombine → enter lacteal (lymph)', alts:['fatty acid','glycerol','lacteal','lymph'] },
+      { label:'Villi adaptations: large SA, 1-cell thick wall, rich capillaries', alts:['villi','villus','one-cell','short diffusion'] },
+      { label:'Liver deaminates excess amino acids → urea (excreted by kidneys)', alts:['liver','deaminat','urea'] }
+    ],
+    model:'In the duodenum, bile (which contains no enzymes) emulsifies lipids into tiny droplets, increasing surface area for lipase to break them into fatty acids and glycerol, while proteases digest proteins into amino acids. Villi have a large surface area, one-cell thick epithelium and rich capillaries: amino acids enter blood capillaries and travel via the hepatic portal vein to the liver, whereas fatty acids and glycerol recombine into lipids and enter the lacteal (lymph). In the liver, excess amino acids cannot be stored and undergo deamination into urea for excretion by the kidneys.'
+  },
+  {
+    id:'fy11', title:'Tissue Fluid Formation, Return & Swelling',
+    zh:'用 FURO 口訣解釋組織液點出嚟、點返去，同埋血漿蛋白唔夠點解會水腫？',
+    prompt:'Explain how tissue fluid forms around body cells, how it returns to the blood, and why low plasma protein causes swelling.',
+    links:[
+      { label:'Arteriole end: high hydrostatic pressure → ultrafiltration out', alts:['hydrostatic','blood pressure','ultrafiltration'] },
+      { label:'Plasma proteins & RBCs too large to pass capillary wall', alts:['plasma protein','too large'] },
+      { label:'Venule end: blood has lower water potential → water returns by osmosis', alts:['water potential','osmosis'] },
+      { label:'Excess tissue fluid drains into lymph capillaries', alts:['lymph'] },
+      { label:'Low plasma protein → higher blood ψ → less osmosis → tissue fluid builds up', alts:['swelling','accumulat','builds up','less water returns'] }
+    ],
+    model:'At the arteriole end of a capillary bed, high hydrostatic blood pressure forces water and small soluble molecules out by ultrafiltration to form tissue fluid, while plasma proteins and red blood cells are too large to leave. At the venule end, blood pressure falls and plasma proteins give blood a lower water potential, so most water returns by osmosis and the remainder drains via lymph capillaries. If plasma protein is low, blood water potential is higher, so less water returns by osmosis and tissue fluid accumulates, causing swelling.'
+  },
+  {
+    id:'fy12', title:'Seed Germination Dry Mass Curve',
+    zh:'點解發芽初期乾重會跌、濕重卻升？第 6 日之後乾重又點解回升？',
+    prompt:'Explain why a germinating seed\'s dry mass drops at first while fresh mass rises, and why dry mass later increases.',
+    links:[
+      { label:'Fresh mass rises immediately due to water absorption', alts:['fresh mass','water'] },
+      { label:'Dry mass measures organic matter only', alts:['dry mass','organic'] },
+      { label:'Initially no green leaves → no photosynthesis', alts:['no green leaves','no leaves','no photosynthesis'] },
+      { label:'Stored food broken down by respiration → dry mass drops', alts:['respiration','stored food','starch'] },
+      { label:'Green leaves unfold → photosynthesis rate > respiration rate → dry mass rises', alts:['photosynthesis','faster','exceeds','greater'] }
+    ],
+    model:'Fresh mass increases immediately as the seed absorbs water, whereas dry mass measures organic matter only. During early germination, no green leaves have formed so photosynthesis cannot occur; stored food (starch) is broken down by respiration to release energy for growth, causing dry mass to drop. Once green leaves unfold, the rate of photosynthesis exceeds the rate of respiration, producing net new organic matter so dry mass rises.'
+  }
 ];
 
 
@@ -2345,6 +2821,7 @@ let activeWbIdx = 0;
 let activeWbStep = 1;
 
 let activeDeck = 'ALL';
+let fcRandomMode = true;
 let fcQueue = ALL_FLASHCARDS.map(c => c.id);
 let fcPos = 0;
 let fcFlipped = false;
@@ -2352,11 +2829,24 @@ let fcFlipped = false;
 let activeDrillSub = 'mcq';
 let activeMcqTopic = 'ALL';
 let activeMcqMode = 'all';
+let mcqQueue = [];
+let mcqPos = 0;
+let mcqStreak = 0;
+let mcqCurAnswered = false;
 let activeSqTopic = 'ALL';
 let activeSqMode = 'all';
 let activeTrapCat = 'ALL';
 let trapSearch = '';
 let activeFyIdx = 0;
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+  }
+  return copy;
+}
 
 // UI micro-interaction states
 let resetArmed = false;
@@ -2603,25 +3093,35 @@ function setWbStep(s) {
 }
 
 // === TAB 2: FLASHCARDS ===
-const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Mutation', 'Plants, Gas & Ecology', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
-function rebuildFcQueue(shuffle = false) {
+const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Mutation', 'Plants, Gas & Ecology', 'Digestion & Circulation', 'Repro, Growth & Cells', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
+function rebuildFcQueue(forceShuffle = false) {
   let cards = ALL_FLASHCARDS;
   if (activeDeck === 'Review Queue') {
     cards = cards.filter(c => state.review[c.id] && !state.mastered[c.id]);
   } else if (activeDeck !== 'ALL') {
     cards = cards.filter(c => c.deck === activeDeck);
   }
-  fcQueue = cards.map(c => c.id);
-  if (shuffle) {
-    for (let i = fcQueue.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = fcQueue[i]; fcQueue[i] = fcQueue[j]; fcQueue[j] = tmp;
-    }
-  }
+  let ids = cards.map(c => c.id);
+  if (forceShuffle || fcRandomMode) ids = shuffleArray(ids);
+  fcQueue = ids;
   fcPos = 0; fcFlipped = false;
   renderFc();
 }
-function selectDeck(deck) { activeDeck = deck; rebuildFcQueue(false); }
+function toggleFcRandom() {
+  fcRandomMode = !fcRandomMode;
+  rebuildFcQueue(fcRandomMode);
+  showToast(fcRandomMode ? 'Random order ON' : 'Fixed order');
+}
+function surpriseFc() {
+  if (!fcQueue.length) return;
+  if (fcQueue.length === 1) { fcFlipped = false; renderFc(); return; }
+  let nextIdx = fcPos;
+  while (nextIdx === fcPos) nextIdx = Math.floor(Math.random() * fcQueue.length);
+  fcPos = nextIdx;
+  fcFlipped = false;
+  renderFc();
+}
+function selectDeck(deck) { activeDeck = deck; rebuildFcQueue(fcRandomMode); }
 function flipFc() { fcFlipped = !fcFlipped; renderFc(); }
 function rateFc(mastered) {
   if (!fcQueue.length) return;
@@ -2713,6 +3213,11 @@ function bindFcSwipe() {
   }, { passive: true });
 }
 function renderFc() {
+  const randBtn = document.getElementById('fc-rand-btn');
+  if (randBtn) {
+    randBtn.textContent = fcRandomMode ? 'Random: ON' : 'Random: OFF';
+    randBtn.classList.toggle('btn-rand-on', fcRandomMode);
+  }
   document.getElementById('fc-decks').innerHTML = DECK_LIST.map(d => {
     let count = ALL_FLASHCARDS.length;
     if (d === 'Review Queue') count = ALL_FLASHCARDS.filter(c => state.review[c.id] && !state.mastered[c.id]).length;
@@ -2772,10 +3277,54 @@ function renderDrill() {
   if (activeDrillSub === 'essay') renderEssays();
 }
 
+function rebuildMcqQueue(keepCurrent = false) {
+  const topicList = activeMcqTopic === 'ALL' ? MCQS : MCQS.filter(m => m.topic === activeMcqTopic);
+  const filtered = activeMcqMode === 'todo'
+    ? topicList.filter(m => state.mcqAns[m.id] === undefined || state.mcqAns[m.id] !== m.ans)
+    : topicList;
+  const curId = (keepCurrent && mcqQueue[mcqPos]) ? mcqQueue[mcqPos] : null;
+  mcqQueue = shuffleArray(filtered.map(m => m.id));
+  if (curId && mcqQueue.includes(curId)) {
+    const idx = mcqQueue.indexOf(curId);
+    mcqQueue.splice(idx, 1);
+    mcqQueue.unshift(curId);
+  }
+  mcqPos = 0;
+  mcqCurAnswered = false;
+}
+function setMcqTopic(t) {
+  activeMcqTopic = t;
+  rebuildMcqQueue(false);
+  renderMcqs();
+}
+function setMcqMode(mode) {
+  activeMcqMode = mode;
+  rebuildMcqQueue(false);
+  renderMcqs();
+}
+function nextRandomMcq() {
+  if (!mcqQueue.length) return;
+  mcqPos++;
+  mcqCurAnswered = false;
+  renderMcqs();
+}
+function skipRandomMcq() {
+  if (mcqQueue.length <= 1) { nextRandomMcq(); return; }
+  const cur = mcqQueue.splice(mcqPos, 1)[0];
+  mcqQueue.push(cur);
+  if (mcqPos >= mcqQueue.length) mcqPos = 0;
+  mcqCurAnswered = false;
+  renderMcqs();
+}
+function reshuffleMcqs() {
+  rebuildMcqQueue(false);
+  renderMcqs();
+  showToast('MCQs shuffled randomly');
+}
 function renderMcqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Core & Plants', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'Exam Skills'];
   document.getElementById('mcq-filters').innerHTML = topics.map(t =>
-    '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="activeMcqTopic=\'' + t + '\';renderMcqs()">' + escHtml(t) + '</button>'
+    '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="setMcqTopic(\'' + t + '\')">' + escHtml(t) + '</button>'
   ).join('');
   syncMobilePicker('mcq-filters', 'MCQ Topic');
   const topicList = activeMcqTopic === 'ALL' ? MCQS : MCQS.filter(m => m.topic === activeMcqTopic);
@@ -2783,46 +3332,96 @@ function renderMcqs() {
   const modeEl = document.getElementById('mcq-mode-seg');
   if (modeEl) {
     modeEl.innerHTML =
-      '<button type="button" class="mini-seg-btn ' + (activeMcqMode === 'all' ? 'mini-seg-active' : '') + '" onclick="activeMcqMode=\'all\';renderMcqs()">All <span class="mono">' + topicList.length + '</span></button>' +
-      '<button type="button" class="mini-seg-btn ' + (activeMcqMode === 'todo' ? 'mini-seg-active' : '') + '" onclick="activeMcqMode=\'todo\';renderMcqs()">To-Do &amp; Wrong <span class="mono">' + todoList.length + '</span></button>';
+      '<button type="button" class="mini-seg-btn ' + (activeMcqMode === 'all' ? 'mini-seg-active' : '') + '" onclick="setMcqMode(\'all\')">All <span class="mono">' + topicList.length + '</span></button>' +
+      '<button type="button" class="mini-seg-btn ' + (activeMcqMode === 'todo' ? 'mini-seg-active' : '') + '" onclick="setMcqMode(\'todo\')">To-Do &amp; Wrong <span class="mono">' + todoList.length + '</span></button>';
   }
-  const list = activeMcqMode === 'todo' ? todoList : topicList;
-  if (!list.length) {
-    document.getElementById('mcq-list').innerHTML =
-      '<div class="panel-card empty-box"><strong>All MCQs in this topic answered correctly.</strong><div class="muted">Switch back to All or pick another topic.</div></div>';
+  const container = document.getElementById('mcq-list');
+  const validIds = new Set((activeMcqMode === 'todo' ? todoList : topicList).map(m => m.id));
+  if (!mcqQueue.length && validIds.size > 0) rebuildMcqQueue(false);
+  if (validIds.size === 0) {
+    container.innerHTML =
+      '<div class="panel-card empty-box mcq-done-card"><div class="done-trophy">★</div><h3 class="section-title">All MCQs Mastered!</h3><div class="muted">Every question in this topic is answered correctly.</div><div class="btn-row" style="justify-content:center;margin-top:14px"><button type="button" class="btn-primary" onclick="setMcqMode(\'all\')">Play All Random</button></div></div>';
     return;
   }
-  document.getElementById('mcq-list').innerHTML = list.map((m, idx) => {
-    const picked = state.mcqAns[m.id];
-    const hasAns = picked !== undefined;
-    const optsHtml = m.opts.map((opt, oi) => {
-      let cls = 'mcq-opt';
-      if (hasAns) {
-        if (oi === m.ans) cls += ' opt-correct';
-        else if (oi === picked && picked !== m.ans) cls += ' opt-wrong';
-      }
-      return '<button type="button" class="' + cls + '" onclick="pickMcq(\'' + m.id + '\',' + oi + ')">' +
-        '<span class="opt-letter">' + String.fromCharCode(65 + oi) + '</span> ' + escHtml(opt) + '</button>';
-    }).join('');
-    const fb = hasAns
-      ? '<div class="feedback-box ' + (picked === m.ans ? 'fb-ok' : 'fb-err') + '"><strong>' +
-        (picked === m.ans ? 'Correct.' : 'Wrong. Correct answer: ' + String.fromCharCode(65 + m.ans) + '.') +
-        '</strong> ' + escHtml(m.exp) + '</div>'
-      : '';
-    return '<div class="panel-card item-card">' +
-      '<div class="item-head"><span class="badge">' + escHtml(m.topic) + '</span><span class="muted">Q' + (idx + 1) + '</span></div>' +
-      '<div class="item-q">' + escHtml(m.q) + '</div>' +
-      '<div class="opts-stack">' + optsHtml + '</div>' + fb + '</div>';
+  if (mcqPos >= mcqQueue.length) {
+    const rightInTopic = topicList.filter(m => state.mcqAns[m.id] === m.ans).length;
+    container.innerHTML =
+      '<div class="panel-card empty-box mcq-done-card">' +
+        '<div class="done-trophy">★</div>' +
+        '<h3 class="section-title">Random Round Complete!</h3>' +
+        '<p class="muted">Topic accuracy: <strong class="mono">' + rightInTopic + ' / ' + topicList.length + '</strong> · Best streak kept going</p>' +
+        '<div class="btn-row" style="justify-content:center;margin-top:14px">' +
+          (todoList.length > 0 ? '<button type="button" class="btn-warn" onclick="setMcqMode(\'todo\')">Drill Wrong &amp; To-Do (' + todoList.length + ')</button>' : '') +
+          '<button type="button" class="btn-primary" onclick="reshuffleMcqs()">Play New Random Round</button>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+  const m = MCQS.find(x => x.id === mcqQueue[mcqPos]) || topicList[0];
+  const picked = mcqCurAnswered ? state.mcqAns[m.id] : undefined;
+  const hasAns = picked !== undefined;
+  const pct = Math.round(((mcqPos + (hasAns ? 1 : 0)) / mcqQueue.length) * 100);
+  const optsHtml = m.opts.map((opt, oi) => {
+    let cls = 'mcq-opt';
+    if (hasAns) {
+      if (oi === m.ans) cls += ' opt-correct';
+      else if (oi === picked && picked !== m.ans) cls += ' opt-wrong';
+    }
+    return '<button type="button" class="' + cls + '" onclick="pickMcq(\'' + m.id + '\',' + oi + ')">' +
+      '<span class="opt-letter">' + String.fromCharCode(65 + oi) + '</span><span>' + escHtml(opt) + '</span></button>';
   }).join('');
+  const fb = hasAns
+    ? '<div class="feedback-box ' + (picked === m.ans ? 'fb-ok' : 'fb-err') + '"><strong>' +
+      (picked === m.ans ? 'Correct! +15 XP' : 'Not quite — Answer: ' + String.fromCharCode(65 + m.ans) + '.') +
+      '</strong> ' + escHtml(m.exp) + '</div>'
+    : '';
+  const streakBadge = mcqStreak >= 2 ? '<span class="streak-pill">🔥 ' + mcqStreak + ' Streak</span>' : '';
+  const prevStatus = (!hasAns && state.mcqAns[m.id] !== undefined)
+    ? (state.mcqAns[m.id] === m.ans ? '<span class="badge badge-ok">Previously Right</span>' : '<span class="badge badge-warn">Previously Wrong</span>')
+    : '';
+  container.innerHTML =
+    '<div class="mcq-arena">' +
+      '<div class="mcq-arena-top">' +
+        '<div class="mcq-arena-meta">' +
+          '<span class="badge mono">' + (mcqPos + 1) + ' / ' + mcqQueue.length + '</span>' +
+          '<span class="badge">' + escHtml(m.topic) + '</span>' +
+          prevStatus + streakBadge +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn-ghost btn-compact" onclick="skipRandomMcq()">Skip</button>' +
+          '<button type="button" class="btn-ghost btn-compact" onclick="reshuffleMcqs()">Reshuffle</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="arena-bar-track" aria-hidden="true"><div class="arena-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="panel-card item-card fc-enter">' +
+        '<div class="item-q mcq-stage-q">' + escHtml(m.q) + '</div>' +
+        '<div class="opts-stack">' + optsHtml + '</div>' +
+        fb +
+        '<div class="mcq-arena-foot">' +
+          (hasAns
+            ? '<button type="button" class="btn-primary mcq-next-btn" onclick="nextRandomMcq()">Next Random Question → <span class="kbd-hint">Enter</span></button>'
+            : '<span class="muted">Pick A–D (or press 1–4) · Random pop-up mode</span>') +
+        '</div>' +
+      '</div>' +
+    '</div>';
 }
 function pickMcq(id, oi) {
+  const m = MCQS.find(x => x.id === id);
+  const wasRight = (m && oi === m.ans);
   state.mcqAns[id] = oi;
+  mcqCurAnswered = true;
+  if (wasRight) {
+    mcqStreak++;
+    showToast(mcqStreak >= 3 ? ('🔥 ' + mcqStreak + ' Streak! +15 XP') : 'Correct! +15 XP');
+  } else {
+    mcqStreak = 0;
+  }
   saveState();
   renderMcqs();
 }
 
 function renderSqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Core & Plants', 'Exam Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Genetics & Ecology', 'Digestion & Circulation', 'Core & Plants', 'Exam Skills'];
   document.getElementById('sq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeSqTopic ? 'pill-active' : '') + '" onclick="activeSqTopic=\'' + t + '\';renderSqs()">' + escHtml(t) + '</button>'
   ).join('');
@@ -3094,6 +3693,18 @@ document.addEventListener('keydown', e => {
     else if (e.code === 'ArrowLeft') { e.preventDefault(); setWbStep(activeWbStep - 1); }
     return;
   }
+  if (activeTab === 'drill' && activeDrillSub === 'mcq') {
+    const curId = mcqQueue[mcqPos];
+    if (!curId) return;
+    if (!mcqCurAnswered) {
+      const k = e.key.toLowerCase();
+      const idxMap = { '1':0, '2':1, '3':2, '4':3, 'a':0, 'b':1, 'c':2, 'd':3 };
+      if (k in idxMap) { e.preventDefault(); pickMcq(curId, idxMap[k]); }
+    } else if (e.key === 'Enter' || e.code === 'ArrowRight' || e.code === 'Space') {
+      e.preventDefault(); nextRandomMcq();
+    }
+    return;
+  }
   if (activeTab !== 'fc') return;
   if (e.code === 'Space') { e.preventDefault(); flipFc(); }
   else if (e.code === 'ArrowRight') { e.preventDefault(); rateFc(true); }
@@ -3144,6 +3755,8 @@ function initApp() {
   const fyIn = document.getElementById('fy-input');
   if (fyIn) fyIn.addEventListener('input', updateFyLiveMeter);
   bindFcSwipe();
+  rebuildFcQueue(true);
+  rebuildMcqQueue(false);
   updateTopStats();
   renderTimer();
   switchTab('wb');
