@@ -104,7 +104,12 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 .svg-scroll-hint{display:none;font-size:0.8125rem;color:var(--fg-muted);margin:6px 0 0;text-align:right}
 .wb-nav-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:16px 0}
 .step-detail{border-top:1px solid var(--bd);padding-top:16px;display:flex;flex-direction:column;gap:8px;font-size:1rem;line-height:1.65}
-.step-detail p{margin:0}
+.step-detail p,.step-detail div{margin:0}
+.ms-list{margin:4px 0 6px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.ms-list li{position:relative;padding:8px 12px 8px 26px;border-radius:10px;background:var(--bg-page);border:1px solid var(--bd);font-size:0.96875rem;line-height:1.55;color:var(--fg)}
+.ms-list li::before{content:"•";position:absolute;left:11px;top:8px;color:var(--c-pri);font-weight:700}
+.ms-list strong,.rule-banner strong,.callout-box strong{background:var(--bg-ok-soft);color:var(--fg);padding:1px 5px;border-radius:4px;font-weight:700}
+.rule-banner>strong:first-child{background:transparent;padding:0;color:var(--c-pri)}
 .callout-box{padding:12px 16px;border-radius:0 10px 10px 0;background:var(--bg-warn-soft);border-left:3px solid var(--c-warn);font-size:0.9375rem;line-height:1.55;font-weight:600;color:var(--fg)}
 .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .item-q{font-size:1.0625rem;font-weight:600;line-height:1.5;margin:0}
@@ -397,7 +402,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       <div class="panel-card item-card">
         <div class="wb-head">
           <div>
-            <h2 class="section-title">Top 25 HKEAA &amp; DSE EGG Traps</h2>
+            <h2 class="section-title">Top 25 HKEAA Exam Traps</h2>
             <p class="muted">Compare common deductions against exact marking scheme phrasing.</p>
           </div>
           <input id="trap-search" type="search" class="bio-search" placeholder="Search traps (ADH, mucus, cuticle)..." />
@@ -448,35 +453,35 @@ const WHITEBOARDS = [
     tag: 'Compulsory',
     title: 'Osmosis & Water Potential',
     subtitle: '植物質壁分離 vs 紅血球溶血／皺縮（必背 HKEAA 水勢字眼）',
-    rule: 'Water moves by osmosis across a differentially permeable membrane from higher water potential to lower water potential (net movement).',
+    rule: '**Net movement of water** by **osmosis** across a **differentially permeable membrane**: **higher** → **lower water potential**.',
     steps: [
       {
         label: '1. Setup',
-        title: 'Differentially Permeable Membrane & Water Potential',
-        desc: 'Always compare water potential (ψ), never vague "salt concentration". Pure water has the highest water potential (0).',
-        zh: '一定要用 water potential（水勢）比較，純水 ψ = 0 最高，溶質越多 ψ 越低。',
-        callout: 'Rule: Net movement of water = Higher ψ → Lower ψ'
+        title: 'Osmosis & Water Potential (ψ)',
+        desc: '**Net movement of water** from **higher** to **lower water potential** (1)\nAcross a **differentially permeable membrane** (1)\nPure water has the **highest water potential** (0)',
+        zh: '必寫 water potential（純水最高），禁寫鹽濃度。',
+        callout: 'Key: **Higher ψ → Lower ψ** (by osmosis)'
       },
       {
         label: '2. Plant Hypotonic',
         title: 'Plant Cell in Hypotonic Solution → Turgid',
-        desc: 'Surrounding solution has higher water potential than cell sap → net movement of water into vacuole by osmosis → cytoplasm pushes against rigid cell wall → turgor pressure builds; cell wall prevents bursting.',
-        zh: '外界水勢較高 → 淨水流入液泡 → 細胞壁產生膨壓（turgor pressure）→ 變 turgid（不會爆裂）。',
-        callout: 'Key terms: turgid, turgor pressure, cell wall resists expansion'
+        desc: 'Surrounding solution has **higher water potential** than cell sap (1)\n**Net movement of water into** vacuole **by osmosis** (1)\nCytoplasm pushes against rigid **cell wall** → cell becomes **turgid** (does not burst) (1)',
+        zh: '水入液泡 → 產生膨壓（turgor）變硬挺，不會爆裂',
+        callout: 'Key: **turgid**, **turgor pressure**, rigid **cell wall**'
       },
       {
         label: '3. Plant Hypertonic',
         title: 'Plant Cell in Hypertonic Solution → Plasmolysis',
-        desc: 'Surrounding solution has lower water potential → net movement of water out of cell sap → vacuole shrinks → cell membrane / protoplast detaches from the cell wall (plasmolysis); cell becomes flaccid.',
-        zh: '外界水勢較低 → 淨水流出 → 液泡縮小 → 細胞膜脫離細胞壁（plasmolysis），細胞壁本身形狀不變。',
-        callout: 'Exam trap: Say "protoplast detaches from cell wall", NOT "cell shrinks"!'
+        desc: 'Surrounding solution has **lower water potential** than cell sap (1)\n**Net movement of water out** of cell **by osmosis** (1)\nVacuole shrinks → **cell membrane detaches from cell wall (plasmolysis)**; cell becomes **flaccid** (1)',
+        zh: '失水質壁分離：細胞膜離壁，細胞壁形狀不變。',
+        callout: 'Trap: Say **protoplast/membrane detaches**, NOT "cell shrinks".'
       },
       {
         label: '4. Animal RBC',
-        title: 'Red Blood Cell (No Cell Wall) → Haemolysis vs Crenation',
-        desc: 'In hypotonic solution, water enters by osmosis until RBC swells and bursts (haemolysis). In hypertonic solution, water leaves and RBC shrinks and wrinkles (crenation).',
-        zh: '動物細胞無細胞壁：低滲溶液脹爆（haemolysis）；高滲溶液失水皺縮（crenation，非 flaccid。）。',
-        callout: 'Trap: Animal cells become crenated / haemolysed, NEVER flaccid or turgid.'
+        title: 'Red Blood Cell (No Cell Wall)',
+        desc: 'No cell wall to resist expansion\nHypotonic: water enters **by osmosis** → RBC swells & bursts (**haemolysis**) (1)\nHypertonic: water leaves **by osmosis** → RBC shrinks & wrinkles (**crenation**) (1)',
+        zh: '紅血球無壁：低滲脹爆（haemolysis）；高滲皺縮（crenation）',
+        callout: 'Trap: Animal cells NEVER become **flaccid** or **turgid**.'
       }
     ],
     svg: `
@@ -545,42 +550,42 @@ const WHITEBOARDS = [
     tag: 'Priority',
     title: 'Photosynthesis: Light → Calvin Cycle',
     subtitle: '葉綠體類囊體光化學反應 → 基質卡爾文循環（附限制因子陷阱）',
-    rule: 'Photochemical reactions capture light energy to make ATP + NADPH (and O₂ from water). The Calvin cycle uses ATP + NADPH to fix CO₂ into 3-C sugar.',
+    rule: 'Photochemical reactions produce **ATP + NADPH** (+ **O₂** from water). Calvin cycle uses them to fix **CO₂** into **3-C sugar**.',
     steps: [
       {
         label: '1. Light Capture',
-        title: 'Photochemical Reactions on Thylakoid Membrane (Grana)',
-        desc: 'Chlorophyll absorbs light energy → excites electrons → photophosphorylation produces ATP (from ADP + Pi).',
-        zh: '類囊體膜上葉綠素吸光 → 電子激發 → 光磷酸化合成 ATP。',
-        callout: 'Site: Thylakoid membrane / Grana ｜ Requires LIGHT'
+        title: 'Photochemical Reactions — ATP Synthesis',
+        desc: 'Site: **thylakoid membrane (grana)**\n**Chlorophyll** absorbs **light energy** → excites electrons (1)\nEnergy used to synthesise **ATP** (photophosphorylation) (1)',
+        zh: '類囊體膜：葉綠素吸光 → 合成 ATP',
+        callout: 'Key: Site = **thylakoid membrane / grana**'
       },
       {
         label: '2. Photolysis',
         title: 'Photolysis of Water → O₂ + NADPH',
-        desc: 'Water is split by light into hydrogen (H⁺ + e⁻) and oxygen gas (O₂ released). H⁺ and e⁻ reduce NADP into NADPH (reduced NADP).',
-        zh: '光解水產生 O₂（釋出）及 H⁺/e⁻，還原 NADP → NADPH。',
-        callout: 'O₂ comes from H₂O photolysis, NOT from CO₂!'
+        desc: '**Photolysis of water** splits H₂O into **H⁺, e⁻ and O₂** (1)\n**O₂** is released as a by-product (1)\nH⁺ and e⁻ reduce NADP to **NADPH** (1)',
+        zh: '光解水產 O₂ 及 H⁺/e⁻，還原成 NADPH',
+        callout: 'Trap: **O₂** comes from **H₂O**, NOT from CO₂.'
       },
       {
         label: '3. Carbon Fixation',
-        title: 'Calvin Cycle (Stroma): CO₂ + 5-C Compound → 3-C Compound',
-        desc: 'In the stroma (enzyme-catalysed, temperature-sensitive), CO₂ combines with a 5-C compound to form two 3-C compounds.',
-        zh: '葉綠體基質：CO₂ 與 5-C 化合物結合，轉化為 3-C 化合物。',
-        callout: 'Enzyme-catalysed → sensitive to temperature changes'
+        title: 'Calvin Cycle — Carbon Fixation',
+        desc: 'Site: **stroma** (enzyme-catalysed; temperature-sensitive)\n**CO₂** combines with a **5-C compound** to form two **3-C compounds** (1)',
+        zh: '基質：CO₂ + 5-C → 兩份 3-C（酶促，怕溫變）',
+        callout: 'Key: Enzyme-catalysed → sensitive to **temperature**'
       },
       {
         label: '4. Reduction',
-        title: 'Reduction to 3-C Sugar Using ATP + NADPH',
-        desc: 'ATP and NADPH supplied by the photochemical stage reduce the 3-C compound into triose phosphate (3-C sugar), which synthesises glucose, starch, lipids and amino acids.',
-        zh: '消耗光反應產生的 ATP 與 NADPH，把 3-C 化合物還原為三碳糖（進而合成葡萄糖/澱粉）。',
-        callout: 'Stops quickly in the dark when ATP & NADPH run out.'
+        title: 'Calvin Cycle — Reduction to 3-C Sugar',
+        desc: 'Uses **ATP** and **NADPH** from photochemical reactions (1)\nReduces **3-C compound** into **triose phosphate (3-C sugar)** (1)\nTriose phosphate forms **glucose / starch**, lipids & amino acids (1)',
+        zh: '耗 ATP + NADPH 把 3-C 還原成三碳糖 → 葡萄糖/澱粉',
+        callout: 'Trap: Stops quickly in the dark without **ATP & NADPH**.'
       },
       {
         label: '5. Regeneration',
-        title: 'Regeneration of 5-C Compound + Limiting Factor Curve',
-        desc: 'Most triose phosphate regenerates the 5-C compound using ATP so the cycle keeps turning. On a rate graph, at the plateau, the X-axis factor is NO longer limiting.',
-        zh: '大部份三碳糖耗 ATP 再生 5-C 化合物維持循環。圖表平台段代表 X 軸不再是限制因子。',
-        callout: 'Plateau trap: Another factor (e.g. CO₂ or temp) is now limiting.'
+        title: 'Regeneration & Limiting Factor Curve',
+        desc: 'Most triose phosphate **regenerates the 5-C compound** using **ATP** (1)\nAt the **plateau** of a rate graph, the X-axis factor is **no longer limiting** (1)\n**Another factor** (e.g. CO₂ or temperature) becomes limiting (1)',
+        zh: '耗 ATP 再生 5-C；圖表平台＝X 軸不再限制',
+        callout: 'Trap: **Compensation point** only for X-axis = **light intensity**.'
       }
     ],
     svg: `
@@ -656,35 +661,35 @@ const WHITEBOARDS = [
     tag: 'Priority',
     title: 'Cellular Respiration (Aerobic & Anaerobic)',
     subtitle: '糖解 → 連接反應 → 克雷布斯循環 → 電子傳遞鏈（線粒體位置必背）',
-    rule: 'Respiration RELEASES energy (never "produces energy") to synthesise ATP. Aerobic yields a large amount of ATP; anaerobic stops at glycolysis (small amount / net 2 ATP).',
+    rule: 'Respiration **releases energy** (never "produces") to make **ATP**. Aerobic = **large ATP**; anaerobic = **small ATP (net 2 ATP)**.',
     steps: [
       {
         label: '1. Glycolysis',
-        title: 'Glycolysis (Cytoplasm — No O₂ Needed)',
-        desc: '1 Glucose (6-C) splits into 2 Pyruvate (3-C), releasing net 2 ATP and 2 NADH. Occurs in cytoplasm in BOTH aerobic and anaerobic respiration.',
-        zh: '細胞質進行（無需氧）：1 葡萄糖 → 2 丙酮酸 + 淨產 2 ATP + 2 NADH。',
-        callout: 'Only step that yields ATP in anaerobic respiration.'
+        title: 'Glycolysis (No O₂ Needed)',
+        desc: 'Site: **cytoplasm** (no O₂ needed)\n**Glucose (6-C)** breaks down into **2 pyruvate (3-C)** (1)\nReleases a **small amount of ATP (net 2 ATP)** and **NADH** (1)',
+        zh: '細胞質：葡萄糖 → 2 丙酮酸 + 少量 ATP + NADH',
+        callout: 'Key: Only ATP-yielding step in **anaerobic** respiration.'
       },
       {
         label: '2. Link + Krebs',
-        title: 'Link Reaction & Krebs Cycle (Mitochondrial Matrix)',
-        desc: 'Pyruvate (3-C) → 2-C compound + CO₂ + NADH. The 2-C compound enters Krebs cycle, releasing CO₂, a small amount of ATP, and loading hydrogen carriers (NADH).',
-        zh: '線粒體基質：釋出 CO₂、少量 ATP 及載氫體（NADH）。',
-        callout: 'CO₂ is produced in Link reaction and Krebs cycle ONLY.'
+        title: 'Link Reaction & Krebs Cycle',
+        desc: 'Site: **mitochondrial matrix**\nPyruvate converts into a **2-C compound**, releasing **CO₂** and **NADH** (1)\n**Krebs cycle** releases **CO₂**, a **small amount of ATP**, and **NADH** (1)',
+        zh: '線粒體基質：放 CO₂、少量 ATP 及 NADH',
+        callout: 'Key: **CO₂** is produced here ONLY (not glycolysis/ETC).'
       },
       {
         label: '3. ETC / Cristae',
-        title: 'Oxidative Phosphorylation (Inner Membrane / Cristae)',
-        desc: 'Hydrogen carriers (NADH) transfer electrons along the ETC. O₂ acts as the final electron acceptor, combining with H⁺ and e⁻ to form H₂O. Synthesises a large amount of ATP.',
-        zh: '線粒體內膜（褶皺 cristae）：O₂ 作最終電子受體變 H₂O，合成大量 ATP。',
-        callout: 'NO O₂ → ETC stops → Link & Krebs stop → only glycolysis runs.'
+        title: 'Oxidative Phosphorylation (ETC)',
+        desc: 'Site: **inner mitochondrial membrane (cristae)**\n**NADH** transfers electrons along the **electron transport chain (ETC)** (1)\n**O₂** acts as the **final electron acceptor**, combining with H⁺ and e⁻ to form **H₂O** (1)\nSynthesises a **large amount of ATP** (1)',
+        zh: '內膜褶皺：O₂ 作最終電子受體變 H₂O，產大量 ATP',
+        callout: 'Trap: No **O₂** → ETC, Link & Krebs all stop.'
       },
       {
         label: '4. Anaerobic',
-        title: 'Anaerobic Pathways (Net 2 ATP — Keeps Glycolysis Going)',
-        desc: 'Muscle: Glucose → Lactic acid + small ATP (NO CO₂!). Yeast / Plant: Glucose → Ethanol + CO₂ + small ATP. Both allow glycolysis to continue releasing a small amount of ATP without O₂.',
-        zh: '肌肉：乳酸（無 CO₂。）；酵母/植物：乙醇 + CO₂。兩者皆令糖解作用可在缺氧下繼續產少量 ATP。',
-        callout: 'Trap: Human muscle anaerobic respiration produces NO CO₂!'
+        title: 'Anaerobic Respiration Pathways',
+        desc: 'Occurs in **cytoplasm** without O₂ → **small amount of ATP (net 2 ATP)** only (1)\n**Human muscle**: glucose → **lactic acid** (**NO CO₂**) (1)\n**Yeast / plant**: glucose → **ethanol + CO₂** (1)',
+        zh: '肌肉產乳酸（無 CO₂）；酵母產乙醇 + CO₂',
+        callout: 'Trap: Human muscle produces **NO CO₂**.'
       }
     ],
     svg: `
@@ -746,35 +751,35 @@ const WHITEBOARDS = [
     tag: 'Priority',
     title: 'Synapse Transmission & Blood Glucose Loop',
     subtitle: '突觸單向傳導機制 + 胰島素/升糖素負回饋調節',
-    rule: 'Synapses are unidirectional (vesicles only on presynaptic side, receptors only on postsynaptic side). Blood glucose uses antagonistic hormones (insulin vs glucagon).',
+    rule: 'Synapses are **unidirectional** (vesicles presynaptic; receptors postsynaptic). Blood glucose uses **insulin** vs **glucagon**.',
     steps: [
       {
         label: '1. Presynaptic',
-        title: 'Impulse Reaches Synaptic Knob → Exocytosis',
-        desc: 'Nerve impulse arrives at presynaptic synaptic knob → synaptic vesicles fuse with presynaptic membrane → release neurotransmitters into synaptic cleft by exocytosis.',
-        zh: '神經衝動抵突觸小體 → 突觸囊泡融合並以胞吐作用釋出神經遞質。',
-        callout: 'Energy-requiring step: synaptic knob has many mitochondria.'
+        title: 'Neurotransmitter Release at Synapse',
+        desc: 'Nerve impulse arrives at **synaptic knob**\n**Synaptic vesicles** fuse with presynaptic membrane (1)\nRelease **neurotransmitters** into **synaptic cleft** by **exocytosis** (1)',
+        zh: '衝動到前膜 → 囊泡胞吐釋出神經遞質',
+        callout: 'Key: Active step → synaptic knob has many **mitochondria**.'
       },
       {
         label: '2. Cleft & Receptor',
-        title: 'Diffusion & Binding → Unidirectional Transmission',
-        desc: 'Neurotransmitters diffuse across synaptic cleft and bind to specific receptors on postsynaptic membrane, initiating a new nerve impulse. Enzymes break them down afterwards.',
-        zh: '遞質擴散越過間隙結合後膜受體 → 產生新神經衝動，之後由酶分解。',
-        callout: 'Unidirectional because receptors are ONLY on postsynaptic membrane.'
+        title: 'Diffusion & Unidirectional Transmission',
+        desc: 'Neurotransmitters **diffuse across synaptic cleft** (1)\nBind to **specific receptors** on **postsynaptic membrane** → triggers new impulse (1)\n**Unidirectional**: vesicles only on presynaptic side; receptors only on postsynaptic side (1)',
+        zh: '擴散結合後膜受體；囊泡前、受體後 → 單向',
+        callout: 'Key: Enzymes break down neurotransmitters afterwards.'
       },
       {
         label: '3. High Glucose',
-        title: 'After Meal: High Blood Glucose → Insulin',
-        desc: 'Detected by pancreas → secretes MORE insulin (less glucagon) → liver & muscle cells absorb more glucose, convert glucose → glycogen, and increase respiration → blood glucose returns to normal.',
-        zh: '血糖升高 → 胰臟分泌更多胰島素 → 肝/肌吸收並把葡萄糖轉為肝糖（glycogen）。',
-        callout: 'Type 2 diabetes: target cells become resistant/insensitive to insulin.'
+        title: 'High Blood Glucose → Insulin',
+        desc: 'High blood glucose detected by **pancreas** → secretes **more insulin** (1)\n**Liver & muscle cells** take up more glucose and convert **glucose → glycogen** (1)\nCells increase respiration → blood glucose returns to normal (1)',
+        zh: '血糖高 → 胰臟放胰島素 → 肝/肌造肝糖',
+        callout: 'Trap: Type 2 diabetes = cells **insensitive to insulin**.'
       },
       {
         label: '4. Low Glucose',
-        title: 'Fasting / Exercise: Low Blood Glucose → Glucagon',
-        desc: 'Detected by pancreas → secretes MORE glucagon (less insulin) → liver converts glycogen → glucose and releases it into blood → blood glucose rises back to normal.',
-        zh: '血糖下跌 → 胰臟分泌更多升糖素 → 肝臟分解肝糖釋出葡萄糖。',
-        callout: 'Negative feedback restores blood glucose to the set point.'
+        title: 'Low Blood Glucose → Glucagon',
+        desc: 'Low blood glucose detected by **pancreas** → secretes **more glucagon** (1)\n**Liver** converts **glycogen → glucose** and releases it into blood (1)\n**Negative feedback** restores blood glucose to normal (1)',
+        zh: '血糖低 → 胰臟放升糖素 → 肝拆肝糖回血',
+        callout: 'Key: Controlled by **negative feedback**.'
       }
     ],
     svg: `
@@ -835,35 +840,35 @@ const WHITEBOARDS = [
     tag: 'Priority',
     title: 'Specific Immunity & Memory Graph',
     subtitle: 'B/T 淋巴細胞分化 + 初次 vs 再次免疫曲線（疫苗必考 3 點比較）',
-    rule: 'Vaccination stimulates active immunity: antigen activates lymphocytes to form memory cells, producing a faster, higher, longer secondary response.',
+    rule: 'Vaccines form **memory cells** (active immunity) → **faster, higher, longer** secondary response.',
     steps: [
       {
         label: '1. Barriers & Phago',
-        title: '1st Line (Barriers) & Non-specific Phagocytosis',
-        desc: 'Physical (skin, mucus/cilia) & chemical (stomach HCl, lysozyme) barriers block entry. Phagocytes engulf and digest pathogens with enzymes in vacuoles.',
-        zh: '第一道防線阻隔入侵；吞噬細胞無差別吞噬並用酶消化病原體。',
-        callout: 'Non-specific: same rapid response to ALL pathogens.'
+        title: 'Non-specific Defence (Barriers & Phagocytosis)',
+        desc: '**Physical barriers**: skin, **mucus & cilia** (trap & sweep pathogens out) (1)\n**Chemical barriers**: stomach **HCl**, **lysozyme** in tears/saliva (1)\n**Phagocytes** engulf and **digest pathogens** with enzymes (non-specific) (1)',
+        zh: '物理（皮膚/黏液纖毛）＋化學（胃酸/溶菌酶）＋吞噬',
+        callout: 'Trap: **Mucus** is a **physical** barrier (traps only).'
       },
       {
         label: '2. B & T Activation',
-        title: 'Antigen Binding → Proliferation & Differentiation',
-        desc: 'Specific antigen binds to receptor on B lymphocytes (helped by helper T cells). B cells proliferate & differentiate into plasma cells (secrete specific antibodies) and memory B cells. Killer T cells destroy infected body cells.',
-        zh: '抗原結合 B/T 細胞受體 → 增殖＋分化成漿細胞（抗體）及記憶細胞；殺手 T 殺死受感染細胞。',
-        callout: 'Antibodies: agglutination, neutralisation, lysis, facilitating phagocytosis.'
+        title: 'Specific Immunity (B & T Lymphocytes)',
+        desc: '**Specific antigen** binds receptors on **B / T lymphocytes** (1)\n**B cells** proliferate & differentiate into **plasma cells** (secrete **specific antibodies**) + **memory B cells** (1)\n**Killer T cells** destroy infected body cells (1)',
+        zh: '抗原觸發 B 細胞變漿細胞（抗體）＋記憶細胞',
+        callout: 'Key: Antibodies cause agglutination, neutralisation, lysis, **facilitating phagocytosis**.'
       },
       {
         label: '3. Primary Curve',
         title: 'Primary Immune Response (1st Exposure / Vaccine)',
-        desc: 'Longer lag phase while specific lymphocytes are selected and multiply. Lower peak antibody concentration; levels decline faster. Memory cells remain in the blood.',
-        zh: '初次接觸／打針：潛伏期較長、抗體峰值較低、下降較快，但會留下記憶細胞。',
-        callout: 'Vaccination = weakened/dead pathogen or antigen (NOT antibodies!).'
+        desc: 'First exposure / **vaccination** introduces harmless **antigens** (NOT antibodies) (1)\n**Longer lag phase**, **lower peak** antibody level (1)\n**Memory cells** remain in the blood (1)',
+        zh: '初次／疫苗含抗原：潛伏期長、峰值低、留記憶細胞',
+        callout: 'Trap: Vaccines contain **antigens**, NOT antibodies.'
       },
       {
         label: '4. Secondary Curve',
-        title: 'Secondary Response (2nd Exposure to Same Antigen)',
-        desc: 'Memory cells rapidly proliferate & differentiate into plasma cells → (1) shorter lag phase / faster, (2) MUCH higher peak antibody level, (3) lasts longer.',
-        zh: '再次遇同一抗原：記憶細胞極速反應 → 更快、更高、更持久。',
-        callout: 'Passive immunity (breast milk/antivenom) = immediate, short, NO memory cells.'
+        title: 'Secondary Immune Response (Same Antigen)',
+        desc: 'On re-exposure to the **same antigen**, **memory cells** rapidly **proliferate & differentiate into plasma cells** (1)\nProduces a **faster (shorter lag)**, **higher**, and **longer-lasting** antibody response (1)\nPathogen destroyed before severe symptoms develop (1)',
+        zh: '再遇同一抗原：記憶細胞極速反應（更快更高更久）',
+        callout: 'Trap: Vertical spike on graph = **passive antibody injection**.'
       }
     ],
     svg: `
@@ -917,35 +922,35 @@ const WHITEBOARDS = [
     tag: 'E1 Priority',
     title: 'E1: Nephron, ADH & Thermoregulation',
     subtitle: '超濾作用 → 選擇性重吸收 → ADH 負回饋 + 血管舒縮散熱',
-    rule: 'Wider afferent arteriole drives ultrafiltration. ADH changes ONLY collecting duct wall permeability to water. Skin arterioles (NOT capillaries) constrict/dilate.',
+    rule: 'Wider **afferent arteriole** drives ultrafiltration. **ADH** changes **collecting duct wall permeability**. Skin **arterioles** constrict/dilate.',
     steps: [
       {
         label: '1. Ultrafiltration',
-        title: 'Glomerulus → Bowman\'s Capsule (Ultrafiltration)',
-        desc: 'Wider afferent arteriole and narrower efferent arteriole create high hydrostatic pressure, forcing water & small solutes (glucose, salts, urea) into lumen. RBCs & plasma proteins are too large.',
-        zh: '入球小動脈較粗、出球較幼 → 高靜水壓；血細胞及血漿蛋白太大無法濾過。',
-        callout: 'Proteins absent from filtrate = TOO LARGE, NOT reabsorbed.'
+        title: 'Glomerulus → Bowman\'s Capsule',
+        desc: '**Wider afferent arteriole** and **narrower efferent arteriole** create **high hydrostatic pressure** (1)\nForces water & small solutes (glucose, salts, urea) into **Bowman\'s capsule** (1)\n**Plasma proteins & blood cells** are **too large** to pass through (1)',
+        zh: '入粗出幼 → 高靜水壓；蛋白與血球太大濾唔過',
+        callout: 'Trap: Proteins absent = **too large**, NOT reabsorbed.'
       },
       {
         label: '2. PCT Reabsorb',
-        title: 'Proximal Convoluted Tubule (Selective Reabsorption)',
-        desc: '100% glucose & amino acids reabsorbed by diffusion & active transport (needs ATP from mitochondria). ~80% water reabsorbed by osmosis. Microvilli + one-cell thick wall.',
-        zh: 'PCT：100% 葡萄糖與胺基酸經擴散＋主動轉運重吸收；80% 水經滲透重吸收。',
-        callout: 'No glucose in urine normally = 100% reabsorbed at PCT.'
+        title: 'Selective Reabsorption (PCT)',
+        desc: 'Site: **proximal convoluted tubule (PCT)**\n**100% of glucose & amino acids** reabsorbed by **diffusion & active transport** (1)\n~80% of water reabsorbed **by osmosis** (1)\nAdaptations: **microvilli** (↑ SA), **one-cell thick**, many **mitochondria** (1)',
+        zh: 'PCT：100% 糖/胺基酸（擴散+主動）；80% 水（滲透）',
+        callout: 'Key: Normal urine has **0 glucose** (100% reabsorbed).'
       },
       {
         label: '3. ADH Feedback',
         title: 'Low Blood Water Potential → More ADH',
-        desc: 'Osmoreceptors in hypothalamus detect ↓ blood water potential → pituitary gland releases MORE ADH → collecting duct wall MORE permeable to water → MORE water reabsorbed by osmosis → small volume of concentrated urine.',
-        zh: '血水勢低 → 下丘腦滲透感受器 → 腦垂體後葉釋更多 ADH → 集尿管壁通透性↑ → 濃尿少排。',
-        callout: 'Always write "permeability of walls of collecting ducts to water"!'
+        desc: '**Blood water potential drops** → detected by **osmoreceptors in hypothalamus** (1)\n**Pituitary gland** releases **more ADH** into blood (1)\nIncreases **permeability of collecting duct wall to water** (1)\n**More water reabsorbed by osmosis** → **smaller volume of concentrated urine** (1)',
+        zh: '血 ψ 跌 → 下丘腦 → 垂體↑ADH → 集尿管壁通透↑ → 濃尿',
+        callout: 'Key: Must write **permeability of collecting duct wall**.'
       },
       {
         label: '4. Thermoreg',
-        title: 'Hot vs Cold: Arterioles & Latent Heat',
-        desc: 'Hot: vasodilation of skin arterioles (more blood to surface capillaries → heat loss by radiation/conduction/convection) + sweating (evaporation absorbs latent heat of vaporisation). Cold: vasoconstriction + shivering + ↑ metabolic rate.',
-        zh: '熱：皮膚小動脈舒張＋排汗蒸發吸潛熱。冷：小動脈收縮＋打顫＋代謝率上升。',
-        callout: 'Trap: Arterioles dilate/constrict — capillaries do NOT move.'
+        title: 'Hot vs Cold Thermoregulation',
+        desc: '**Hot**: **vasodilation of skin arterioles** → more blood near surface → ↑ heat loss by **radiation/conduction/convection** (1)\n**Hot**: **evaporation of sweat** absorbs **latent heat of vaporisation** (1)\n**Cold**: **vasoconstriction of skin arterioles** + **shivering** + **↑ metabolic rate** (1)',
+        zh: '熱：小動脈舒張＋排汗吸潛熱；冷：收縮＋打顫＋升代謝',
+        callout: 'Trap: **Arterioles** dilate/constrict — NOT capillaries.'
       }
     ],
     svg: `
@@ -1005,35 +1010,35 @@ const WHITEBOARDS = [
     tag: 'E1 Priority',
     title: 'E1: Menstrual Cycle & Exercise Gas Control',
     subtitle: '28 日 4 激素曲線（唯一正回饋 LH Surge）+ 運動 CO₂/pH → 心輸出量',
-    rule: 'Only Day 12–13 sustained HIGH oestrogen triggers POSITIVE feedback (LH surge → ovulation). Exercise drives ventilation & cardiac output mainly via blood CO₂ / pH.',
+    rule: 'Only **sustained high oestrogen** triggers **positive feedback** (**LH surge → ovulation**). Exercise drives breathing mainly via **CO₂ / pH**.',
     steps: [
       {
         label: '1. FSH & Oest',
-        title: 'Day 1–11: FSH → Follicle → Oestrogen (Repairs Lining)',
-        desc: 'Pituitary gland releases FSH → stimulates follicle growth. Growing follicle secretes oestrogen → repairs and thickens uterine lining. Low/moderate oestrogen inhibits FSH (negative feedback).',
-        zh: '第 1–11 日：FSH 促卵泡成熟 → 卵泡分泌雌激素修復子宮內膜（低濃度負回饋抑 FSH）。',
-        callout: 'Mnemonic: F 促卵、E 增膜、L 爆排、P 護巢'
+        title: 'Day 1–11: FSH & Oestrogen',
+        desc: '**Pituitary gland** secretes **FSH** → stimulates **follicle development** (1)\nGrowing follicle secretes **oestrogen** → **repairs & thickens uterine lining** (1)\nLow/moderate oestrogen inhibits FSH (**negative feedback**) (1)',
+        zh: '第 1–11 日：FSH 促卵泡，雌激素修復內膜',
+        callout: 'Key: F 促卵、E 增膜、L 爆排、P 護巢'
       },
       {
         label: '2. LH Surge.',
-        title: 'Day 12–14: Positive Feedback → LH Surge → Ovulation',
-        desc: 'When oestrogen stays at a sustained HIGH level, it exerts POSITIVE feedback on the pituitary gland → triggers a sharp LH surge → ovulation (~Day 14) and formation of corpus luteum.',
-        zh: '第 12–13 日：持續高雌激素觸發唯一正回饋 → LH 激增（surge）→ 第 14 日排卵。',
-        callout: 'High-frequency E1 question: NEVER miss the word "positive feedback"!'
+        title: 'Day 12–14: Positive Feedback → LH Surge',
+        desc: '**Sustained high oestrogen** (Day 12–13) exerts **positive feedback** on **pituitary gland** (1)\nTriggers a sharp **LH surge** (1)\nCauses **ovulation** (~Day 14) and formation of **corpus luteum** (1)',
+        zh: '持續高雌激素 → 正回饋 → LH 激增 → 第 14 日排卵',
+        callout: 'Trap: Never miss the phrase **positive feedback**.'
       },
       {
         label: '3. Progesterone',
-        title: 'Day 15–28: Corpus Luteum → Progesterone (No Pregnancy)',
-        desc: 'Corpus luteum secretes progesterone (maintains uterine lining; inhibits FSH & LH via negative feedback so no new ovulation). If no fertilisation, corpus luteum degenerates → hormones drop → menstruation.',
-        zh: '第 15–28 日：黃體分泌孕酮護內膜並抑 FSH/LH。無受精 → 黃體退化 → 激素跌 → 來經。',
-        callout: 'Oral pills keep oestrogen/progesterone high → inhibit FSH & LH.'
+        title: 'Day 15–28: Corpus Luteum & Progesterone',
+        desc: '**Corpus luteum** secretes **progesterone** → **maintains uterine lining** & inhibits FSH/LH (**negative feedback**) (1)\nIf no fertilisation: **corpus luteum degenerates** → progesterone & oestrogen drop (1)\nUterine lining breaks down and sheds (**menstruation**) (1)',
+        zh: '黃體分泌孕酮護膜抑排卵；退化則來經',
+        callout: 'Key: Oral pills keep levels high → inhibit **FSH & LH**.'
       },
       {
         label: '4. Exercise CO₂',
-        title: 'Vigorous Exercise: CO₂/pH → Medulla → Cardiac Output',
-        desc: '↑ respiration → ↑ blood CO₂ → ↓ blood pH → detected by chemoreceptors (medulla + carotid/aortic bodies) → medulla sends impulses to intercostal muscles/diaphragm (↑ breathing) & SA node via sympathetic nerve (↑ HR & stroke volume → ↑ cardiac output).',
-        zh: '運動：CO₂ 升 → pH 跌 → 化學感受器 → 延髓 → 加快加深呼吸 ＋ 交感神經加快心率／心輸出量。',
-        callout: 'Formula: Cardiac output = Heart rate × Stroke volume'
+        title: 'Exercise: CO₂/pH & Cardiac Output',
+        desc: '↑ muscle respiration → **↑ blood CO₂ (↓ blood pH)** → detected by **chemoreceptors** (1)\n**Medulla oblongata** signals intercostal muscles & diaphragm → **↑ breathing rate & depth** (1)\n**Sympathetic nerve** → **SA node** → **↑ heart rate × stroke volume = ↑ cardiac output** (1)',
+        zh: 'CO₂↑ pH↓ → 延髓 → 加快呼吸 ＋ 心輸出量↑',
+        callout: 'Trap: Main driver is **CO₂ / pH**, NOT low O₂.'
       }
     ],
     svg: `
@@ -1080,35 +1085,35 @@ const WHITEBOARDS = [
     tag: 'E3 Priority',
     title: 'E3: Bacterial Growth Curve & Sewage Treatment',
     subtitle: 'Viable vs Total Count 曲線差異 + 活性污泥（好氧）vs 厭氧消化產甲烷',
-    rule: 'Total count stays high in death phase (counts dead cells too), while viable count drops sharply. Activated sludge = aerobic (reduces BOD); anaerobic digester = biogas (CH₄).',
+    rule: 'Death phase: **viable count drops**, **total count stays high**. **Activated sludge** = aerobic (**↓ BOD**); **digester** = anaerobic (**CH₄**).',
     steps: [
       {
         label: '1. Lag & Log',
-        title: 'Lag Phase → Log (Exponential) Phase',
-        desc: 'Lag: bacteria adapt to environment & synthesise enzymes. Log: division rate >> death rate; abundant nutrients & space; low toxic waste.',
-        zh: '滯後期：適應環境＋合成酶。對數期：營養充足、分裂遠快於死亡。',
-        callout: 'Batch culture = closed system (no fresh nutrient added).'
+        title: 'Lag & Log (Exponential) Phases',
+        desc: '**Lag phase**: cells adapt & **synthesise enzymes**; cell number barely changes (1)\n**Log phase**: **division rate >> death rate** (abundant nutrients & space; low toxic waste) (1)',
+        zh: 'Lag 適應造酶；Log 資源足極速分裂',
+        callout: 'Key: Batch culture = **closed system**.'
       },
       {
         label: '2. Stationary',
         title: 'Stationary Phase (Plateau)',
-        desc: 'Division rate = death rate. Nutrients/O₂ become limiting, space runs out, and toxic metabolic wastes accumulate. Antibiotics such as penicillin are typically harvested here.',
-        zh: '穩定平台期：分裂速率 ＝ 死亡速率（營養耗減、有毒廢物累積）。',
-        callout: 'Antibiotics like penicillin are typically harvested in stationary phase.'
+        desc: '**Stationary phase**: **division rate = death rate** (1)\nNutrients/O₂ become **limiting** and **toxic wastes accumulate** (1)\nAntibiotics (e.g. penicillin) are typically harvested here',
+        zh: '穩定平台：分裂速率＝死亡速率（產青黴素）',
+        callout: 'Key: State **division rate = death rate**.'
       },
       {
         label: '3. Death: Viable vs Total',
-        title: 'Death Phase: Viable Drops, Total Stays HIGH.',
-        desc: 'Death rate > division rate due to exhausted nutrients & high toxin level. Viable count (serial dilution/CFU, live only) drops steeply. Total count (haemocytometer/turbidity) stays high because dead cells remain intact.',
-        zh: '衰亡期：Viable count（只計活菌）暴跌；Total count（活＋死，如混濁度）維持高位。',
-        callout: 'Trap: Haemocytometer & turbidity measure TOTAL count (live + dead).'
+        title: 'Death Phase: Viable vs Total Count',
+        desc: '**Death phase**: **death rate > division rate** (exhausted nutrients, high toxins) (1)\n**Viable count** (live cells only) **drops sharply** (1)\n**Total count** (live + intact dead cells) **remains high** (1)',
+        zh: '衰亡期：Viable（活）暴跌；Total（活+死）維持高位',
+        callout: 'Trap: Haemocytometer & turbidity measure **TOTAL count**.'
       },
       {
         label: '4. Sewage Flow',
         title: 'Sewage Treatment: Aerobic vs Anaerobic',
-        desc: 'Screening (large solids) → Primary sedimentation (settles sludge) → Secondary Activated Sludge (compressed air O₂ → aerobic bacteria break organic waste → ↓ BOD) → Anaerobic Digester (NO O₂ → methane biogas CH₄).',
-        zh: '隔篩 → 初級沉澱 → 二級活性污泥（打空氣，好氧菌降 BOD）→ 厭氧消化槽（無氧產甲烷 CH₄）。',
-        callout: 'Partial sludge recycling maintains a large decomposer population.'
+        desc: '**Activated sludge (aerobic)**: compressed air supplies **O₂** → **aerobic bacteria** oxidise organic waste → **reduces BOD** (1)\n**Anaerobic digester (no O₂)**: **anaerobic bacteria** break down sludge → produces **biogas (methane CH₄)** (1)',
+        zh: '活性污泥打氣好氧降 BOD；厭氧消化無氧產甲烷 CH₄',
+        callout: 'Key: Partial sludge recycling keeps a large decomposer population.'
       }
     ],
     svg: `
@@ -1273,23 +1278,23 @@ const FLASHCARDS = [
   { id:'f88', deck:'Examiner Traps', q:'❌ "During exercise, lack of O₂ is the main signal for faster breathing." → Fix it.', zh:'陷阱修正：E1 運動呼吸訊號', a:'✅ "**High blood CO₂ (lowering blood pH)** is detected by **chemoreceptors**, stimulating the **medulla oblongata** to increase rate and depth of breathing."', hook:'主導信號係 CO₂ / pH，唔係 O₂。', trap:'Direct E1 Paper 2 marking scheme point.' }
 ];
 
-/* HKDSE Biology (EMI) Full Mock Revision Suite - Data Module Part 2 (DSE EGG Skills + MCQs + SQs + Essays + Traps + Feynman + Videos) */
+/* HKDSE Biology (EMI) Full Mock Revision Suite - Data Module Part 2 (Exam Skills + MCQs + SQs + Essays + Traps + Feynman + Videos) */
 const EXTRA_FLASHCARDS = [
-  // === DSE EGG Skills: Data Analysis & Experiment (14 cards → total 102 flashcards!) ===
-  { id:'f89', deck:'DSE EGG Skills', q:'State the 2-mark formula for writing a "Conclusion" in Data Analysis.', zh:'DSE EGG 結論 2 分公式', a:'(1) **Data comparison** (usually comparing each group against the **Control**) + (2) **Direct answer to the Aim** (e.g. **promote / inhibit / no effect**). Check plural "conclusions"!', hook:'比較對照組數據 + 直接答 Aim（promote/inhibit/no effect）', trap:'Don\'t stop at quoting numbers without answering the Aim.' },
-  { id:'f90', deck:'DSE EGG Skills', q:'What MUST you calculate when two groups start with DIFFERENT initial totals?', zh:'基數不同時嚴禁比較淨數', a:'Calculate the **proportion / percentage** (e.g. `54/72 = 75%` vs `63/210 = 30%`) or **percentage decrease / percentage change** — NEVER compare raw counts.', hook:'總數唔同必轉百分比（%）或比例。', trap:'Classic DSE EGG trap (mice sites & acne BPO trial).' },
-  { id:'f91', deck:'DSE EGG Skills', q:'How should you phrase a Control group\'s change if it ALSO drops 40% while treatment drops 80%?', zh:'對照組自身亦有變化點寫？', a:'"The reduction is **not due to [treatment] alone**, because the **control group also showed a 40% decrease** (other factors contributed)."', hook:'對照組跌咗就一定要話 not due to X alone。', trap:'Never claim full causation ignoring the control drop.' },
-  { id:'f92', deck:'DSE EGG Skills', q:'Give the exact IV wording for (a) boiled vs fresh liver, and (b) with vs without enzyme X.', zh:'自變項（IV）精準寫法', a:'(a) **`the type of liver`** (distinct categories). (b) **`the presence of enzyme X`** (present vs absent).', hook:'唔同種類用 the type of；有無用 the presence of', trap:'Don\'t list raw values like "boiled liver and fresh liver" as the IV name.' },
-  { id:'f93', deck:'DSE EGG Skills', q:'Distinguish "DV" vs "Method of measurement" in an iodine starch digestibility test.', zh:'間接 DV vs 量度方法', a:'**DV**: `digestibility of starchy food` (conceptual variable). **Method of measurement**: `intensity of blue-black colour in iodine test`.', hook:'概念變項 ≠ 顏色深淺量度指標', trap:'If DV is directly measurable (volume of juice), either is fine.' },
-  { id:'f94', deck:'DSE EGG Skills', q:'Why add an equal volume of distilled water to a Control tube in an enzyme inhibitor experiment?', zh:'對照組加等量水嘅真正原因', a:'To keep the **total volume** constant, so that the **substrate / enzyme concentration** remains the same across all set-ups (ensuring a **fair test**).', hook:'等量水 → 總體積不變 → 濃度不變。', trap:'Don\'t just write "to make it a fair test" without naming volume & concentration.' },
-  { id:'f95', deck:'DSE EGG Skills', q:'Why use (a) a cut-and-glued stem control, and (b) a cream-base-without-BPO control?', zh:'操作對照（切開再黏回）vs 無藥膏基質對照', a:'(a) **Control set-up (cut & glued stem)** proves the **cutting procedure itself has no effect** on the results. (b) **Control set-up (cream base without BPO)** isolates the active ingredient — never "no cream", which adds a second IV.', hook:'切開再黏回＝排除操作傷害；無BPO藥膏＝排除基質效應', trap:'Both ensure difference in DV is due to IV only.' },
-  { id:'f96', deck:'DSE EGG Skills', q:'Why repeat trials, and how do you "confirm" results?', zh:'重複試驗 vs Confirm 結果', a:'Repeat trials to increase **reliability** by reducing **individual difference / random error** (NEVER write "human error"). To **confirm**, repeat the experiment **to check if a similar pattern of results is obtained**.', hook:'禁寫 human error；confirm 要寫 similar pattern of results', trap:'Also know: test strips giving only a range = **semi-quantitative**.' },
-  { id:'f97', deck:'DSE EGG Skills', q:'Why does a heart valve open/close, vs what is its function?', zh:'心瓣開關原因 vs 功能', a:'**Function**: **prevent backflow of blood**. **Cause of opening/closing**: **pressure difference** across the two sides of the valve.', hook:'功能=防倒流；開關原因=壓力差。', trap:'Answering "prevent backflow" to a "why does it open" Q scores 0.' },
-  { id:'f98', deck:'DSE EGG Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling/oedema**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to low plasma protein → higher blood ψ → less water returns by osmosis → oedema.' },
-  { id:'f99', deck:'DSE EGG Skills', q:'How do you explain a "Disease / Defect" Q (DSE EGG 雜病題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
-  { id:'f100', deck:'DSE EGG Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
-  { id:'f101', deck:'DSE EGG Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
-  { id:'f102', deck:'DSE EGG Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' }
+  // === Exam Skills: Data Analysis & Experiment (14 cards → total 102 flashcards!) ===
+  { id:'f89', deck:'Exam Skills', q:'State the 2-mark formula for writing a "Conclusion" in Data Analysis.', zh:'實驗結論 2 分公式', a:'(1) **Data comparison** (usually comparing each group against the **Control**) + (2) **Direct answer to the Aim** (e.g. **promote / inhibit / no effect**). Check plural "conclusions"!', hook:'比較對照組數據 + 直接答 Aim（promote/inhibit/no effect）', trap:'Don\'t stop at quoting numbers without answering the Aim.' },
+  { id:'f90', deck:'Exam Skills', q:'What MUST you calculate when two groups start with DIFFERENT initial totals?', zh:'基數不同時嚴禁比較淨數', a:'Calculate the **proportion / percentage** (e.g. `54/72 = 75%` vs `63/210 = 30%`) or **percentage decrease / percentage change** — NEVER compare raw counts.', hook:'總數唔同必轉百分比（%）或比例。', trap:'Classic Exam trap (mice sites & acne BPO trial).' },
+  { id:'f91', deck:'Exam Skills', q:'How should you phrase a Control group\'s change if it ALSO drops 40% while treatment drops 80%?', zh:'對照組自身亦有變化點寫？', a:'"The reduction is **not due to [treatment] alone**, because the **control group also showed a 40% decrease** (other factors contributed)."', hook:'對照組跌咗就一定要話 not due to X alone。', trap:'Never claim full causation ignoring the control drop.' },
+  { id:'f92', deck:'Exam Skills', q:'Give the exact IV wording for (a) boiled vs fresh liver, and (b) with vs without enzyme X.', zh:'自變項（IV）精準寫法', a:'(a) **`the type of liver`** (distinct categories). (b) **`the presence of enzyme X`** (present vs absent).', hook:'唔同種類用 the type of；有無用 the presence of', trap:'Don\'t list raw values like "boiled liver and fresh liver" as the IV name.' },
+  { id:'f93', deck:'Exam Skills', q:'Distinguish "DV" vs "Method of measurement" in an iodine starch digestibility test.', zh:'間接 DV vs 量度方法', a:'**DV**: `digestibility of starchy food` (conceptual variable). **Method of measurement**: `intensity of blue-black colour in iodine test`.', hook:'概念變項 ≠ 顏色深淺量度指標', trap:'If DV is directly measurable (volume of juice), either is fine.' },
+  { id:'f94', deck:'Exam Skills', q:'Why add an equal volume of distilled water to a Control tube in an enzyme inhibitor experiment?', zh:'對照組加等量水嘅真正原因', a:'To keep the **total volume** constant, so that the **substrate / enzyme concentration** remains the same across all set-ups (ensuring a **fair test**).', hook:'等量水 → 總體積不變 → 濃度不變。', trap:'Don\'t just write "to make it a fair test" without naming volume & concentration.' },
+  { id:'f95', deck:'Exam Skills', q:'Why use (a) a cut-and-glued stem control, and (b) a cream-base-without-BPO control?', zh:'操作對照（切開再黏回）vs 無藥膏基質對照', a:'(a) **Control set-up (cut & glued stem)** proves the **cutting procedure itself has no effect** on the results. (b) **Control set-up (cream base without BPO)** isolates the active ingredient — never "no cream", which adds a second IV.', hook:'切開再黏回＝排除操作傷害；無BPO藥膏＝排除基質效應', trap:'Both ensure difference in DV is due to IV only.' },
+  { id:'f96', deck:'Exam Skills', q:'Why repeat trials, and how do you "confirm" results?', zh:'重複試驗 vs Confirm 結果', a:'Repeat trials to increase **reliability** by reducing **individual difference / random error** (NEVER write "human error"). To **confirm**, repeat the experiment **to check if a similar pattern of results is obtained**.', hook:'禁寫 human error；confirm 要寫 similar pattern of results', trap:'Also know: test strips giving only a range = **semi-quantitative**.' },
+  { id:'f97', deck:'Exam Skills', q:'Why does a heart valve open/close, vs what is its function?', zh:'心瓣開關原因 vs 功能', a:'**Function**: **prevent backflow of blood**. **Cause of opening/closing**: **pressure difference** across the two sides of the valve.', hook:'功能=防倒流；開關原因=壓力差。', trap:'Answering "prevent backflow" to a "why does it open" Q scores 0.' },
+  { id:'f98', deck:'Exam Skills', q:'State the Tissue Fluid mnemonic "F U R O" and how inflammatory swelling occurs.', zh:'組織液口訣 FURO + 腫脹寫法', a:'**F**ormation by **U**ltrafiltration (high hydrostatic pressure); **R**eturn by **O**smosis (plasma proteins lower blood ψ). **Swelling/oedema**: **increased capillary wall permeability** → **tissue fluid accumulates (`rate of formation > rate of removal`)**.', hook:'FURO + 腫脹必補「形成 > 移走」', trap:'Also applies to low plasma protein → higher blood ψ → less water returns by osmosis → oedema.' },
+  { id:'f99', deck:'Exam Skills', q:'How do you explain a "Disease / Defect" Q (疾病／缺損題公式)?', zh:'雜病題 / 缺損題萬用公式', a:'Start strictly from the prompt\'s defect → **Negate the normal mechanism + consequence** (e.g. flattened villi → **smaller SA for absorption** → less glucose absorbed → lumen ψ drops → less steep ψ gradient → **less water absorbed by osmosis** → watery diarrhoea).', hook:'從題目起點出發：少/不能 + 正常機制 + 後果', trap:'Never recite normal function blindly ("villi absorb food").' },
+  { id:'f100', deck:'Exam Skills', q:'What key phrase must appear in Asthma, Angina & Pulmonary Oedema questions?', zh:'氣喘／心絞痛／肺水腫必寫句', a:'**Oxygen supply cannot meet oxygen demand** (`O₂ supply < O₂ demand`) → increased breathing rate (or **anaerobic respiration** → lactic acid → pain in angina).', hook:'供求失衡：O₂ supply < O₂ demand。', trap:'Always link narrow lumen / fluid film to diffusion/airflow first.' },
+  { id:'f101', deck:'Exam Skills', q:'What is the exact adaptive feature set of Plasma cells (2025 LQ) and Xylem?', zh:'漿細胞 & 木質部適應特徵', a:'**Plasma cells**: abundant **rough ER** (synthesise antibody proteins) + abundant **mitochondria** (supply ATP for synthesis & secretion). **Xylem**: **hollow / no cell contents** (reduces resistance) + **thick lignified walls** (prevents collapse).', hook:'漿細胞 = rER + 線粒體；木質部 = 中空減阻 + 木質化防塌', trap:'Always pair structure + exact elaboration.' },
+  { id:'f102', deck:'Exam Skills', q:'Distinguish "transfer" vs "transport" in mosquito-borne disease, and "proportion" vs "number" in evolution.', zh:'高危 1 字扣分位', a:'Mosquitoes **transfer** viruses from host to host (NOT *transport*). Natural selection increases the **proportion** of antibiotic-resistant bacteria (NOT merely *number*).', hook:'蚊子用 transfer；抗藥性進化用 proportion。', trap:'Also: "bones become **less hard / weaker**" (NOT "soft") in Vit D deficiency.' }
 ];
 
 const MCQS = [
@@ -1314,7 +1319,7 @@ const MCQS = [
   // Photo & Resp (6)
   { id:'m15', topic:'Photo & Resp', q:'Where does the O₂ gas released during photosynthesis come from directly?', opts:['Carbon dioxide fixation in the stroma','Photolysis of water on the thylakoid membrane','Breakdown of glucose in the cytoplasm','Reduction of 3-C compound to triose phosphate'], ans:1, exp:'氧氣源自光化學反應中「水之光解（photolysis of water）」：H₂O → H⁺ + e⁻ + O₂。' },
   { id:'m16', topic:'Photo & Resp', q:'Why does the Calvin cycle stop shortly after a plant is placed in complete darkness?', opts:['Enzymes in the Calvin cycle are denatured in the dark','ATP and NADPH from photochemical reactions are no longer supplied','CO₂ cannot enter through stomata in the light','Water photolysis consumes all glucose'], ans:1, exp:'卡爾文循環雖不直接需光，但依賴光反應持續供應 ATP 和 NADPH。' },
-  { id:'m17', topic:'Photo & Resp', q:'On a graph of photosynthesis rate against temperature, at 35°C photosynthesis rate equals respiration rate. Which term applies?', opts:['It is the compensation point','It is the light saturation point','There is no net gas exchange (NOT called compensation point)','Temperature is no longer affecting enzymes'], ans:2, exp:'DSE EGG 超經典陷阱：Compensation point 只適用於 X 軸為 **light intensity**。溫度圖只可寫 no net gas exchange。' },
+  { id:'m17', topic:'Photo & Resp', q:'On a graph of photosynthesis rate against temperature, at 35°C photosynthesis rate equals respiration rate. Which term applies?', opts:['It is the compensation point','It is the light saturation point','There is no net gas exchange (NOT called compensation point)','Temperature is no longer affecting enzymes'], ans:2, exp:'超經典陷阱：Compensation point 只適用於 X 軸為 **light intensity**。溫度圖只可寫 no net gas exchange。' },
   { id:'m18', topic:'Photo & Resp', q:'Which stage of aerobic respiration releases CO₂?', opts:['Glycolysis and ETC','Link reaction and Krebs cycle','Glycolysis only','Oxidative phosphorylation on cristae'], ans:1, exp:'糖解作用與電子傳遞鏈均不釋放 CO₂；CO₂ 只於線粒體基質嘅 Link reaction 和 Krebs cycle 釋出。' },
   { id:'m19', topic:'Photo & Resp', q:'What is the exact role of oxygen in aerobic respiration?', opts:['Combines with glucose in glycolysis','Acts as the final electron acceptor at the ETC on the inner mitochondrial membrane, forming water','Carries electrons to the Calvin cycle','Converts pyruvate directly to lactic acid'], ans:1, exp:'O₂ 在線粒體內膜電子傳遞鏈末端作最終電子受體，結合 H⁺ 與 e⁻ 生成 H₂O。' },
   { id:'m20', topic:'Photo & Resp', q:'Which correctly contrasts anaerobic respiration in human muscle vs yeast?', opts:['Muscle: lactic acid + CO₂; Yeast: ethanol only','Muscle: lactic acid (NO CO₂); Yeast: ethanol + CO₂','Both produce CO₂ and a large amount of ATP','Both occur inside the mitochondrial matrix'], ans:1, exp:'兩者均於細胞質行 glycolysis 淨產少量 ATP（2 ATP）；人類肌肉產乳酸（無 CO₂。），酵母產乙醇 + CO₂。' },
@@ -1323,23 +1328,23 @@ const MCQS = [
   { id:'m21', topic:'Coord & Immunity', q:'When focusing on a NEAR object, what happens in the human eye?', opts:['Ciliary muscles relax → suspensory ligaments tighten → lens thinner','Ciliary muscles contract → tension in suspensory ligaments decreases → lens becomes thicker / more convex','Suspensory ligaments contract → lens pushed flatter','Circular iris muscles relax → pupil dilates'], ans:1, exp:'看近物：睫狀肌收縮 → 懸韌帶張力下降（slacken，❌ 不可寫韌帶收縮）→ 晶狀體靠彈性變厚更凸。' },
   { id:'m22', topic:'Coord & Immunity', q:'A patient can feel pain when a leg is pricked, but cannot voluntarily move the leg and has no knee-jerk reflex. Where is the lesion?', opts:['Sensory neurone','Cerebrum','Motor neurone','Eardrum'], ans:2, exp:'感覺到痛證明感覺神經與大腦完好；不能動且無膝跳反射 → 運動神經元（motor neurone）受損。' },
   { id:'m23', topic:'Coord & Immunity', q:'Why is nerve transmission across a synapse unidirectional?', opts:['Impulses bounce off the myelin sheath','Neurotransmitter vesicles exist only on the presynaptic side and receptors only on the postsynaptic side','The synaptic cleft prevents diffusion backwards','ATP is only found in the postsynaptic cell'], ans:1, exp:'單向傳導關鍵：囊泡只存在於突觸前膜一側，特異受體只存在於突觸後膜一側。' },
-  { id:'m24', topic:'Coord & Immunity', q:'Which is a CHEMICAL barrier rather than a physical barrier?', opts:['Skin keratin layer','Mucus in the trachea','Lysozyme in tears and saliva','Blood clot fibrin mesh'], ans:2, exp:'DSE EGG 重點陷阱：Mucus 只係**物理屏障**（困住病原體，不殺菌）；胃酸、溶菌酶（lysozyme）、皮脂先係化學屏障。' },
+  { id:'m24', topic:'Coord & Immunity', q:'Which is a CHEMICAL barrier rather than a physical barrier?', opts:['Skin keratin layer','Mucus in the trachea','Lysozyme in tears and saliva','Blood clot fibrin mesh'], ans:2, exp:'重點陷阱：Mucus 只係**物理屏障**（困住病原體，不殺菌）；胃酸、溶菌酶（lysozyme）、皮脂先係化學屏障。' },
   { id:'m25', topic:'Coord & Immunity', q:'On an antibody graph, there is a sudden vertical (~90°) spike immediately after Day 20. What caused it?', opts:['First vaccination dose','Booster vaccination dose','Injection of ready-made antibodies (artificial passive immunity)','Memory cells differentiating instantly'], ans:2, exp:'即使係二次免疫（booster）仍需短暫潛伏期上升；零延遲垂直暴升 = 直接注射現成抗體（被動免疫）。' },
   { id:'m26', topic:'Coord & Immunity', q:'Which cellular adaptation enables plasma cells to secrete large amounts of antibodies?', opts:['Large central vacuole and chloroplasts','Abundant rough ER and abundant mitochondria','Absence of ribosomes and thin cuticle','Thick lignified walls'], ans:1, exp:'2025 LQ 考點：抗體屬蛋白質 → 需大量粗糙內質網（rER）合成 + 大量線粒體供 ATP。' },
 
   // Compulsory Core & Plants (5)
   { id:'m27', topic:'Core & Plants', q:'What happens to a red blood cell placed in a concentrated sucrose solution?', opts:['Becomes turgid','Undergoes plasmolysis and becomes flaccid','Loses water by osmosis and undergoes crenation (shrinks and wrinkles)','Bursts by haemolysis'], ans:2, exp:'紅血球無細胞壁：高滲失水皺縮（crenation）；低滲脹爆（haemolysis）。切忌寫 flaccid / plasmolysis。' },
-  { id:'m28', topic:'Core & Plants', q:'Why does inhibiting root respiration also reduce water absorption by osmosis?', opts:['Osmosis directly consumes ATP','Less ATP → less active transport of minerals → less steep water potential gradient → less osmosis','Water stops evaporating from leaves immediately','Xylem walls collapse without ATP'], ans:1, exp:'DSE EGG 經典串連題：主動運輸礦物質減慢 → 根毛細胞內水勢冇咁低 → 水勢梯度變平緩 → 滲透吸水同步下降。' },
+  { id:'m28', topic:'Core & Plants', q:'Why does inhibiting root respiration also reduce water absorption by osmosis?', opts:['Osmosis directly consumes ATP','Less ATP → less active transport of minerals → less steep water potential gradient → less osmosis','Water stops evaporating from leaves immediately','Xylem walls collapse without ATP'], ans:1, exp:'經典串連題：主動運輸礦物質減慢 → 根毛細胞內水勢冇咁低 → 水勢梯度變平緩 → 滲透吸水同步下降。' },
   { id:'m29', topic:'Core & Plants', q:'An unaffected father and unaffected mother have an affected daughter. Which inheritance pattern is RULED OUT?', opts:['Autosomal recessive','Autosomal dominant','X-linked recessive','Codominance'], ans:2, exp:'患病女兒若屬 X-linked recessive（X^a X^a），必由父親繼承一條 X^a，即父親必患病，與「父親正常」矛盾。因此排除 X-linked recessive。' },
-  { id:'m30', topic:'Core & Plants', q:'What is the primary function of the waxy cuticle on a leaf epidermis?', opts:['To allow sunlight to pass through','To reduce/prevent excess water loss by evaporation','To absorb CO₂ from the air','To store starch'], ans:1, exp:'DSE EGG 陷阱：Cuticle 功能係減少水分蒸發流失，切勿寫「透光」。' },
+  { id:'m30', topic:'Core & Plants', q:'What is the primary function of the waxy cuticle on a leaf epidermis?', opts:['To allow sunlight to pass through','To reduce/prevent excess water loss by evaporation','To absorb CO₂ from the air','To store starch'], ans:1, exp:'陷阱：Cuticle 功能係減少水分蒸發流失，切勿寫「透光」。' },
   { id:'m31', topic:'Core & Plants', q:'Why does waterlogged soil often cause nitrogen deficiency in crop plants?', opts:['Too much water promotes nitrogen-fixing bacteria','Anaerobic conditions favour denitrifying bacteria converting NO₃⁻ to N₂ gas','Nitrifying bacteria convert N₂ into proteins','Roots undergo haemolysis'], ans:1, exp:'水浸缺氧（anaerobic）有利反硝化細菌將有用嘅 NO₃⁻ 還原成 N₂ 氣體散失。' },
 
-  // DSE EGG Skills: Data Analysis & Experiment (5)
-  { id:'m32', topic:'DSE EGG Skills', q:'In an acne trial, initial count is 28.1 (Group A) and 44.2 (Group B). How must you compare BPO effectiveness?', opts:['Compare raw decrease directly','Compare percentage decrease because initial baselines differ','Ignore Group A completely','Calculate the average of 28.1 and 44.2'], ans:1, exp:'初始基數不同時嚴禁比較淨減量，必須計 percentage decrease 才公平。' },
-  { id:'m33', topic:'DSE EGG Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
-  { id:'m34', topic:'DSE EGG Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
-  { id:'m35', topic:'DSE EGG Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
-  { id:'m36', topic:'DSE EGG Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' }
+  // Exam Skills: Data Analysis & Experiment (5)
+  { id:'m32', topic:'Exam Skills', q:'In an acne trial, initial count is 28.1 (Group A) and 44.2 (Group B). How must you compare BPO effectiveness?', opts:['Compare raw decrease directly','Compare percentage decrease because initial baselines differ','Ignore Group A completely','Calculate the average of 28.1 and 44.2'], ans:1, exp:'初始基數不同時嚴禁比較淨減量，必須計 percentage decrease 才公平。' },
+  { id:'m33', topic:'Exam Skills', q:'In a BPO cream clinical trial, what is the BEST control treatment?', opts:['Apply no cream at all','Apply cream base without BPO','Apply a stronger antibiotic cream','Use different patients with no acne'], ans:1, exp:'唔塗藥膏會額外加多一個變項（藥膏基質本身）；必須用 cream without BPO。' },
+  { id:'m34', topic:'Exam Skills', q:'Why is a glucose test strip matching colours to ">0.5 and <1.0%" classified as semi-quantitative?', opts:['It uses enzymes','It gives a range rather than an exact concentration','It measures only living yeast','It is fully automated'], ans:1, exp:'只顯示濃度範圍而無精確讀數（如 0.75%）屬半定量（semi-quantitative）。' },
+  { id:'m35', topic:'Exam Skills', q:'In an airtight leaf transpiration chamber coated with oil, which is a valid controlled variable?', opts:['External wind speed','External relative humidity','Same surface area of leaf covered','Atmospheric CO₂ outside the jar'], ans:2, exp:'密封裝置唔受外界風速／濕度影響。不可死背教材 CV，要寫裝置相關變項如 same area of leaf covered。' },
+  { id:'m36', topic:'Exam Skills', q:'A mosquito-control trial sees 80% drop in treated Area R and 40% drop in control Area S. Best conclusion?', opts:['Releasing male mosquitoes caused 100% of the drop','Releasing male mosquitoes is ineffective','The reduction is not due to releasing males alone as the control also decreased','Area S must have more male mosquitoes'], ans:2, exp:'對照組同時下降 40% → 下降並非單由放蚊引起（not due to X alone）。' }
 ];
 
 const STRUCTURED_QS = [
@@ -1482,7 +1487,7 @@ const STRUCTURED_QS = [
   {
     id:'sq11', topic:'Photo & Resp', marks:3,
     q:'Why does a plant wilt on a hot, sunny afternoon even if the soil contains some water? (3 marks)',
-    zh:'解釋炎熱下午植物枯萎的原因（DSE EGG 完整鏈）。',
+    zh:'解釋炎熱下午植物枯萎的原因（完整鏈）。',
     hint:'Transpiration > absorption → net water loss → thin-walled cells flaccid & plasmolysed → loss of turgidity.',
     model:'High temperature and light intensity raise the transpiration rate above the rate of water absorption, causing a net water loss. Thin-walled mesophyll, cortex and pith cells lose water by osmosis and become flaccid and plasmolysed. The loss of turgidity removes support, causing the plant to wilt.',
     keywords:[
@@ -1509,7 +1514,7 @@ const STRUCTURED_QS = [
   {
     id:'sq13', topic:'Coord & Immunity', marks:4,
     q:'Explain how Botox (which blocks neurotransmitter release at the neuromuscular junction) prevents muscle contraction. (4 marks)',
-    zh:'DSE EGG Drilling：解釋肉毒桿菌素於神經肌肉接點如何阻止肌肉收縮。',
+    zh:'實戰題：解釋肉毒桿菌素於神經肌肉接點如何阻止肌肉收縮。',
     hint:'Vesicles/neurotransmitter → synaptic cleft → receptors on muscle membrane → electrical impulse → contraction.',
     model:'Botox prevents synaptic vesicles from releasing neurotransmitters into the synaptic cleft. Therefore, neurotransmitters cannot bind to specific receptors on the muscle fibre membrane. No electrical impulse is generated along the muscle fibre, so the muscle cannot contract.',
     keywords:[
@@ -1535,7 +1540,7 @@ const STRUCTURED_QS = [
   {
     id:'sq15', topic:'Coord & Immunity', marks:4,
     q:'Explain why an inflamed insect bite becomes RED and SWOLLEN. (4 marks)',
-    zh:'DSE EGG Xmas Mock：解釋發炎患處為何又紅又腫。',
+    zh:'模擬題：解釋發炎患處為何又紅又腫。',
     hint:'Red = vasodilation of arterioles → blood flow. Swollen = capillary permeability ↑ → tissue fluid accumulates (formation > removal).',
     model:'Histamine causes vasodilation of arterioles, increasing blood flow to the skin surface so the area turns red. Histamine also increases the permeability of capillary walls, causing more fluid to leak out. Tissue fluid accumulates because the rate of formation exceeds the rate of removal, resulting in swelling.',
     keywords:[
@@ -1546,11 +1551,11 @@ const STRUCTURED_QS = [
     ]
   },
 
-  // DSE EGG Skills & Core (5)
+  // Exam Skills & Core (5)
   {
-    id:'sq16', topic:'DSE EGG Skills', marks:4,
+    id:'sq16', topic:'Exam Skills', marks:4,
     q:'In coeliac disease, intestinal villi become flattened. Explain why this causes watery diarrhoea. (4 marks)',
-    zh:'DSE EGG Drilling：乳糜瀉絨毛變平，解釋為何引致水樣腹瀉。',
+    zh:'實戰題：乳糜瀉絨毛變平，解釋為何引致水樣腹瀉。',
     hint:'Smaller SA → less food absorbed → lumen ψ drops → less steep ψ gradient → less water absorbed by osmosis.',
     model:'Flattened villi have a smaller surface area for absorption, so fewer digested food molecules (e.g. glucose and amino acids) are absorbed and more remain in the intestinal lumen. This lowers the water potential of the lumen contents, creating a less steep water potential gradient between the lumen and blood. Consequently, less water is absorbed by osmosis, leaving watery faeces (diarrhoea).',
     keywords:[
@@ -1561,7 +1566,7 @@ const STRUCTURED_QS = [
     ]
   },
   {
-    id:'sq17', topic:'DSE EGG Skills', marks:4,
+    id:'sq17', topic:'Exam Skills', marks:4,
     q:'In a pedigree, unaffected parents (I-1, I-2) have an affected daughter (II-3). Deduce whether the condition is dominant or recessive, and whether it can be X-linked recessive. (4 marks)',
     zh:'父母正常（I-1, I-2）生下患病女兒（II-3）：推斷顯隱性並檢驗是否可為 X-linked recessive。',
     hint:'Step 1: unaffected × unaffected → affected = recessive. Step 2: affected daughter (X^a X^a) must get X^a from father (I-1), who is unaffected.',
@@ -1574,9 +1579,9 @@ const STRUCTURED_QS = [
     ]
   },
   {
-    id:'sq18', topic:'DSE EGG Skills', marks:3,
+    id:'sq18', topic:'Exam Skills', marks:3,
     q:'An acne cream trial drops lesions from 28.1 to 14.0 (non-inflammatory) and 44.2 to 13.3 (inflammatory). Evaluate effectiveness across the two types. (3 marks)',
-    zh:'DSE EGG Xmas Mock：初始暗瘡數目不同，評估 BPO 對兩類暗瘡的成效。',
+    zh:'模擬題：初始暗瘡數目不同，評估 BPO 對兩類暗瘡的成效。',
     hint:'Calculate percentage decrease. Non-inf = ~50.2%; Inf = ~69.9%. Compare AND conclude.',
     model:'Both types decrease after treatment, showing the cream is effective. Because initial numbers differ (28.1 vs 44.2), compare percentage decrease: non-inflammatory fell by 50.2% ((28.1−14.0)/28.1), whereas inflammatory fell by 69.9% ((44.2−13.3)/44.2). Thus, the cream is more effective for inflammatory acne than non-inflammatory acne.',
     keywords:[
@@ -1586,9 +1591,9 @@ const STRUCTURED_QS = [
     ]
   },
   {
-    id:'sq19', topic:'DSE EGG Skills', marks:3,
+    id:'sq19', topic:'Exam Skills', marks:3,
     q:'In a plant stem ringing experiment, a control stem is cut and glued back together. Why is this control set-up needed? (3 marks)',
-    zh:'DSE EGG Exp 2：說明「切開再黏回」對照實驗的目的。',
+    zh:'實驗題：說明「切開再黏回」對照實驗的目的。',
     hint:'Cutting procedure itself has NO effect → ensures DV difference is due to removal of vascular tissue ONLY.',
     model:'This control set-up proves that the cutting and gluing procedure itself has no effect on the results. It ensures that any difference in growth or sugar transport in the experimental stems is due to the removal of the specific vascular tissue (phloem or xylem) alone.',
     keywords:[
@@ -1598,9 +1603,9 @@ const STRUCTURED_QS = [
     ]
   },
   {
-    id:'sq20', topic:'DSE EGG Skills', marks:3,
+    id:'sq20', topic:'Exam Skills', marks:3,
     q:'Explain why a seedling planted in magnesium-deficient solution has a lower dry mass than one in complete nutrient solution. (3 marks)',
-    zh:'DSE EGG 雜病題：解釋缺鎂幼苗乾重較低的原因。',
+    zh:'疾病／缺損題：解釋缺鎂幼苗乾重較低的原因。',
     hint:'No Mg → no chlorophyll → less photosynthesis → lower food production (net food consumption) → lower dry mass.',
     model:'Magnesium is essential for chlorophyll synthesis. Without magnesium, less chlorophyll is synthesised, so the seedling cannot carry out photosynthesis efficiently. Food production falls below food consumption (net food consumption), resulting in less organic matter accumulated and a lower dry mass.',
     keywords:[
@@ -1685,7 +1690,7 @@ const TRAPS = [
   { id:'t3', cat:'Enzymes', bad:'"Enzymes are denatured/killed at low temperature."', good:'"Low temp → ↓ **kinetic energy** → **inactive (reversible)**, NOT denatured."', why:'Enzymes are proteins, not living cells; only high heat/extreme pH denatures.' },
   { id:'t4', cat:'Evolution', bad:'"Antibiotics kill viruses & make resistant bacteria increase in number."', good:'"Antibiotics target **bacteria only**; **random mutation** occurs first; **proportion** of resistant bacteria increases."', why:'Two traps: viruses are acellular + natural selection uses PROPORTION.' },
   { id:'t5', cat:'Photo & Resp', bad:'"CO₂ or temperature is limiting at plateau (on a light graph)."', good:'"At plateau, light intensity is **no longer limiting**; **other factor(s)** become limiting."', why:'Don\'t blindly guess CO₂/temp unless shown in data.' },
-  { id:'t6', cat:'Photo & Resp', bad:'"Compensation point at 35°C (on a temperature graph)."', good:'"**Compensation point** ONLY applies when **light intensity** is on the X-axis."', why:'DSE EGG Plant Concept trap — write "no net gas exchange" instead.' },
+  { id:'t6', cat:'Photo & Resp', bad:'"Compensation point at 35°C (on a temperature graph)."', good:'"**Compensation point** ONLY applies when **light intensity** is on the X-axis."', why:'Exam Plant Concept trap — write "no net gas exchange" instead.' },
   { id:'t7', cat:'Photo & Resp', bad:'"Respiration produces energy."', good:'"Respiration **releases energy** (to synthesise **ATP**)."', why:'Energy cannot be created or destroyed.' },
   { id:'t8', cat:'E1', bad:'"Blood capillaries constrict / move deeper in cold weather."', good:'"**Skin arterioles constrict (vasoconstriction)** → less blood flows through surface capillaries."', why:'Capillaries have no muscle wall and never move.' },
   { id:'t9', cat:'E1', bad:'"Sweating cools the body because sweat is cold."', good:'"**Evaporation of sweat absorbs latent heat of vaporisation** from the body."', why:'Sweating fails to cool well in high humidity.' },
@@ -1697,14 +1702,14 @@ const TRAPS = [
   { id:'t15', cat:'E3', bad:'"Use antiseptic on lab bench / disinfectant on skin."', good:'"**Disinfectant** = inanimate surfaces; **antiseptic** = living skin/wounds."', why:'Always state living vs inanimate surface.' },
   { id:'t16', cat:'E3', bad:'"Incubate school agar plates at 37°C."', good:'"Incubate at **25–30°C** to avoid culturing **human pathogens**."', why:'37°C is human body temperature.' },
   { id:'t17', cat:'Immunity', bad:'"Vaccination blocks pathogens / Day 20 spike = booster."', good:'"Vaccine forms **memory cells** (faster/stronger secondary response); vertical spike = **antibody injection (passive)**."', why:'Active vs passive curve recognition.' },
-  { id:'t18', cat:'Immunity', bad:'"Mucus is a chemical barrier that kills bacteria."', good:'"**Mucus** is a **physical barrier** (traps only); gastric acid / lysozyme are **chemical barriers**."', why:'DSE EGG Disease Part 2 trap.' },
-  { id:'t19', cat:'DSE EGG Skills', bad:'"Control = fair test / Repeat reduces human error."', good:'"Control **omits/inactivates IV** (due to IV only); repeat increases **reliability** (reduces **individual difference**)."', why:'Zero marks for vague "human error" or "fair test".' },
-  { id:'t20', cat:'DSE EGG Skills', bad:'"Site B has more black mice (63 > 54)."', good:'"Initial totals differ → compare **proportion (%)** or **percentage decrease** (`54/72=75% vs 63/210=30%`)."', why:'Always normalise different baselines.' },
-  { id:'t21', cat:'DSE EGG Skills', bad:'"Area R dropped 80%, so male release caused all the drop."', good:'"Reduction is **not due to release alone** because **control Area S also dropped 40%**."', why:'Never ignore control group movement.' },
+  { id:'t18', cat:'Immunity', bad:'"Mucus is a chemical barrier that kills bacteria."', good:'"**Mucus** is a **physical barrier** (traps only); gastric acid / lysozyme are **chemical barriers**."', why:'Exam Disease Part 2 trap.' },
+  { id:'t19', cat:'Exam Skills', bad:'"Control = fair test / Repeat reduces human error."', good:'"Control **omits/inactivates IV** (due to IV only); repeat increases **reliability** (reduces **individual difference**)."', why:'Zero marks for vague "human error" or "fair test".' },
+  { id:'t20', cat:'Exam Skills', bad:'"Site B has more black mice (63 > 54)."', good:'"Initial totals differ → compare **proportion (%)** or **percentage decrease** (`54/72=75% vs 63/210=30%`)."', why:'Always normalise different baselines.' },
+  { id:'t21', cat:'Exam Skills', bad:'"Area R dropped 80%, so male release caused all the drop."', good:'"Reduction is **not due to release alone** because **control Area S also dropped 40%**."', why:'Never ignore control group movement.' },
   { id:'t22', cat:'Coord', bad:'"Suspensory ligaments contract / lens is pushed thicker."', good:'"Ciliary muscles contract → **tension in suspensory ligaments decreases (slacken)** → lens more convex."', why:'Ligaments are passive — only tension changes.' },
   { id:'t23', cat:'Coord', bad:'"Heart valves open to prevent backflow."', good:'"Function = **prevent backflow**; cause of opening/closing = **pressure difference**."', why:'Function ≠ physical cause.' },
-  { id:'t24', cat:'Plants', bad:'"Cuticle lets light through / water evaporates out of stomata."', good:'"**Cuticle** reduces excess water loss; water **evaporates** from mesophyll film, vapour **diffuses** through stomata."', why:'DSE EGG Plant Concept double trap.' },
-  { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact DSE EGG Drilling 1-word precision.' }
+  { id:'t24', cat:'Plants', bad:'"Cuticle lets light through / water evaporates out of stomata."', good:'"**Cuticle** reduces excess water loss; water **evaporates** from mesophyll film, vapour **diffuses** through stomata."', why:'Exam Plant Concept double trap.' },
+  { id:'t25', cat:'Disease & Core', bad:'"Virus is transported by mosquito / Vit D deficiency makes bones soft."', good:'"Virus is **transferred**; bones become **less hard / weaker** and cannot support body weight."', why:'Exact Exam Drilling 1-word precision.' }
 ];
 
 const FEYNMAN = [
@@ -1974,7 +1979,7 @@ function renderWb() {
   const stepObj = wb.steps[activeWbStep - 1];
   document.getElementById('wb-title').textContent = wb.title;
   document.getElementById('wb-subtitle').textContent = wb.subtitle;
-  document.getElementById('wb-rule').textContent = wb.rule;
+  document.getElementById('wb-rule').innerHTML = renderMdInline(wb.rule);
 
   const canvas = document.getElementById('wb-svg-wrap');
   canvas.innerHTML = wb.svg;
@@ -2004,9 +2009,14 @@ function renderWb() {
   document.getElementById('wb-next').disabled = activeWbStep >= wb.steps.length;
 
   document.getElementById('wb-step-title').textContent = stepObj.title;
-  document.getElementById('wb-step-desc').textContent = stepObj.desc;
+  const descEl = document.getElementById('wb-step-desc');
+  if (stepObj.desc.indexOf('\n') !== -1) {
+    descEl.innerHTML = '<ul class="ms-list">' + stepObj.desc.split('\n').map(line => '<li>' + renderMdInline(line) + '</li>').join('') + '</ul>';
+  } else {
+    descEl.innerHTML = renderMdInline(stepObj.desc);
+  }
   document.getElementById('wb-step-zh').textContent = stepObj.zh;
-  document.getElementById('wb-step-callout').textContent = stepObj.callout;
+  document.getElementById('wb-step-callout').innerHTML = renderMdInline(stepObj.callout);
   syncMobilePicker('wb-selector', 'Whiteboard Topic');
 }
 function selectWb(idx) { activeWbIdx = idx; activeWbStep = 1; renderWb(); }
@@ -2017,7 +2027,7 @@ function setWbStep(s) {
 }
 
 // === TAB 2: FLASHCARDS ===
-const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Compulsory Core', 'DSE EGG Skills', 'Examiner Traps'];
+const DECK_LIST = ['ALL', 'Review Queue', 'E1 Human Physiology', 'E3 Microorganisms', 'Photo & Resp', 'Coord & Immunity', 'Compulsory Core', 'Exam Skills', 'Examiner Traps'];
 function rebuildFcQueue(shuffle = false) {
   let cards = ALL_FLASHCARDS;
   if (activeDeck === 'Review Queue') {
@@ -2139,7 +2149,7 @@ function renderDrill() {
 }
 
 function renderMcqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Core & Plants', 'DSE EGG Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Core & Plants', 'Exam Skills'];
   document.getElementById('mcq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeMcqTopic ? 'pill-active' : '') + '" onclick="activeMcqTopic=\'' + t + '\';renderMcqs()">' + escHtml(t) + '</button>'
   ).join('');
@@ -2175,7 +2185,7 @@ function pickMcq(id, oi) {
 }
 
 function renderSqs() {
-  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'DSE EGG Skills'];
+  const topics = ['ALL', 'E1', 'E3', 'Photo & Resp', 'Coord & Immunity', 'Exam Skills'];
   document.getElementById('sq-filters').innerHTML = topics.map(t =>
     '<button type="button" class="pill-btn ' + (t === activeSqTopic ? 'pill-active' : '') + '" onclick="activeSqTopic=\'' + t + '\';renderSqs()">' + escHtml(t) + '</button>'
   ).join('');
