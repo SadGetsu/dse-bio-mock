@@ -285,8 +285,8 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .app-shell{padding:calc(8px + env(safe-area-inset-top)) 12px calc(96px + env(safe-area-inset-bottom))}
   .top-bar{position:static;border-radius:16px;padding:12px 14px 8px;margin-bottom:16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg-card)}
   .nav-telemetry-row{border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);padding-top:6px}
-  /* Duolingo-Style Floating Bottom Tab Bar (5-col fixed grid, sleek 58px height) */
-  .tab-strip{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:50;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg-card);border:2px solid var(--bd);border-bottom:4px solid var(--bd);border-radius:20px;box-shadow:var(--shadow-elev);padding:4px;gap:2px;overflow:hidden}
+  /* Duolingo-Style Floating Bottom Tab Bar (4-col fixed grid, sleek 58px height) */
+  .tab-strip{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg-card);border:2px solid var(--bd);border-bottom:4px solid var(--bd);border-radius:20px;box-shadow:var(--shadow-elev);padding:4px;gap:2px;overflow:hidden}
   .tab-btn{width:100%;min-width:0;justify-content:center;min-height:46px;padding:4px 2px;border:2px solid transparent;border-radius:14px;font-size:0.65rem;flex-direction:column;gap:2px;white-space:nowrap;text-align:center;line-height:1.1}
   .tab-btn.tab-active{background:var(--bg-sky-soft);border-color:var(--c-sky);color:var(--c-sky-dark)}
   .tab-lbl-full,.tab-count{display:none}
@@ -382,6 +382,35 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
 .notes-selftest { border-left:4px solid var(--accent, #2563eb); padding:12px 16px; border-radius:8px; background:rgba(37,99,235,.06); }
 .notes-jump-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 
+/* Unified 5** Study Hub (Whiteboards + Notes + Exam Traps + Blur Recall) */
+.hub-top-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.hub-picker-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:10px; }
+.hub-recall-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; border-radius:16px; background:var(--bg-page); border:2px solid var(--bd); }
+.hub-recall-left { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.hub-progress-wrap { display:flex; align-items:center; gap:10px; font-size:0.84rem; font-weight:800; color:var(--fg-muted); }
+.hub-progress-wrap strong { color:var(--c-pri-dark); }
+.hub-blur-btn.blur-active { background:var(--bg-warn-soft); border-color:var(--c-warn); border-bottom-color:var(--c-warn-dark); color:var(--c-warn-dark); }
+.hub-blur-on strong:not(.no-blur), .hub-blur-on .cs-kw-chip {
+  color:transparent !important; background:var(--bg-soft) !important; border:1px dashed var(--c-sky) !important;
+  border-radius:6px; cursor:pointer; user-select:none; transition:all 150ms ease; position:relative;
+}
+.hub-blur-on strong:not(.no-blur):hover, .hub-blur-on .cs-kw-chip:hover { background:var(--bg-sky-soft) !important; }
+.hub-blur-on strong.peek-open, .hub-blur-on .cs-kw-chip.peek-open {
+  color:var(--c-pri-dark) !important; background:var(--bg-ok-soft) !important; border-color:var(--c-pri) !important; border-style:solid !important;
+}
+.hub-wb-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.hub-trap-card { border:2px solid var(--bd); border-radius:14px; padding:12px 14px; background:var(--bg-page); display:flex; flex-direction:column; gap:7px; font-size:0.91rem; line-height:1.55; transition:border-color 150ms ease, background 150ms ease; }
+.hub-trap-card.trap-checked { border-color:var(--c-pri); background:color-mix(in srgb, var(--bg-ok-soft) 55%, var(--bg-card)); }
+.hub-trap-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:6px; border-top:1px dashed var(--bd); margin-top:2px; }
+.hub-trap-check { display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; font-weight:800; color:var(--fg-muted); cursor:pointer; user-select:none; }
+.hub-trap-card.trap-checked .hub-trap-check { color:var(--c-pri-dark); }
+.hub-trap-check input { width:17px; height:17px; accent-color:var(--c-pri); cursor:pointer; }
+.hub-ch-nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.hub-done-btn.ch-done-on { background:var(--bg-ok-soft); border-color:var(--c-pri); border-bottom-color:var(--c-pri-dark); color:var(--c-pri-dark); }
+@media (max-width:640px) {
+  .hub-picker-grid { grid-template-columns:1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -414,12 +443,10 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
     </div>
     <div class="nav-telemetry-row">
       <nav class="tab-strip" aria-label="Revision sections">
-        <button type="button" class="tab-btn" data-tab-btn="wb" onclick="switchTab('wb')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="tab-lbl-full">Whiteboards</span><span class="tab-lbl-short">Boards</span> <span class="tab-count">16</span></button>
+        <button type="button" class="tab-btn" data-tab-btn="hub" onclick="switchTab('hub')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-lbl-full">5** Study Hub</span><span class="tab-lbl-short">Study</span> <span id="cnt-notes" class="tab-count">28</span></button>
         <button type="button" class="tab-btn" data-tab-btn="fc" onclick="switchTab('fc')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v9"/></svg><span class="tab-lbl-full">Flashcards</span><span class="tab-lbl-short">Cards</span> <span id="cnt-fc" class="tab-count">222</span></button>
         <button type="button" class="tab-btn" data-tab-btn="drill" onclick="switchTab('drill')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m9 12 2 2 4-4"/></svg><span class="tab-lbl-full">Past-Paper Drill</span><span class="tab-lbl-short">Drill</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="traps" onclick="switchTab('traps')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg><span class="tab-lbl-full">Traps &amp; Videos</span><span class="tab-lbl-short">Traps</span> <span id="cnt-traps" class="tab-count">80</span></button>
         <button type="button" class="tab-btn" data-tab-btn="fy" onclick="switchTab('fy')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-lbl-full">Feynman</span><span class="tab-lbl-short">Feynman</span> <span id="cnt-fy" class="tab-count">22</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="notes" onclick="switchTab('notes')"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tab-lbl-full">5** Chapter Notes</span><span class="tab-lbl-short">Notes</span> <span id="cnt-notes" class="tab-count">24</span></button>
       </nav>
       <div class="telemetry-strip" aria-label="Progress summary">
         <span class="tel-item">Mastered <strong id="stat-mastered" class="mono">0 / 150</strong></span>
@@ -435,31 +462,67 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   </header>
 
   <main class="main-area">
-    <!-- TAB 1: WHITEBOARDS -->
-    <section data-tab-panel="wb" class="section-stack">
-      <div id="wb-selector" class="selector-rail"></div>
-      <div class="panel-card wb-plate">
-        <div class="wb-head">
-          <div>
-            <h2 id="wb-title" class="section-title"></h2>
-            <p id="wb-subtitle" class="muted"></p>
+    <!-- TAB 1: UNIFIED 5** STUDY HUB (WHITEBOARDS + NOTES + EXAM TRAPS + VIDEOS) -->
+    <section data-tab-panel="hub" class="section-stack">
+      <div class="hub-top-bar">
+        <div class="seg-track" role="tablist" aria-label="Study Hub views">
+          <button type="button" class="seg-btn" data-hub-btn="chapters" onclick="switchHubSub('chapters')">按章精讀 (<span id="cnt-hub-ch">28</span>)</button>
+          <button type="button" class="seg-btn" data-hub-btn="traps" onclick="switchHubSub('traps')">全局掃雷庫 (<span id="cnt-traps">80</span>)</button>
+          <button type="button" class="seg-btn" data-hub-btn="videos" onclick="switchHubSub('videos')">YouTube 速查</button>
+        </div>
+        <div class="hub-progress-wrap" id="hub-global-prog"></div>
+      </div>
+
+      <!-- SUB-VIEW A: 28-UNIT INTEGRATED CHAPTER GUIDE -->
+      <div id="hub-chapters-pane" class="section-stack">
+        <div class="panel-card item-card">
+          <div class="notes-head-controls">
+            <div>
+              <h2 class="section-title">5** Study Hub · 白板 × 筆記 × 避雷一站式</h2>
+              <p class="muted">28 個 HKDSE 單元完整整合：先用互動白板建立心智模型，再開「遮字背誦」攻破 HKEAA 評分字眼同扣分陷阱。</p>
+            </div>
+            <input id="notes-search" type="search" class="bio-search" placeholder="搜尋 28 單元 (ADH, Calvin, PCR, synapse)..." />
           </div>
-          <span id="wb-step-counter" class="badge mono"></span>
+          <div class="hub-picker-grid">
+            <div><div id="notes-groups" class="selector-rail"></div></div>
+            <div><div id="notes-chapters" class="selector-rail"></div></div>
+          </div>
         </div>
-        <div class="rule-banner"><strong>Core Rule:</strong> <span id="wb-rule"></span></div>
-        <div id="wb-svg-wrap" class="svg-wrap"></div>
-        <p class="svg-scroll-hint">Tap any stage in the diagram to jump · ← / → keys</p>
-        <div class="wb-nav-row">
-          <button type="button" id="wb-prev" class="btn-ghost" onclick="setWbStep(activeWbStep-1)">Prev</button>
-          <div id="wb-step-pills" class="pill-row"></div>
-          <button type="button" id="wb-next" class="btn-primary" onclick="setWbStep(activeWbStep+1)">Next</button>
+        <div id="notes-viewer" class="section-stack"></div>
+      </div>
+
+      <!-- SUB-VIEW B: GLOBAL EXAM TRAPS RADAR -->
+      <div id="hub-traps-pane" class="section-stack hidden">
+        <div class="panel-card item-card">
+          <div class="wb-head">
+            <div>
+              <h2 class="section-title">全局掃雷庫 · Top <span id="cnt-traps-head">80</span> HKEAA Deduction Traps</h2>
+              <p class="muted">考前 10 分鐘極速掃雷：對照失分寫法與 5** 滿分句式，逐條打勾「已避雷」。</p>
+            </div>
+            <input id="trap-search" type="search" class="bio-search" placeholder="搜尋陷阱 (ADH, mucus, cuticle, viable)..." />
+          </div>
+          <div class="filter-bar">
+            <div class="filter-bar-main"><div id="trap-filters" class="selector-rail"></div></div>
+            <div id="trap-mode-seg" class="mini-seg" role="group" aria-label="Trap filter mode"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="trap-table">
+              <thead>
+                <tr><th>Topic</th><th>Avoid Writing</th><th>5** Marking Wording</th></tr>
+              </thead>
+              <tbody id="trap-rows"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="step-detail">
-          <h3 id="wb-step-title" class="step-h"></h3>
-          <p id="wb-step-desc" class="measure"></p>
-          <p id="wb-step-zh" class="item-zh measure"></p>
-          <div id="wb-step-callout" class="callout-box"></div>
+      </div>
+
+      <!-- SUB-VIEW C: VERIFIED YOUTUBE REVISION MAP -->
+      <div id="hub-videos-pane" class="section-stack hidden">
+        <div class="panel-card item-card">
+          <h2 class="section-title">Verified YouTube Revision Map</h2>
+          <p class="muted">精選高頻 HKDSE Biology 影片速查清單，點擊直接開啟對應課題重溫。</p>
         </div>
+        <div id="video-groups" class="grid-2"></div>
       </div>
     </section>
 
@@ -514,33 +577,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       </div>
     </section>
 
-    <!-- TAB 4: TRAPS & VIDEO NOTES -->
-    <section data-tab-panel="traps" class="section-stack hidden">
-      <div class="panel-card item-card">
-        <div class="wb-head">
-          <div>
-            <h2 class="section-title">Top <span id="cnt-traps-head">80</span> HKEAA &amp; Exam Deduction Traps</h2>
-            <p class="muted">Compare common deductions against exact marking scheme phrasing.</p>
-          </div>
-          <input id="trap-search" type="search" class="bio-search" placeholder="Search traps (ADH, mucus, cuticle)..." />
-        </div>
-        <div id="trap-filters" class="selector-rail"></div>
-        <div class="table-wrap">
-          <table class="trap-table">
-            <thead>
-              <tr><th>Topic</th><th>Avoid Writing</th><th>5** Marking Wording</th></tr>
-            </thead>
-            <tbody id="trap-rows"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="section-stack">
-        <h2 class="section-title video-heading">Verified YouTube Revision Map</h2>
-        <div id="video-groups" class="grid-2"></div>
-      </div>
-    </section>
-
-    <!-- TAB 5: FEYNMAN -->
+    <!-- TAB 4: FEYNMAN -->
     <section data-tab-panel="fy" class="section-stack hidden">
       <div id="fy-selector" class="selector-rail"></div>
       <div class="panel-card item-card fy-journal">
@@ -557,21 +594,6 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
       </div>
     </section>
 
-    <!-- TAB 6: 24-CHAPTER 5** MASTERY NOTES -->
-    <section data-tab-panel="notes" class="section-stack hidden">
-      <div class="panel-card item-card">
-        <div class="notes-head-controls">
-          <div>
-            <h2 class="section-title">24-Chapter 5** EMI Mastery Notes</h2>
-            <p class="muted">Distilled from all 157 full-course video lessons (Compulsory + Elective E1) — HKEAA Marking Scheme keywords, answer frameworks, traps &amp; self-test drills.</p>
-          </div>
-          <input id="notes-search" type="search" class="bio-search" placeholder="Search all 24 chapters (ADH, Calvin, PCR, catalase)..." />
-        </div>
-        <div id="notes-groups" class="selector-rail"></div>
-        <div id="notes-chapters" class="selector-rail"></div>
-      </div>
-      <div id="notes-viewer" class="section-stack"></div>
-    </section>
   </main>
   <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
   <div id="picker-backdrop" class="picker-backdrop hidden" onclick="closePickerSheet()" aria-hidden="true"></div>
@@ -2902,11 +2924,12 @@ const ALL_FLASHCARDS = FLASHCARDS.concat(EXTRA_FLASHCARDS);
 const STORAGE_KEY = 'hkdse_bio_mock_progress_v2';
 
 function loadState() {
+  const def = { mastered: {}, review: {}, mcqAns: {}, sqScores: {}, fyChecks: {}, cmarkChecks: {}, trapsDone: {}, chRead: {} };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return Object.assign(def, JSON.parse(raw));
   } catch (e) {}
-  return { mastered: {}, review: {}, mcqAns: {}, sqScores: {}, fyChecks: {}, cmarkChecks: {} };
+  return def;
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -2914,9 +2937,12 @@ function saveState() {
 }
 
 let state = loadState();
-let activeTab = 'wb';
+let activeTab = 'hub';
+let activeHubSub = 'chapters';
+let hubBlurMode = false;
 let activeWbIdx = 0;
 let activeWbStep = 1;
+let activeTrapMode = 'all';
 
 let activeDeck = 'ALL';
 let fcRandomMode = true;
@@ -3043,7 +3069,9 @@ function updateTopStats() {
   const sqGot = sqKeys.reduce((a, k) => a + (state.sqScores[k].score || 0), 0);
   const sqMax = sqKeys.reduce((a, k) => a + (state.sqScores[k].max || 0), 0);
   const fyDone = Object.keys(state.fyChecks).filter(k => state.fyChecks[k] && state.fyChecks[k].revealed).length;
-  const totalXp = masteredCount * 10 + mcqRight * 15 + sqGot * 5 + fyDone * 25;
+  const trapsDoneCnt = Object.keys(state.trapsDone || {}).filter(k => state.trapsDone[k]).length;
+  const chDoneCnt = Object.keys(state.chRead || {}).filter(k => state.chRead[k]).length;
+  const totalXp = masteredCount * 10 + mcqRight * 15 + sqGot * 5 + fyDone * 25 + trapsDoneCnt * 5 + chDoneCnt * 20;
 
   const elM = document.getElementById('stat-mastered');
   const elR = document.getElementById('stat-review');
@@ -3051,12 +3079,17 @@ function updateTopStats() {
   const elS = document.getElementById('stat-sq');
   const elXp = document.getElementById('stat-xp');
   const bar = document.getElementById('stat-bar');
+  const hubProg = document.getElementById('hub-global-prog');
   if (elM) elM.textContent = masteredCount + ' / ' + ALL_FLASHCARDS.length;
   if (elR) elR.textContent = String(reviewCount);
   if (elQ) elQ.textContent = mcqRight + ' / ' + mcqKeys.length;
   if (elS) elS.textContent = sqGot + ' / ' + sqMax;
   if (elXp) elXp.textContent = totalXp + ' XP';
-  const pct = Math.min(100, Math.round(((masteredCount + mcqRight + fyDone * 2) / (ALL_FLASHCARDS.length + MCQS.length + FEYNMAN.length * 2)) * 100));
+  if (hubProg) {
+    const totalCh = Array.isArray(window.BIO_CHEATSHEETS_24CH) ? window.BIO_CHEATSHEETS_24CH.length : 28;
+    hubProg.innerHTML = '<span>已精讀 <strong class="mono">' + chDoneCnt + ' / ' + totalCh + '</strong> 單元</span> · <span>已避雷 <strong class="mono">' + trapsDoneCnt + '</strong> 條</span>';
+  }
+  const pct = Math.min(100, Math.round(((masteredCount + mcqRight + fyDone * 2 + chDoneCnt * 2) / (ALL_FLASHCARDS.length + MCQS.length + FEYNMAN.length * 2 + 56)) * 100));
   if (bar) bar.style.width = Math.max(pct, totalXp > 0 ? 4 : 0) + '%';
 }
 
@@ -3111,6 +3144,8 @@ function resetTimer() {
 
 // Tab switching
 function switchTab(tab) {
+  if (tab === 'wb' || tab === 'notes') { tab = 'hub'; activeHubSub = 'chapters'; }
+  if (tab === 'traps') { tab = 'hub'; activeHubSub = 'traps'; }
   activeTab = tab;
   document.querySelectorAll('[data-tab-panel]').forEach(p => {
     p.classList.toggle('hidden', p.getAttribute('data-tab-panel') !== tab);
@@ -3118,77 +3153,109 @@ function switchTab(tab) {
   document.querySelectorAll('[data-tab-btn]').forEach(b => {
     b.classList.toggle('tab-active', b.getAttribute('data-tab-btn') === tab);
   });
-  if (tab === 'wb') renderWb();
+  if (tab === 'hub') renderHub();
   if (tab === 'fc') renderFc();
   if (tab === 'drill') renderDrill();
-  if (tab === 'traps') renderTrapsTab();
   if (tab === 'fy') renderFeynman();
-  if (tab === 'notes') renderNotesTab();
 }
 
-// === TAB 1: WHITEBOARDS ===
-function renderWb() {
-  const sel = document.getElementById('wb-selector');
-  sel.innerHTML = WHITEBOARDS.map((w, i) =>
-    '<button type="button" class="pill-btn ' + (i === activeWbIdx ? 'pill-active' : '') + '" onclick="selectWb(' + i + ')">' +
-    '<span class="tag-mini">' + escHtml(w.tag) + '</span> ' + escHtml(w.title) + '</button>'
-  ).join('');
+function switchHubSub(sub) {
+  activeHubSub = sub;
+  renderHub();
+}
 
-  const wb = WHITEBOARDS[activeWbIdx];
-  const stepObj = wb.steps[activeWbStep - 1];
-  document.getElementById('wb-title').textContent = wb.title;
-  document.getElementById('wb-subtitle').textContent = wb.subtitle;
-  document.getElementById('wb-rule').innerHTML = renderMdInline(wb.rule);
-
-  const canvas = document.getElementById('wb-svg-wrap');
-  canvas.innerHTML = wb.svg;
-  // Dim future steps, keep past slightly dimmed, highlight active step sharply; enable click-to-jump
-  canvas.querySelectorAll('[data-step]').forEach(g => {
-    const st = Number(g.getAttribute('data-step'));
-    if (st === activeWbStep) {
-      g.style.opacity = '1';
-      g.style.filter = 'none';
-    } else if (st < activeWbStep) {
-      g.style.opacity = '0.72';
-      g.style.filter = 'none';
-    } else {
-      g.style.opacity = '0.32';
-      g.style.filter = 'none';
-    }
-    g.style.transition = 'opacity 220ms ease';
-    g.style.cursor = 'pointer';
-    g.setAttribute('role', 'button');
-    g.setAttribute('tabindex', '0');
-    g.setAttribute('aria-label', 'Jump to Step ' + st);
-    g.onclick = () => setWbStep(st);
-    g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWbStep(st); } };
+function renderHub() {
+  document.querySelectorAll('[data-hub-btn]').forEach(b => {
+    b.classList.toggle('seg-active', b.getAttribute('data-hub-btn') === activeHubSub);
   });
+  const pCh = document.getElementById('hub-chapters-pane');
+  const pTr = document.getElementById('hub-traps-pane');
+  const pVi = document.getElementById('hub-videos-pane');
+  if (pCh) pCh.classList.toggle('hidden', activeHubSub !== 'chapters');
+  if (pTr) pTr.classList.toggle('hidden', activeHubSub !== 'traps');
+  if (pVi) pVi.classList.toggle('hidden', activeHubSub !== 'videos');
+  if (activeHubSub === 'chapters') renderNotesTab();
+  if (activeHubSub === 'traps') renderTrapsTab();
+  if (activeHubSub === 'videos') renderVideosTab();
+}
 
-  document.getElementById('wb-step-counter').textContent = 'Step ' + activeWbStep + ' / ' + wb.steps.length;
-  document.getElementById('wb-step-pills').innerHTML = wb.steps.map((st, idx) => {
+// Embedded Whiteboard helper (used inside Study Hub chapters)
+function renderEmbeddedWb(wbIds) {
+  const host = document.getElementById('hub-wb-host');
+  if (!host || !Array.isArray(wbIds) || !wbIds.length) return;
+  const idxList = wbIds.map(id => WHITEBOARDS.findIndex(w => w.id === id)).filter(i => i >= 0);
+  if (!idxList.length) return;
+  if (!idxList.includes(activeWbIdx)) { activeWbIdx = idxList[0]; activeWbStep = 1; }
+  const wb = WHITEBOARDS[activeWbIdx];
+  if (!wb) return;
+  if (activeWbStep < 1 || activeWbStep > wb.steps.length) activeWbStep = 1;
+  const stepObj = wb.steps[activeWbStep - 1];
+
+  const multiTabs = idxList.length > 1
+    ? '<div class="hub-wb-tabs">' + idxList.map(i =>
+        '<button type="button" class="pill-btn ' + (i === activeWbIdx ? 'pill-active' : '') + '" onclick="selectWb(' + i + ')">' + escHtml(WHITEBOARDS[i].title) + '</button>'
+      ).join('') + '</div>'
+    : '';
+  const stepPills = wb.steps.map((st, idx) => {
     const n = idx + 1;
     return '<button type="button" class="step-pill ' + (n === activeWbStep ? 'pill-active' : (n < activeWbStep ? 'step-done' : '')) + '" onclick="setWbStep(' + n + ')">' +
       '<span class="step-num">' + n + '</span><span>' + escHtml(st.label.replace(/^\d+\.\s*/, '')) + '</span></button>';
   }).join('');
-  document.getElementById('wb-prev').disabled = activeWbStep <= 1;
-  document.getElementById('wb-next').disabled = activeWbStep >= wb.steps.length;
+  const descHtml = stepObj.desc.indexOf('\n') !== -1
+    ? '<ul class="ms-list">' + stepObj.desc.split('\n').map(line => '<li>' + renderMdInline(line) + '</li>').join('') + '</ul>'
+    : renderMdInline(stepObj.desc);
 
-  document.getElementById('wb-step-title').textContent = stepObj.title;
-  const descEl = document.getElementById('wb-step-desc');
-  if (stepObj.desc.indexOf('\n') !== -1) {
-    descEl.innerHTML = '<ul class="ms-list">' + stepObj.desc.split('\n').map(line => '<li>' + renderMdInline(line) + '</li>').join('') + '</ul>';
-  } else {
-    descEl.innerHTML = renderMdInline(stepObj.desc);
+  host.innerHTML =
+    '<div class="panel-card wb-plate">' +
+      '<div class="cs-sec-label">🧠 Step 1 · Interactive Whiteboard (互動心智模型)</div>' +
+      multiTabs +
+      '<div class="wb-head">' +
+        '<div><h3 class="step-h">' + escHtml(wb.title) + '</h3><p class="muted">' + escHtml(wb.subtitle) + '</p></div>' +
+        '<span class="badge mono">Step ' + activeWbStep + ' / ' + wb.steps.length + '</span>' +
+      '</div>' +
+      '<div class="rule-banner"><strong class="no-blur">Core Rule:</strong> ' + renderMdInline(wb.rule) + '</div>' +
+      '<div id="wb-svg-wrap" class="svg-wrap">' + wb.svg + '</div>' +
+      '<p class="svg-scroll-hint">點擊圖中步驟直接跳轉 · 鍵盤 ← / → 切換步驟</p>' +
+      '<div class="wb-nav-row">' +
+        '<button type="button" id="wb-prev" class="btn-ghost" ' + (activeWbStep <= 1 ? 'disabled' : '') + ' onclick="setWbStep(' + (activeWbStep - 1) + ')">Prev</button>' +
+        '<div id="wb-step-pills" class="pill-row">' + stepPills + '</div>' +
+        '<button type="button" id="wb-next" class="btn-primary" ' + (activeWbStep >= wb.steps.length ? 'disabled' : '') + ' onclick="setWbStep(' + (activeWbStep + 1) + ')">Next</button>' +
+      '</div>' +
+      '<div class="step-detail">' +
+        '<h4 class="step-h">' + escHtml(stepObj.title) + '</h4>' +
+        '<div class="measure">' + descHtml + '</div>' +
+        '<p class="item-zh measure">' + escHtml(stepObj.zh) + '</p>' +
+        '<div class="callout-box">' + renderMdInline(stepObj.callout) + '</div>' +
+      '</div>' +
+    '</div>';
+
+  const canvas = document.getElementById('wb-svg-wrap');
+  if (canvas) {
+    canvas.querySelectorAll('[data-step]').forEach(g => {
+      const st = Number(g.getAttribute('data-step'));
+      g.style.opacity = st === activeWbStep ? '1' : (st < activeWbStep ? '0.72' : '0.32');
+      g.style.filter = 'none';
+      g.style.transition = 'opacity 220ms ease';
+      g.style.cursor = 'pointer';
+      g.setAttribute('role', 'button');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', 'Jump to Step ' + st);
+      g.onclick = () => setWbStep(st);
+      g.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setWbStep(st); } };
+    });
   }
-  document.getElementById('wb-step-zh').textContent = stepObj.zh;
-  document.getElementById('wb-step-callout').innerHTML = renderMdInline(stepObj.callout);
-  syncMobilePicker('wb-selector', 'Whiteboard Topic');
 }
-function selectWb(idx) { activeWbIdx = idx; activeWbStep = 1; renderWb(); }
+function selectWb(idx) {
+  activeWbIdx = idx; activeWbStep = 1;
+  const meta = CHAPTER_META[activeNoteId];
+  if (meta && meta.wbs && meta.wbs.length) renderEmbeddedWb(meta.wbs);
+}
 function setWbStep(s) {
-  const max = WHITEBOARDS[activeWbIdx].steps.length;
-  activeWbStep = Math.max(1, Math.min(max, s));
-  renderWb();
+  const wb = WHITEBOARDS[activeWbIdx];
+  if (!wb) return;
+  activeWbStep = Math.max(1, Math.min(wb.steps.length, s));
+  const meta = CHAPTER_META[activeNoteId];
+  if (meta && meta.wbs && meta.wbs.length) renderEmbeddedWb(meta.wbs);
 }
 
 // === TAB 2: FLASHCARDS ===
@@ -3276,11 +3343,12 @@ function armResetProgress() {
   showToast('Progress reset');
 }
 function resetAllProgress() {
-  state = { mastered: {}, review: {}, mcqAns: {}, sqScores: {}, fyChecks: {}, cmarkChecks: {} };
+  state = { mastered: {}, review: {}, mcqAns: {}, sqScores: {}, fyChecks: {}, cmarkChecks: {}, trapsDone: {}, chRead: {} };
   saveState();
   rebuildFcQueue(false);
   renderDrill();
   renderFeynman();
+  if (activeTab === 'hub') renderHub();
 }
 function bindFcSwipe() {
   const stage = document.getElementById('fc-stage');
@@ -3604,27 +3672,82 @@ function renderEssays() {
 }
 function toggleCmark(ck, val) { state.cmarkChecks[ck] = val; saveState(); }
 
-// === TAB 4: TRAPS & VIDEO NOTES ===
+// === STUDY HUB SUB-VIEW B: GLOBAL EXAM TRAPS RADAR & SUB-VIEW C: VIDEOS ===
+function toggleTrapDone(key, checked) {
+  if (!state.trapsDone) state.trapsDone = {};
+  if (checked) state.trapsDone[key] = true;
+  else delete state.trapsDone[key];
+  saveState();
+  if (activeTab === 'hub') {
+    if (activeHubSub === 'traps') renderTrapsTab();
+    else if (activeHubSub === 'chapters') renderNotesTab();
+  }
+}
+function toggleChDone(id) {
+  if (!state.chRead) state.chRead = {};
+  const next = !state.chRead[id];
+  if (next) state.chRead[id] = true;
+  else delete state.chRead[id];
+  saveState();
+  renderNotesTab();
+  showToast(next ? '單元標記為已精讀 +20 XP' : '已取消精讀標記');
+}
+function toggleHubBlur() {
+  hubBlurMode = !hubBlurMode;
+  const body = document.getElementById('hub-chapter-body');
+  if (body) {
+    body.classList.toggle('hub-blur-on', hubBlurMode);
+    if (!hubBlurMode) body.querySelectorAll('.peek-open').forEach(el => el.classList.remove('peek-open'));
+  }
+  const btn = document.getElementById('hub-blur-toggle');
+  if (btn) {
+    btn.classList.toggle('blur-active', hubBlurMode);
+    btn.textContent = hubBlurMode ? '👁️ 遮字背誦：ON（點遮罩睇答案）' : '🙈 開啟 5** 遮字背誦';
+  }
+  const revBtn = document.getElementById('hub-reveal-all');
+  if (revBtn) revBtn.classList.toggle('hidden', !hubBlurMode);
+  showToast(hubBlurMode ? '遮字背誦已開啟：點擊灰格逐個核對 HKEAA 關鍵字' : '已顯示全部關鍵字');
+}
+function revealAllBlurred() {
+  const body = document.getElementById('hub-chapter-body');
+  if (!body) return;
+  const els = body.querySelectorAll('strong:not(.no-blur), .cs-kw-chip');
+  const anyHidden = Array.from(els).some(el => !el.classList.contains('peek-open'));
+  els.forEach(el => el.classList.toggle('peek-open', anyHidden));
+}
+
 function renderTrapsTab() {
   const cats = ['ALL'].concat([...new Set(TRAPS.map(t => t.cat))]);
   document.getElementById('trap-filters').innerHTML = cats.map(c =>
-    '<button type="button" class="pill-btn ' + (c === activeTrapCat ? 'pill-active' : '') + '" onclick="activeTrapCat=\'' + c + '\';renderTrapsTab()">' + escHtml(c) + '</button>'
+    '<button type="button" class="pill-btn ' + (c === activeTrapCat ? 'pill-active' : '') + '" onclick="activeTrapCat=\'' + c.replace(/'/g, "\\'") + '\';renderTrapsTab()">' + escHtml(c) + '</button>'
   ).join('');
   syncMobilePicker('trap-filters', 'Trap Category');
   const q = trapSearch.trim().toLowerCase();
-  const list = TRAPS.filter(t => {
+  const baseList = TRAPS.map((t, idx) => Object.assign({ _gKey: 'g_' + idx }, t)).filter(t => {
     const catOk = activeTrapCat === 'ALL' || t.cat === activeTrapCat;
     const qOk = !q || (t.bad + ' ' + t.good + ' ' + t.why + ' ' + t.cat).toLowerCase().includes(q);
     return catOk && qOk;
   });
-  document.getElementById('trap-rows').innerHTML = list.map((t, i) =>
-    '<tr>' +
-      '<td><span class="badge">' + escHtml(t.cat) + '</span><div class="muted">' + (i + 1) + '</div></td>' +
-      '<td class="trap-bad">' + escHtml(t.bad) + '</td>' +
-      '<td class="trap-good">' + renderMdInline(t.good) + '<div class="trap-why">' + escHtml(t.why) + '</div></td>' +
-    '</tr>'
-  ).join('') || '<tr><td colspan="3" class="muted">No matching traps.</td></tr>';
+  const todoList = baseList.filter(t => !(state.trapsDone && state.trapsDone[t._gKey]));
+  const modeEl = document.getElementById('trap-mode-seg');
+  if (modeEl) {
+    modeEl.innerHTML =
+      '<button type="button" class="mini-seg-btn ' + (activeTrapMode === 'all' ? 'mini-seg-active' : '') + '" onclick="activeTrapMode=\'all\';renderTrapsTab()">All <span class="mono">' + baseList.length + '</span></button>' +
+      '<button type="button" class="mini-seg-btn ' + (activeTrapMode === 'todo' ? 'mini-seg-active' : '') + '" onclick="activeTrapMode=\'todo\';renderTrapsTab()">未避雷 <span class="mono">' + todoList.length + '</span></button>';
+  }
+  const list = activeTrapMode === 'todo' ? todoList : baseList;
+  document.getElementById('trap-rows').innerHTML = list.map((t, i) => {
+    const done = !!(state.trapsDone && state.trapsDone[t._gKey]);
+    return '<tr class="' + (done ? 'row-ok' : '') + '">' +
+      '<td><span class="badge">' + escHtml(t.cat) + '</span><div class="muted" style="margin-top:4px;">#' + (i + 1) + '</div>' +
+      '<label class="hub-trap-check" style="margin-top:6px;"><input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleTrapDone(\'' + t._gKey + '\',this.checked)"/><span>' + (done ? '已避雷' : '未避雷') + '</span></label></td>' +
+      '<td class="trap-bad">❌ ' + escHtml(t.bad) + '</td>' +
+      '<td class="trap-good">✅ ' + renderMdInline(t.good) + '<div class="trap-why">' + escHtml(t.why) + '</div></td>' +
+    '</tr>';
+  }).join('') || '<tr><td colspan="3" class="muted">No matching traps (或已全部避雷完成！).</td></tr>';
+}
 
+function renderVideosTab() {
   const vgEl = document.getElementById('video-groups');
   if (vgEl && Array.isArray(VIDEO_RESOURCES) && VIDEO_RESOURCES.length) {
     vgEl.innerHTML = VIDEO_RESOURCES.map(g =>
@@ -3799,9 +3922,12 @@ document.addEventListener('keydown', e => {
   }
   const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
   if (tag === 'input' || tag === 'textarea') return;
-  if (activeTab === 'wb') {
-    if (e.code === 'ArrowRight') { e.preventDefault(); setWbStep(activeWbStep + 1); }
-    else if (e.code === 'ArrowLeft') { e.preventDefault(); setWbStep(activeWbStep - 1); }
+  if (activeTab === 'hub' && activeHubSub === 'chapters') {
+    const meta = CHAPTER_META[activeNoteId];
+    if (meta && meta.wbs && meta.wbs.length) {
+      if (e.code === 'ArrowRight') { e.preventDefault(); setWbStep(activeWbStep + 1); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); setWbStep(activeWbStep - 1); }
+    }
     return;
   }
   if (activeTab === 'drill' && activeDrillSub === 'mcq') {
@@ -3845,10 +3971,101 @@ function toggleFontSize() {
   if (btn) btn.textContent = isLg ? 'A+' : 'A';
 }
 
-// === TAB 6: 24-CHAPTER 5** MASTERY NOTES ===
+// === UNIFIED 5** STUDY HUB (28 UNITS: WHITEBOARDS + NOTES + EXAM TRAPS) ===
+const CHAPTER_META = {
+  cells_core: { wbs: ['wb-cell-bio'], trapCats: ['Cells & Evolution', 'Movement'], fcDeck: 'Repro, Growth & Cells', drillTopic: 'Core & Plants', fyIds: [] },
+  ch04: { wbs: ['wb-osmosis'], trapCats: ['Osmosis'], fcDeck: 'Compulsory Core', drillTopic: 'Core & Plants', fyIds: ['fy1'] },
+  ch05: { wbs: [], trapCats: ['Enzymes'], fcDeck: 'Compulsory Core', drillTopic: 'Core & Plants', fyIds: ['fy13'] },
+  ch07: { wbs: ['wb-digestion'], trapCats: ['Digestion'], fcDeck: 'Digestion & Circulation', drillTopic: 'Digestion & Circulation', fyIds: ['fy10', 'fy13'] },
+  ch08: { wbs: ['wb-gas-exchange'], trapCats: ['Gas Exchange'], fcDeck: 'Plants, Gas & Ecology', drillTopic: 'Core & Plants', fyIds: ['fy20'] },
+  ch09: { wbs: ['wb-heart'], trapCats: ['Circulation'], fcDeck: 'Digestion & Circulation', drillTopic: 'Digestion & Circulation', fyIds: ['fy11', 'fy14', 'fy20'] },
+  ch10: { wbs: ['wb-plant-transport'], trapCats: ['Plants'], fcDeck: 'Plants, Gas & Ecology', drillTopic: 'Core & Plants', fyIds: ['fy21'] },
+  ch11: { wbs: ['wb-plant-transport'], trapCats: ['Plants'], fcDeck: 'Plants, Gas & Ecology', drillTopic: 'Core & Plants', fyIds: ['fy8', 'fy15'] },
+  ch14: { wbs: ['wb-repro-growth'], trapCats: ['Repro & Growth'], fcDeck: 'Repro, Growth & Cells', drillTopic: 'Core & Plants', fyIds: [] },
+  ch15: { wbs: ['wb-repro-growth'], trapCats: ['Repro & Growth'], fcDeck: 'Repro, Growth & Cells', drillTopic: 'Core & Plants', fyIds: ['fy12'] },
+  coord: { wbs: ['wb-coord'], trapCats: ['Coord'], fcDeck: 'Coord & Immunity', drillTopic: 'Coord & Immunity', fyIds: [] },
+  ch20: { wbs: ['wb-ecology'], trapCats: ['Ecology'], fcDeck: 'Plants, Gas & Ecology', drillTopic: 'Genetics & Ecology', fyIds: ['fy9'] },
+  ch21: { wbs: ['wb-photo'], trapCats: ['Photo & Resp'], fcDeck: 'Photo & Resp', drillTopic: 'Photo & Resp', fyIds: ['fy2', 'fy21'] },
+  ch22: { wbs: ['wb-resp'], trapCats: ['Photo & Resp'], fcDeck: 'Photo & Resp', drillTopic: 'Photo & Resp', fyIds: ['fy16'] },
+  ch23: { wbs: [], trapCats: ['Disease & Core'], fcDeck: 'Coord & Immunity', drillTopic: 'Coord & Immunity', fyIds: [] },
+  ch24: { wbs: [], trapCats: ['Disease & Core'], fcDeck: 'Coord & Immunity', drillTopic: 'Coord & Immunity', fyIds: [] },
+  ch25: { wbs: ['wb-immunity'], trapCats: ['Immunity'], fcDeck: 'Coord & Immunity', drillTopic: 'Coord & Immunity', fyIds: ['fy5', 'fy17'] },
+  ch26: { wbs: ['wb-genetics'], trapCats: ['Genetics'], fcDeck: 'Genetics & Mutation', drillTopic: 'Genetics & Ecology', fyIds: [] },
+  ch27: { wbs: ['wb-genetics'], trapCats: ['Genetics'], fcDeck: 'Genetics & Mutation', drillTopic: 'Genetics & Ecology', fyIds: ['fy7', 'fy18'] },
+  ch28: { wbs: ['wb-genetics'], trapCats: ['Genetics'], fcDeck: 'Genetics & Mutation', drillTopic: 'Genetics & Ecology', fyIds: [] },
+  ch30: { wbs: ['wb-cell-bio'], trapCats: ['Evolution'], fcDeck: 'Genetics & Mutation', drillTopic: 'Genetics & Ecology', fyIds: [] },
+  ch31: { wbs: ['wb-cell-bio'], trapCats: ['Evolution'], fcDeck: 'Genetics & Mutation', drillTopic: 'Genetics & Ecology', fyIds: ['fy18'] },
+  ch32: { wbs: ['wb-e1-adh'], trapCats: ['E1'], trapKw: ['sweat', 'thermo', 'vaso', 'hypothalamus', 'shiver', 'heat', 'temp'], fcDeck: 'E1 Human Physiology', drillTopic: 'E1', fyIds: ['fy19'] },
+  ch33: { wbs: ['wb-e1-adh'], trapCats: ['E1'], trapKw: ['adh', 'nephron', 'water', 'urine', 'collecting', 'osmorecept', 'glomerul', 'filtrat'], fcDeck: 'E1 Human Physiology', drillTopic: 'E1', fyIds: ['fy3', 'fy19'] },
+  ch34: { wbs: ['wb-e1-repro'], trapCats: ['E1'], trapKw: ['co2', 'pco2', 'medulla', 'heart', 'pacemaker', 'sa node', 'ventilation', 'exercise', 'chemorecept', 'cardiac', 'blood gas'], fcDeck: 'E1 Human Physiology', drillTopic: 'E1', fyIds: ['fy20'] },
+  ch35: { wbs: ['wb-e1-repro'], trapCats: ['E1'], trapKw: ['fsh', 'lh', 'oestrogen', 'estrogen', 'progesterone', 'menstru', 'ovulat', 'follicle', 'uterine', 'pill', 'ivf'], fcDeck: 'E1 Human Physiology', drillTopic: 'E1', fyIds: ['fy4', 'fy22'] },
+  e3: { wbs: ['wb-e3-growth'], trapCats: ['E3'], fcDeck: 'E3 Microorganisms', drillTopic: 'E3', fyIds: ['fy6'] },
+  egg_skills: { wbs: [], trapCats: ['DSE EGG Skills'], fcDeck: 'DSE EGG Skills', drillTopic: 'DSE EGG Skills', fyIds: [] }
+};
+
 let activeNoteGroup = 'ALL';
 let activeNoteId = null;
 let noteSearch = '';
+
+function jumpFromChapter(target, param) {
+  if (target === 'fc') {
+    activeDeck = param || 'ALL';
+    rebuildFcQueue(fcRandomMode);
+    switchTab('fc');
+    showToast('已切換至 ' + activeDeck + ' Flashcards');
+  } else if (target === 'mcq') {
+    activeMcqTopic = param || 'ALL';
+    rebuildMcqQueue(false);
+    activeDrillSub = 'mcq';
+    switchTab('drill');
+    showToast('已篩選 ' + activeMcqTopic + ' MCQs');
+  } else if (target === 'sq') {
+    activeSqTopic = param || 'ALL';
+    activeDrillSub = 'sq';
+    switchTab('drill');
+    showToast('已篩選 ' + activeSqTopic + ' Structured Qs');
+  } else if (target === 'fy') {
+    const idx = FEYNMAN.findIndex(f => f.id === param);
+    if (idx >= 0) activeFyIdx = idx;
+    switchTab('fy');
+    showToast('已開啟對應 Feynman 主動複述');
+  } else if (target === 'traps') {
+    activeTrapCat = param || 'ALL';
+    activeHubSub = 'traps';
+    renderHub();
+  }
+}
+
+function getMergedChapterTraps(cur, meta) {
+  const out = [];
+  const seen = new Map();
+  const normKey = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 36);
+  const cats = (meta && meta.trapCats) || [];
+  const kws = (meta && meta.trapKw) || null;
+  (cur.traps || []).forEach((tr, i) => {
+    const k = normKey(tr.bad);
+    const obj = { key: 'ch_' + cur.id + '_' + i, bad: tr.bad, good: tr.good, why: tr.why || '', src: '本章核心陷阱' };
+    seen.set(k, obj);
+    out.push(obj);
+  });
+  TRAPS.forEach((tr, idx) => {
+    if (!cats.includes(tr.cat)) return;
+    if (kws) {
+      const hay = (tr.bad + ' ' + tr.good + ' ' + tr.why).toLowerCase();
+      if (!kws.some(kw => hay.includes(kw))) return;
+    }
+    const k = normKey(tr.bad);
+    if (seen.has(k)) {
+      seen.get(k).key = 'g_' + idx;
+      if (!seen.get(k).why && tr.why) seen.get(k).why = tr.why;
+      return;
+    }
+    const obj = { key: 'g_' + idx, bad: tr.bad, good: tr.good, why: tr.why || '', src: 'HKEAA 掃雷庫 · ' + tr.cat };
+    seen.set(k, obj);
+    out.push(obj);
+  });
+  return out;
+}
 
 function cleanBioMath(s) {
   return String(s || '')
@@ -3898,7 +4115,7 @@ function renderNotesMd(md) {
 }
 
 function selectNoteGroup(g) { activeNoteGroup = g; activeNoteId = null; renderNotesTab(); }
-function selectNoteCh(id) { activeNoteId = id; renderNotesTab(); }
+function selectNoteCh(id) { activeNoteId = id; activeWbStep = 1; renderNotesTab(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
 function renderNotesTab() {
   const sheets = Array.isArray(window.BIO_CHEATSHEETS_24CH) ? window.BIO_CHEATSHEETS_24CH : [];
@@ -3909,12 +4126,13 @@ function renderNotesTab() {
   const viewEl = document.getElementById('notes-viewer');
   if (!grpEl || !chEl || !viewEl) return;
 
-  const groups = ['ALL', 'Core Physiology & Plants', 'Ecology, Energy & Health', 'Genetics & Evolution', 'E1 Human Physiology'];
+  const groups = ['ALL', 'Core Physiology & Plants', 'Ecology, Energy & Health', 'Genetics & Evolution', 'E1 Human Physiology', 'E3 & Exam Skills'];
   grpEl.innerHTML = groups.map(g => {
     const cnt = g === 'ALL' ? items.length : items.filter(p => p.group === g).length;
-    const lbl = g === 'ALL' ? ('All (' + cnt + ')') : (g + ' (' + cnt + ')');
+    const lbl = g === 'ALL' ? ('All Groups (' + cnt + ')') : (g + ' (' + cnt + ')');
     return '<button type="button" class="pill-btn ' + (activeNoteGroup === g ? 'pill-active' : '') + '" onclick="selectNoteGroup(\'' + g.replace(/'/g, "\\'") + '\')">' + escHtml(lbl) + '</button>';
   }).join('');
+  syncMobilePicker('notes-groups', 'Topic Group');
 
   const q = noteSearch.trim().toLowerCase();
   const filtered = items.filter(p => {
@@ -3934,19 +4152,32 @@ function renderNotesTab() {
 
   if (!filtered.length) {
     chEl.innerHTML = '';
-    viewEl.innerHTML = '<div class="panel-card item-card"><p class="muted">No matching chapters for "' + escHtml(noteSearch) + '".</p></div>';
+    viewEl.innerHTML = '<div class="panel-card item-card"><p class="muted">找不到符合「' + escHtml(noteSearch) + '」的單元。</p></div>';
     return;
   }
   if (!activeNoteId || !filtered.some(p => p.id === activeNoteId)) activeNoteId = filtered[0].id;
-  chEl.innerHTML = filtered.map(p =>
-    '<button type="button" class="pill-btn ' + (p.id === activeNoteId ? 'pill-active' : '') + '" onclick="selectNoteCh(\'' + p.id + '\')">' +
-    escHtml('Ch ' + p.num + (p.zhTitle ? ' · ' + p.zhTitle : '')) + '</button>'
-  ).join('');
+  chEl.innerHTML = filtered.map(p => {
+    const isDone = !!(state.chRead && state.chRead[p.id]);
+    const hasWb = !!(CHAPTER_META[p.id] && CHAPTER_META[p.id].wbs && CHAPTER_META[p.id].wbs.length);
+    const prefix = isDone ? '✓ ' : '';
+    const wbTag = hasWb ? ' 🧠' : '';
+    const numLbl = String(p.num).match(/^\d/) ? ('Ch ' + p.num) : String(p.num);
+    return '<button type="button" class="pill-btn ' + (p.id === activeNoteId ? 'pill-active' : '') + '" onclick="selectNoteCh(\'' + p.id + '\')">' +
+      escHtml(prefix + numLbl + (p.zhTitle ? ' · ' + p.zhTitle : '') + wbTag) + '</button>';
+  }).join('');
+  syncMobilePicker('notes-chapters', 'Select Chapter (🧠 = 含互動白板)');
 
-  const cur = filtered.find(p => p.id === activeNoteId) || filtered[0];
+  const curIdx = filtered.findIndex(p => p.id === activeNoteId);
+  const cur = filtered[curIdx] || filtered[0];
+  const prevCh = curIdx > 0 ? filtered[curIdx - 1] : null;
+  const nextCh = curIdx < filtered.length - 1 ? filtered[curIdx + 1] : null;
   const fullPack = packs.find(x => x.id === cur.id);
+  const meta = CHAPTER_META[cur.id] || { wbs: [], trapCats: [], fcDeck: 'ALL', drillTopic: 'ALL', fyIds: [] };
+  const mergedTraps = getMergedChapterTraps(cur, meta);
+  const trapsChecked = mergedTraps.filter(t => state.trapsDone && state.trapsDone[t.key]).length;
+  const isChDone = !!(state.chRead && state.chRead[cur.id]);
 
-  const kwHtml = (cur.keywords || []).map(k => '<span class="cs-kw-chip">' + escHtml(k) + '</span>').join('');
+  const kwHtml = (cur.keywords || []).map(k => '<span class="cs-kw-chip" title="點一下顯示/隱藏">' + escHtml(k) + '</span>').join('');
   const cardsHtml = (cur.cards || []).map(c =>
     '<div class="cs-card">' +
       '<h4 class="cs-card-title">' + escHtml(c.title) + '</h4>' +
@@ -3960,50 +4191,89 @@ function renderNotesTab() {
       '<ol class="cs-tpl-steps">' + (t.points || []).map((pt, idx) => '<li><span class="cs-step-num">' + (idx + 1) + '</span><span>' + renderMdInline(cleanBioMath(pt)) + '</span></li>').join('') + '</ol>' +
     '</div>'
   ).join('');
-  const trapsHtml = (cur.traps || []).map(tr =>
-    '<div class="cs-trap-card">' +
+  const trapsHtml = mergedTraps.map(tr => {
+    const done = !!(state.trapsDone && state.trapsDone[tr.key]);
+    return '<div class="hub-trap-card ' + (done ? 'trap-checked' : '') + '">' +
       '<div class="cs-trap-bad">❌ ' + renderMdInline(cleanBioMath(tr.bad)) + '</div>' +
       '<div class="cs-trap-good">✅ ' + renderMdInline(cleanBioMath(tr.good)) + '</div>' +
-    '</div>'
-  ).join('');
+      (tr.why ? '<div class="trap-why">' + escHtml(tr.why) + '</div>' : '') +
+      '<div class="hub-trap-foot">' +
+        '<span class="badge">' + escHtml(tr.src) + '</span>' +
+        '<label class="hub-trap-check"><input type="checkbox" ' + (done ? 'checked' : '') + ' onchange="toggleTrapDone(\'' + tr.key + '\',this.checked)"/><span>' + (done ? '已避雷 ✓' : '標記已避雷') + '</span></label>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  const fyBtnHtml = (meta.fyIds && meta.fyIds.length)
+    ? '<button type="button" class="btn-ghost btn-compact" onclick="jumpFromChapter(\'fy\',\'' + meta.fyIds[0] + '\')">🗣️ Feynman 複述檢驗</button>'
+    : '';
+  const selfTestMd = (fullPack && fullPack.selfTest) ? fullPack.selfTest : (cur.selfTest || '');
 
   viewEl.innerHTML =
-    '<div class="panel-card item-card">' +
-      '<div class="wb-head"><div><span class="badge">' + escHtml(cur.group) + '</span><h2 class="section-title" style="margin-top:6px;">' + escHtml(cur.title) + (cur.zhTitle ? ' · ' + escHtml(cur.zhTitle) : '') + '</h2></div></div>' +
-      '<div class="rule-banner"><strong>🎯 5** Core Rule:</strong> ' + renderMdInline(cleanBioMath(cur.coreRule || (fullPack ? fullPack.overview : ''))) +
-      (cur.zhCore ? '<p class="cs-hero-zh">' + escHtml(cur.zhCore) + '</p>' : '') + '</div>' +
-      (kwHtml ? '<div class="cs-sec-label" style="margin-top:12px;">🔑 Must-Score HKEAA Keywords</div><div class="cs-kw-wrap">' + kwHtml + '</div>' : '') +
-      '<div class="notes-jump-row">' +
-        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'fc\')">Practice Flashcards</button>' +
-        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'mcq\')">Practice MCQs</button>' +
-        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'sq\')">Auto-Graded SQs</button>' +
-        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'traps\')">All 80 Traps</button>' +
-      '</div>' +
-    '</div>' +
-    '<div class="panel-card item-card">' +
-      '<div class="cs-sec-label">⚡ Core Knowledge Cards (30-Second Scan)</div>' +
-      '<div class="cs-card-grid">' + cardsHtml + '</div>' +
-    '</div>' +
-    '<div class="panel-card item-card">' +
-      '<div class="cs-sec-label">🏆 HKEAA Step-by-Step Scoring Chains</div>' +
-      '<div class="cs-tpl-list">' + tplHtml + '</div>' +
-    '</div>' +
-    '<div class="panel-card item-card">' +
-      '<div class="cs-sec-label">⚠️ High-Frequency Exam Traps (❌ Avoid → ✅ 5** Wording)</div>' +
-      '<div class="cs-trap-grid">' + trapsHtml + '</div>' +
-    '</div>' +
-    (fullPack ?
-      '<details class="notes-accordion">' +
-        '<summary>🧪 Active-Recall Self-Test (3 Questions) &amp; Optional Full Timestamped Notes</summary>' +
-        '<div class="notes-accordion-body section-stack">' +
-          '<div class="notes-selftest"><h4 style="margin:0 0 6px;">Self-Test Questions (No Spoilers)</h4><div class="notes-md">' + renderNotesMd(fullPack.selfTest) + '</div></div>' +
-          '<details class="notes-accordion"><summary>📖 Full Timestamped Lesson Notes (Optional Deep Dive)</summary><div class="notes-accordion-body notes-md">' + renderNotesMd(fullPack.keyPoints) + '</div></details>' +
+    '<div id="hub-chapter-body" class="section-stack ' + (hubBlurMode ? 'hub-blur-on' : '') + '">' +
+      '<div class="panel-card item-card">' +
+        '<div class="wb-head">' +
+          '<div><span class="badge">' + escHtml(cur.group) + '</span>' + (meta.wbs.length ? ' <span class="badge badge-ok">🧠 內嵌互動白板</span>' : '') +
+          '<h2 class="section-title" style="margin-top:6px;">' + escHtml(cur.title) + (cur.zhTitle ? ' · ' + escHtml(cur.zhTitle) : '') + '</h2></div>' +
+          '<button type="button" class="btn-ghost btn-compact hub-done-btn ' + (isChDone ? 'ch-done-on' : '') + '" onclick="toggleChDone(\'' + cur.id + '\')">' + (isChDone ? '✓ 本章已精讀' : '標記本章已精讀') + '</button>' +
         '</div>' +
-      '</details>' : '');
+        '<div class="hub-recall-bar">' +
+          '<div class="hub-recall-left">' +
+            '<button type="button" id="hub-blur-toggle" class="btn-ghost btn-compact hub-blur-btn ' + (hubBlurMode ? 'blur-active' : '') + '" onclick="toggleHubBlur()">' + (hubBlurMode ? '👁️ 遮字背誦：ON（點遮罩睇答案）' : '🙈 開啟 5** 遮字背誦') + '</button>' +
+            '<button type="button" id="hub-reveal-all" class="btn-ghost btn-compact ' + (hubBlurMode ? '' : 'hidden') + '" onclick="revealAllBlurred()">全部顯示 / 重遮</button>' +
+          '</div>' +
+          '<span class="muted">本章避雷：<strong class="no-blur mono">' + trapsChecked + ' / ' + mergedTraps.length + '</strong></span>' +
+        '</div>' +
+        '<div class="rule-banner"><strong class="no-blur">🎯 5** Core Rule:</strong> ' + renderMdInline(cleanBioMath(cur.coreRule || (fullPack ? fullPack.overview : ''))) +
+        (cur.zhCore ? '<p class="cs-hero-zh">' + escHtml(cur.zhCore) + '</p>' : '') + '</div>' +
+        (kwHtml ? '<div class="cs-sec-label" style="margin-top:4px;">🔑 Must-Score HKEAA Keywords (必寫評分字眼)</div><div class="cs-kw-wrap">' + kwHtml + '</div>' : '') +
+      '</div>' +
+      (meta.wbs.length ? '<div id="hub-wb-host"></div>' : '') +
+      '<div class="panel-card item-card">' +
+        '<div class="cs-sec-label">⚡ Step ' + (meta.wbs.length ? '2' : '1') + ' · Core Knowledge Cards (30 秒高速掃描)</div>' +
+        '<div class="cs-card-grid">' + cardsHtml + '</div>' +
+      '</div>' +
+      '<div class="panel-card item-card">' +
+        '<div class="cs-sec-label">🏆 Step ' + (meta.wbs.length ? '3' : '2') + ' · HKEAA Step-by-Step Scoring Chains (5** 滿分答題鏈)</div>' +
+        '<div class="cs-tpl-list">' + tplHtml + '</div>' +
+      '</div>' +
+      '<div class="panel-card item-card">' +
+        '<div class="wb-head" style="margin-bottom:4px;"><div class="cs-sec-label" style="margin:0;">⚠️ Step ' + (meta.wbs.length ? '4' : '3') + ' · 本章 Exam Traps 避雷清單 (❌ 失分 → ✅ 5** 句式)</div><span class="badge mono">' + trapsChecked + ' / ' + mergedTraps.length + ' 已避雷</span></div>' +
+        '<div class="cs-trap-grid">' + trapsHtml + '</div>' +
+      '</div>' +
+      '<div class="panel-card item-card">' +
+        '<div class="cs-sec-label">🚀 Step ' + (meta.wbs.length ? '5' : '4') + ' · 即時檢驗與對應練題 (帶入本章主題)</div>' +
+        (selfTestMd ? '<div class="notes-selftest"><h4 style="margin:0 0 6px;">🧪 Active-Recall Self-Test (先口述再核對，不劇透)</h4><div class="notes-md">' + renderNotesMd(selfTestMd) + '</div></div>' : '') +
+        '<div class="notes-jump-row">' +
+          '<button type="button" class="btn-primary btn-compact" onclick="jumpFromChapter(\'fc\',\'' + meta.fcDeck.replace(/'/g, "\\'") + '\')">🃏 抽本章 Flashcards</button>' +
+          '<button type="button" class="btn-ghost btn-compact" onclick="jumpFromChapter(\'mcq\',\'' + meta.drillTopic.replace(/'/g, "\\'") + '\')">✅ 刷對應 MCQs</button>' +
+          '<button type="button" class="btn-ghost btn-compact" onclick="jumpFromChapter(\'sq\',\'' + meta.drillTopic.replace(/'/g, "\\'") + '\')">✍️ 寫自動批改 SQs</button>' +
+          fyBtnHtml +
+          '<button type="button" class="btn-ghost btn-compact" onclick="jumpFromChapter(\'traps\',\'' + ((meta.trapCats && meta.trapCats[0]) || 'ALL').replace(/'/g, "\\'") + '\')">⚠️ 全局掃雷庫</button>' +
+        '</div>' +
+        (fullPack ? '<details class="notes-accordion" style="margin-top:8px;"><summary>📖 展開完整影片時間戳精讀筆記 (Full Timestamped Notes)</summary><div class="notes-accordion-body notes-md">' + renderNotesMd(fullPack.keyPoints) + '</div></details>' : '') +
+      '</div>' +
+      '<div class="hub-ch-nav">' +
+        (prevCh ? '<button type="button" class="btn-ghost" onclick="selectNoteCh(\'' + prevCh.id + '\')">← 上一單元：' + escHtml(prevCh.zhTitle || prevCh.title) + '</button>' : '<span></span>') +
+        (nextCh ? '<button type="button" class="btn-primary" onclick="selectNoteCh(\'' + nextCh.id + '\')">下一單元：' + escHtml(nextCh.zhTitle || nextCh.title) + ' →</button>' : '<span></span>') +
+      '</div>' +
+    '</div>';
+
+  if (meta.wbs.length) renderEmbeddedWb(meta.wbs);
+
+  const chBody = document.getElementById('hub-chapter-body');
+  if (chBody) {
+    chBody.addEventListener('click', ev => {
+      if (!hubBlurMode) return;
+      const t = ev.target.closest('strong:not(.no-blur), .cs-kw-chip');
+      if (t) t.classList.toggle('peek-open');
+    });
+  }
 }
 
 function syncDynamicCounts() {
   const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+  const totalCh = Array.isArray(window.BIO_CHEATSHEETS_24CH) ? window.BIO_CHEATSHEETS_24CH.length : 28;
   setTxt('cnt-fc', ALL_FLASHCARDS.length);
   setTxt('cnt-mcq', MCQS.length);
   setTxt('cnt-sq', STRUCTURED_QS.length);
@@ -4011,7 +4281,8 @@ function syncDynamicCounts() {
   setTxt('cnt-traps', TRAPS.length);
   setTxt('cnt-traps-head', TRAPS.length);
   setTxt('cnt-fy', FEYNMAN.length);
-  setTxt('cnt-notes', Array.isArray(window.BIO_PACKS_24CH) ? window.BIO_PACKS_24CH.length : 0);
+  setTxt('cnt-notes', totalCh);
+  setTxt('cnt-hub-ch', totalCh);
 }
 
 function initApp() {
@@ -4042,7 +4313,7 @@ function initApp() {
   rebuildMcqQueue(false);
   updateTopStats();
   renderTimer();
-  switchTab('wb');
+  switchTab('hub');
 }
 window.addEventListener('DOMContentLoaded', initApp);
 

@@ -1,5 +1,108 @@
-// 24-Chapter HKDSE Biology (EMI) Ultra-Scannable 5** Visual Cheat Sheets (Zero personal names)
 window.BIO_CHEATSHEETS_24CH = [
+  {
+    "id": "cells_core",
+    "num": "1-3",
+    "title": "Ch 1–3 & 6: Cells, Food Tests & Organelles",
+    "zhTitle": "細胞結構、食物測試與基礎生命",
+    "group": "Core Physiology & Plants",
+    "coreRule": "**Prokaryotic cells** lack a **true nucleus** and **membrane-bound organelles** (but have **ribosomes**); **food tests** require exact reagent + **colour change** (note: **sucrose** is a **non-reducing sugar**).",
+    "zhCore": "原核無真核無膜細胞器但有核糖體；食物測試必寫試劑＋確實變色（蔗糖非還原糖不變磚紅）。",
+    "keywords": [
+      "prokaryotic cell",
+      "eukaryotic cell",
+      "true nucleus",
+      "membrane-bound organelles",
+      "mitochondrion",
+      "rough ER",
+      "ribosome",
+      "chloroplast",
+      "cell wall",
+      "Benedict's test",
+      "reducing sugar",
+      "non-reducing sugar",
+      "iodine test",
+      "Biuret test",
+      "DCPIP"
+    ],
+    "cards": [
+      {
+        "title": "Prokaryotic vs Eukaryotic Cells",
+        "zh": "原核細胞 vs 真核細胞",
+        "steps": [
+          "**Prokaryotic** (bacteria): **no true nucleus** (circular DNA free in cytoplasm), **no membrane-bound organelles** (no mitochondria/ER/chloroplasts), **cell wall** present, **ribosomes** present.",
+          "**Eukaryotic** (plant/animal/fungi): **true nucleus** enclosed by nuclear membrane + **membrane-bound organelles** (**mitochondria**, **rough/smooth ER**, **chloroplasts** in plants).",
+          "**Rough ER** (with **ribosomes**): site of **protein synthesis**; **Smooth ER**: **lipid synthesis**; **Mitochondria**: site of **aerobic respiration** (ATP production)."
+        ]
+      },
+      {
+        "title": "Standard HKDSE Food Tests",
+        "zh": "必背食物測試與變色結果",
+        "steps": [
+          "**Reducing sugars** (glucose, maltose, fructose): **Benedict's solution + boil in water bath** → **brick-red precipitate** (**sucrose** stays blue = **non-reducing sugar**).",
+          "**Starch**: **iodine solution** → **blue-black**; **Protein**: **Biuret test** (or Albustix) → **purple / violet**.",
+          "**Lipids**: **grease spot test** (translucent spot on filter paper that disappears after organic solvent); **Vitamin C**: **DCPIP** → **decolourises** (blue to colourless)."
+        ]
+      },
+      {
+        "title": "Microscopy & Magnification",
+        "zh": "顯微鏡與放大率計算",
+        "steps": [
+          "**Magnification = Image size / Actual size** (always convert units first: `1 mm = 1000 μm`).",
+          "Switching from **low-power** to **high-power**: **smaller field of view**, **dimmer image** (open diaphragm / adjust condenser), use **fine adjustment knob only**.",
+          "**Electron microscope** vs **light microscope**: much **higher resolution** & **magnification**, reveals **ultrastructure** (e.g. cristae, ribosomes), but specimens must be **dead** and in vacuum."
+        ]
+      },
+      {
+        "title": "Support & Locomotion (Tendons vs Ligaments)",
+        "zh": "肌肉、肌腱與韌帶（常考區分）",
+        "steps": [
+          "**Tendons** (**inelastic**, fibrous): attach **skeletal muscle to bone** to transmit pulling force without stretching.",
+          "**Ligaments** (**elastic**): connect **bone to bone** across a joint to hold bones in position and prevent dislocation.",
+          "**Antagonistic muscle pairs** (e.g. **biceps** = flexor, **triceps** = extensor): muscles can only **pull** when they **contract** (never push); when one contracts, the other **relaxes**."
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "q": "Explain why sucrose gives a negative result in Benedict's test, and how to test for it after acid hydrolysis.",
+        "marks": 4,
+        "points": [
+          "**Sucrose** is a **non-reducing sugar**, so it does not react with **Benedict's solution** (remains blue) upon boiling.",
+          "Boil sucrose with **dilute hydrochloric acid** to **hydrolyse** it into **glucose and fructose** (reducing sugars).",
+          "**Neutralise** the acidic mixture with **sodium hydrogencarbonate** (Benedict's reagent requires alkaline conditions).",
+          "Add **Benedict's solution** and boil → **brick-red precipitate** forms."
+        ]
+      },
+      {
+        "q": "State two structural differences between a bacterial cell and a leaf mesophyll cell, and explain why bacteria can still synthesise proteins.",
+        "marks": 3,
+        "points": [
+          "Bacterial cell has **no true nucleus** (DNA lies free in cytoplasm), whereas leaf mesophyll cell has a **true nucleus**.",
+          "Bacterial cell lacks **membrane-bound organelles** (such as **mitochondria** and **chloroplasts**).",
+          "However, bacteria still possess **ribosomes** (non-membrane-bound) which carry out **protein synthesis**."
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "bad": "Writing \"sucrose turns Benedict's solution brick-red\".",
+        "good": "**Sucrose** is a **non-reducing sugar** (remains blue); only **glucose / maltose / fructose** give a **brick-red precipitate**."
+      },
+      {
+        "bad": "Writing \"bacteria have no organelles at all, so they cannot make proteins\".",
+        "good": "Bacteria lack **membrane-bound organelles** (no mitochondria/ER), but they DO have **ribosomes** for protein synthesis."
+      },
+      {
+        "bad": "Writing \"ligaments attach muscle to bone\" or \"triceps pushes the forearm down\".",
+        "good": "**Tendons** (inelastic) attach **muscle to bone**; **ligaments** attach **bone to bone**; muscles only **pull** when they contract."
+      },
+      {
+        "bad": "Saying \"blue-black\" for Benedict's test or \"turns colourless\" without stating initial colour for DCPIP.",
+        "good": "Iodine + starch = **blue-black**; Benedict's = **brick-red precipitate**; DCPIP = **blue to colourless (decolourises)**."
+      }
+    ],
+    "selfTest": "1. **[基礎]** Why must an acidic hydrolysed sucrose mixture be **neutralised** before performing Benedict's test?\n2. **[辨析]** Compare the structural features of a **prokaryotic cell** and an **animal cell** (give 2 differences and 2 similarities).\n3. **[應用]** A student switches from 10× to 40× objective lens and the image becomes blurry and dim. State **two** adjustments needed and explain why the **coarse adjustment knob** should not be used."
+  },
   {
     "id": "ch04",
     "num": 4,
@@ -1036,6 +1139,127 @@ window.BIO_CHEATSHEETS_24CH = [
         "good": "Must link to **net gain of organic matter** (dry mass = organic matter)."
       }
     ]
+  },
+  {
+    "id": "coord",
+    "num": "16-19",
+    "title": "Ch 16–19: Coordination, Eye, Phototropism & Blood Glucose",
+    "zhTitle": "神經協調、眼睛、向光性與血糖恆定",
+    "group": "Core Physiology & Plants",
+    "coreRule": "Stimuli trigger **receptors → effectors** via **nervous** (unidirectional **synapse**), **hormonal** (**bloodstream**) or **auxin** pathways; **negative feedback** restores **blood glucose** to normal.",
+    "zhCore": "必熟眼睛調節（睫狀肌收縮→懸韌帶鬆弛）、植物向光性（生長素移向背光側）、突觸單向傳導及血糖負回饋。",
+    "keywords": [
+      "ciliary muscles",
+      "suspensory ligaments",
+      "convex lens",
+      "concave lens",
+      "rod cells",
+      "cone cells",
+      "yellow spot",
+      "auxins",
+      "cell elongation",
+      "positive phototropism",
+      "reflex arc",
+      "synaptic cleft",
+      "neurotransmitters",
+      "specific receptors",
+      "negative feedback",
+      "insulin",
+      "glucagon",
+      "glycogen"
+    ],
+    "cards": [
+      {
+        "title": "Eye Accommodation & Pupil Reflex",
+        "zh": "眼睛調節與瞳孔反射",
+        "steps": [
+          "**Near object**: **ciliary muscles contract** → **tension in suspensory ligaments decreases (slacken)** → **lens becomes thicker / more convex** → refracts light **more** onto retina.",
+          "**Distant object**: **ciliary muscles relax** → **suspensory ligaments taut** → **lens thinner / less convex** → refracts light **less**.",
+          "**Bright light**: **circular muscles of iris contract**, **radial muscles relax** → **pupil constricts** → less light enters to protect retina.",
+          "**Short-sightedness** (focused **in front of retina**) → **concave (diverging) lens**; **Long-sightedness** (behind retina) → **convex lens**."
+        ]
+      },
+      {
+        "title": "Plant Phototropism (Auxins)",
+        "zh": "植物向光性與生長素實驗",
+        "steps": [
+          "**Unilateral light** strikes **shoot tip** → **auxins** **migrate from illuminated side to shaded side** and move downwards.",
+          "In **shoots**, higher auxin concentration on the shaded side **promotes faster cell elongation** → shoot bends **towards light** (**positive phototropism**).",
+          "In **roots**, higher auxin concentration **inhibits cell elongation** → root bends **away from light** (**negative phototropism**).",
+          "**Agar block** allows auxin diffusion (still bends); impermeable **mica plate** on **shaded side** blocks auxin → no bending."
+        ]
+      },
+      {
+        "title": "Reflex Arc & Unidirectional Synapse",
+        "zh": "反射弧與突觸單向傳導",
+        "steps": [
+          "Pathway: **stimulus → receptor → sensory neurone → interneurone (spinal cord) → motor neurone → effector**.",
+          "At synapse: nerve impulse arrives at **synaptic knob** → **synaptic vesicles** release **neurotransmitters** into **synaptic cleft**.",
+          "Neurotransmitters **diffuse across synaptic cleft** → bind to **specific receptors** on postsynaptic membrane → trigger **new nerve impulse**.",
+          "**Unidirectional**: vesicles/neurotransmitters exist **only on presynaptic side**, and **specific receptors only on postsynaptic side**."
+        ]
+      },
+      {
+        "title": "Blood Glucose Negative Feedback & Diabetes",
+        "zh": "血糖負回饋與糖尿病",
+        "steps": [
+          "**High blood glucose** (after meal): **pancreas** secretes **more insulin** (less glucagon) → **liver & muscle cells** ↑ glucose uptake, convert **glucose → glycogen**, ↑ respiration → blood glucose returns to normal.",
+          "**Low blood glucose** (fasting/exercise): **pancreas** secretes **more glucagon** (less insulin) → **liver cells** convert **glycogen → glucose** and release it into blood.",
+          "**Type 1 diabetes**: pancreas produces **no / insufficient insulin** → treated by **insulin injection** (protein would be digested if taken orally); **Type 2**: target cells **insensitive to insulin**."
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "q": "Explain how the eye focuses on a near object after looking at a distant board.",
+        "marks": 4,
+        "points": [
+          "**Ciliary muscles contract** (1).",
+          "**Tension in suspensory ligaments decreases** / suspensory ligaments **slacken** (1).",
+          "The **lens becomes thicker / more convex** due to its elasticity (1).",
+          "Light rays from the near object are **refracted more** so they focus sharply on the **retina** (1)."
+        ]
+      },
+      {
+        "q": "Explain how a nerve impulse is transmitted across a synapse and why transmission is unidirectional.",
+        "marks": 5,
+        "points": [
+          "Arrival of nerve impulse at **synaptic knob** stimulates **synaptic vesicles** to fuse with presynaptic membrane and release **neurotransmitters** into **synaptic cleft** (1).",
+          "Neurotransmitters **diffuse across the synaptic cleft** (1) and bind to **specific receptors** on the **postsynaptic membrane** (1).",
+          "This triggers a **new nerve impulse** in the postsynaptic neurone (1).",
+          "**Unidirectional**: neurotransmitters are released **only from the presynaptic neurone** and **receptors are present only on the postsynaptic membrane** (1)."
+        ]
+      },
+      {
+        "q": "Describe the negative feedback mechanism that lowers blood glucose after a carbohydrate-rich meal.",
+        "marks": 4,
+        "points": [
+          "Rise in blood glucose is detected by the **pancreas**, which secretes **more insulin** (and less glucagon) into the **bloodstream** (1).",
+          "Insulin stimulates **liver and muscle cells** to **take up more glucose** from blood (1).",
+          "Excess **glucose is converted into glycogen** for storage, and rate of **respiration** increases (1).",
+          "Blood glucose level **decreases back to normal**, which inhibits further insulin secretion (**negative feedback**) (1)."
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "bad": "Writing \"suspensory ligaments contract to push/pull the lens thicker\".",
+        "good": "**Ciliary muscles contract** → **tension in suspensory ligaments decreases (slacken)** → lens becomes **more convex**."
+      },
+      {
+        "bad": "Writing \"light destroys auxins on the illuminated side\".",
+        "good": "Auxins **migrate from the illuminated side to the shaded side** → higher auxin on shaded side promotes faster **cell elongation**."
+      },
+      {
+        "bad": "Writing \"electrical impulses jump directly across the synapse\".",
+        "good": "Signal crosses as **chemical neurotransmitters** that **diffuse across the synaptic cleft** and bind to **specific receptors**."
+      },
+      {
+        "bad": "Writing \"insulin breaks down glucose directly in blood\" or \"Type 1 diabetics take insulin pills\".",
+        "good": "Insulin stimulates **liver/muscle cells** to convert **glucose → glycogen**; insulin is a **protein** (digested by proteases) so it must be **injected**."
+      }
+    ],
+    "selfTest": "1. **[基礎]** Describe how the **ciliary muscles**, **suspensory ligaments** and **lens** change when shifting focus from a distant whiteboard to a textbook on your desk.\n2. **[辨析]** Give **two** differences between **nervous coordination** and **hormonal coordination**, and explain why a synapse is **unidirectional**.\n3. **[應用]** A shoot tip is illuminated from the left, and an impermeable **mica plate** is inserted on the **right (shaded) side** below the tip. Predict and explain the growth response."
   },
   {
     "id": "ch20",
@@ -2749,5 +2973,220 @@ window.BIO_CHEATSHEETS_24CH = [
         "good": "Identify curves by **timing of rises/peaks**; **FSH & LH** are **secreted** by pituitary (unlike ADH: released)."
       }
     ]
+  },
+  {
+    "id": "e3",
+    "num": "E3",
+    "title": "E3: Microorganisms, Growth Curve & Sewage Treatment",
+    "zhTitle": "選修 E3：微生物、生長曲線與污水處理",
+    "group": "E3 & Exam Skills",
+    "coreRule": "Batch cultures follow **Lag → Log → Stationary → Death** (**viable count** ≠ **total count**); **aseptic techniques** prevent contamination; **sewage treatment** uses **aerobic** (aeration tank) then **anaerobic** (sludge digester) microbes.",
+    "zhCore": "分清活菌計數與總菌計數；無菌操作必答生物學原理；污水處理分好氧曝氣池（降 BOD）與厭氧消化池（產沼氣甲烷）。",
+    "keywords": [
+      "lag phase",
+      "log phase",
+      "stationary phase",
+      "death phase",
+      "viable count",
+      "total count",
+      "serial dilution",
+      "30–300 colonies",
+      "haemocytometer",
+      "turbidity",
+      "autoclave 121°C",
+      "aseptic technique",
+      "activated sludge",
+      "aeration tank",
+      "BOD",
+      "anaerobic digester",
+      "biogas (methane)"
+    ],
+    "cards": [
+      {
+        "title": "4-Phase Growth Curve & Viable vs Total Count",
+        "zh": "密閉培養四階段與活菌／總菌差別",
+        "steps": [
+          "**Lag phase**: microbes **adapt**, **synthesise enzymes**, prepare to divide.",
+          "**Log (exponential) phase**: **cell division >> death**; abundant nutrients & space; low toxic wastes.",
+          "**Stationary phase**: **rate of cell division = rate of cell death**; nutrients/O₂ limiting & **toxic wastes accumulate**.",
+          "**Death phase**: **death rate > division rate**. **Viable count** (living only) **drops sharply**, whereas **total count** (live + dead) **stays high/plateaus**."
+        ]
+      },
+      {
+        "title": "Microbial Counting Methods",
+        "zh": "微生物計數方法比較",
+        "steps": [
+          "**Serial dilution + agar plate (CFU cm⁻³)**: measures **viable count**; pick plate with **30–300 isolated colonies**; formula = `colonies × (1 / volume plated) × dilution factor`.",
+          "**Haemocytometer** (microscope grid) & **Colorimeter (turbidity / optical density)**: fast, measure **total count** (cannot distinguish live from dead).",
+          "**Dry mass**: oven-dry to **constant mass**; best for filamentous fungi (**hyphae**)."
+        ]
+      },
+      {
+        "title": "Aseptic Technique & Sterilisation",
+        "zh": "無菌技術與消毒滅菌原理",
+        "steps": [
+          "**Autoclave** (**121°C**, high pressure, 15–20 min): **sterilisation** — kills **all microbes including heat-resistant spores** (**pasteurisation** kills pathogens only).",
+          "**Disinfectant** = non-living surfaces (bench); **Antiseptic** = living skin/wounds.",
+          "Incubate school plates at **25–30°C (NOT 37°C)** to avoid culturing **human pathogens**; **invert** plate to prevent condensation dripping and **smearing colonies**; tape lightly (not airtight) to allow **O₂ entry**."
+        ]
+      },
+      {
+        "title": "Sewage Treatment (Activated Sludge & Biogas)",
+        "zh": "污水處理：曝氣池 vs 厭氧消化池",
+        "steps": [
+          "**Primary treatment**: **screening** (large solids) + **sedimentation** (primary sludge settles).",
+          "**Secondary treatment (Aeration tank / activated sludge)**: pumped air supplies **O₂** → **aerobic bacteria/decomposers** oxidise **organic pollutants** into CO₂, H₂O & inorganic ions → lowers **BOD**.",
+          "**Anaerobic sludge digester**: **anaerobic bacteria** (methanogens) break down sludge without O₂ → produces **biogas (methane, CH₄)** as fuel + stabilised sludge (fertiliser)."
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "q": "Compare viable count and total count during the death phase of a batch culture, and explain the difference.",
+        "marks": 3,
+        "points": [
+          "**Viable count** measures **living cells only**, so it **decreases sharply** as **death rate exceeds division rate** due to nutrient exhaustion and toxic waste accumulation (1).",
+          "**Total count** measures **both living and dead cells** (1).",
+          "Because dead cells remain intact in the medium, **total count remains high / plateaus** (1)."
+        ]
+      },
+      {
+        "q": "Explain the role of aeration in the activated sludge tank during secondary sewage treatment.",
+        "marks": 4,
+        "points": [
+          "Supplies sufficient **dissolved oxygen (O₂)** to the sewage (1) and keeps microorganisms and organic matter **mixed / suspended** (1).",
+          "Enables **aerobic microorganisms (decomposers)** to carry out **aerobic respiration** and break down **organic pollutants** into harmless inorganic substances (CO₂, H₂O, mineral salts) (1).",
+          "Significantly reduces the **biochemical oxygen demand (BOD)** of the effluent before discharge (1)."
+        ]
+      },
+      {
+        "q": "Explain why school agar plates are (a) inverted and (b) incubated at 25–30°C rather than 37°C.",
+        "marks": 3,
+        "points": [
+          "**Inverted**: prevents **water droplets from condensation** on the lid from dripping onto the agar surface and **smearing / merging colonies** (1).",
+          "**25–30°C (not 37°C)**: 37°C is human body temperature, which is the **optimum temperature for human pathogens** (1).",
+          "Incubating at 25–30°C **minimises the risk of culturing harmful human pathogens** (1)."
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "bad": "Writing \"cells stop dividing in the stationary phase\" or \"total count falls in the death phase\".",
+        "good": "Stationary phase: **division rate = death rate**; death phase: **viable count** falls, **total count** stays high."
+      },
+      {
+        "bad": "Confusing sterilisation with pasteurisation, or antiseptic with disinfectant.",
+        "good": "**Sterilisation** kills **all microbes including spores**; **pasteurisation** kills pathogens only. **Disinfectant** = bench; **Antiseptic** = skin."
+      },
+      {
+        "bad": "Forgetting to multiply by (1 / volume plated) in serial dilution CFU calculation.",
+        "good": "Always use **Colonies × (1 / volume plated in cm³) × dilution factor** on a plate with **30–300 isolated colonies**."
+      },
+      {
+        "bad": "Saying \"tape the Petri dish completely airtight\" or \"incubate at 37°C for fastest growth\".",
+        "good": "Tape **lightly** to allow **O₂ entry** (avoid anaerobic pathogens); incubate at **25–30°C** to avoid **human pathogens**."
+      }
+    ],
+    "selfTest": "1. **[基礎]** State **two** reasons why **haemocytometer** counts differ from **viable plate counts** during the death phase.\n2. **[計算]** 0.1 cm³ of a 10⁻⁵ dilution yields 64 isolated colonies on nutrient agar. Calculate the **viable bacterial count (CFU cm⁻³)** and state **one** assumption.\n3. **[應用]** Explain what happens to the **BOD** of river water if untreated sewage is discharged directly, and how **aeration** in sewage treatment prevents this."
+  },
+  {
+    "id": "egg_skills",
+    "num": "EGG",
+    "title": "DSE EGG: Experimental Design, Controls & Graph Skills",
+    "zhTitle": "DSE 實驗設計、對照組與數據圖表滿分技巧",
+    "group": "E3 & Exam Skills",
+    "coreRule": "Never write vague words like \"fair test\" or \"human error\" — specify **IV / DV / controlled variables**, **control set-up (omits/inactivates IV)**, **percentage / proportion comparison**, and **reliability vs accuracy**.",
+    "zhCore": "Paper 1B 實驗與數據題最易無辜失分：禁寫「公平測試／人為誤差」，必寫確實自變項、對照組用途、百分比比較及重複實驗降個體差異。",
+    "keywords": [
+      "independent variable (IV)",
+      "dependent variable (DV)",
+      "controlled variable",
+      "control set-up",
+      "reliability",
+      "individual variation",
+      "accuracy",
+      "proportion (%)",
+      "percentage change",
+      "limiting factor",
+      "plateau",
+      "compensation point",
+      "valid conclusion"
+    ],
+    "cards": [
+      {
+        "title": "Control Set-up & Variables (Zero Vague Wording)",
+        "zh": "對照組與變項（禁寫「公平測試」）",
+        "steps": [
+          "**Purpose of a control set-up**: to **confirm that the observed result (DV) is caused solely by the independent variable (IV)** and not by other factors.",
+          "**How to design a control**: identical to experimental set-up **except omit or inactivate the IV** (e.g. **boiled enzyme**, **dead seeds**, **water instead of hormone**).",
+          "**Controlled variables**: name the **exact variable** (e.g. temperature, volume, pH, species/age) and state **why** it affects the DV."
+        ]
+      },
+      {
+        "title": "Repeat / Large Sample Size vs Accuracy",
+        "zh": "重複實驗（Reliability）vs 準確度（Accuracy）",
+        "steps": [
+          "**Repeat / use large sample size** → **reduces effect of individual variation / random error** and **increases reliability** of results (NEVER say \"reduces human error\" or \"more accurate\").",
+          "**Accuracy** is improved by **finer measuring instruments** (e.g. pipette instead of measuring cylinder, digital data-logger) or **eliminating systematic error**.",
+          "**Equilibration** (leaving setup in water bath for 5–10 min before mixing): allows solutions to **reach the required temperature** before the reaction starts."
+        ]
+      },
+      {
+        "title": "Data & Graph Reading (5** Trap-Proofing)",
+        "zh": "數據表與圖表題 5** 審題鐵律",
+        "steps": [
+          "**Unequal initial totals**: ALWAYS compare **proportion (%)** or **percentage change**, NEVER raw counts alone (e.g. 54/72 = 75% vs 63/210 = 30%).",
+          "**Control group also changed**: state that the change is **not due to the treatment alone** because the **control group also showed a decrease/increase**.",
+          "**Graph plateau**: at the plateau, the **X-axis factor is no longer limiting**; **another factor** becomes the **limiting factor**."
+        ]
+      },
+      {
+        "title": "Command Words & Nature of Science (NOS)",
+        "zh": "考評局指令詞與科學本質（NOS）",
+        "steps": [
+          "**Describe** = state trend/pattern from graph/table with **data quotes** (NO explanation); **Explain** = give **biological mechanism**; **Compare** = state **both sides** explicitly (`whereas / while`).",
+          "**Deduce / With reference to the graph**: quote **specific values/trends** first, then link to biological principle.",
+          "**NOS**: scientific knowledge is **tentative** (subject to change with new evidence), relies on **empirical evidence**, and is shaped by **technology** & **collaboration**."
+        ]
+      }
+    ],
+    "templates": [
+      {
+        "q": "State the purpose of using a control set-up with boiled enzyme, and explain why the experiment is repeated 3 times.",
+        "marks": 3,
+        "points": [
+          "**Boiled enzyme control**: confirms that the change in substrate/product is **due to enzymatic activity (IV) alone** and not due to other factors / spontaneous reaction (1).",
+          "**Repeating 3 times**: allows calculation of an **average**, **reduces the effect of random error / individual variation** (1), and **increases the reliability** of the results (1)."
+        ]
+      },
+      {
+        "q": "In a field trial, pest count in Treated Area R dropped by 80%, while Control Area S dropped by 40%. Evaluate the conclusion that the treatment caused an 80% reduction.",
+        "marks": 3,
+        "points": [
+          "The conclusion is **invalid / not fully supported** (1).",
+          "Because the **control Area S also showed a 40% reduction** without the treatment (due to other environmental factors such as weather/predators) (1).",
+          "Therefore, the 80% drop in Area R is **not caused by the treatment alone** (1)."
+        ]
+      }
+    ],
+    "traps": [
+      {
+        "bad": "Writing \"control is for a fair test\" or \"repeat the experiment to reduce human error / make it more accurate\".",
+        "good": "Control confirms result is **due to IV alone**; repeating **increases reliability** by **reducing random error / individual variation**."
+      },
+      {
+        "bad": "Comparing raw numbers when initial sample sizes differ (e.g. \"Site B has more black mice: 63 > 54\").",
+        "good": "Convert to **proportion (%)** or **percentage change** (`54/72 = 75%` vs `63/210 = 30%`)."
+      },
+      {
+        "bad": "Writing only one side in a \"Compare\" question (e.g. \"Arteries have thick muscular walls\").",
+        "good": "State **both sides** explicitly: \"Arteries have **thicker muscular walls**, **whereas** veins have **thinner muscular walls**.\""
+      },
+      {
+        "bad": "Explaining when the question says \"Describe\", or forgetting to quote data when it says \"With reference to the graph\".",
+        "good": "**Describe** = trend + data values only; **Explain** = mechanism; **With reference to graph** = quote exact figures first."
+      }
+    ],
+    "selfTest": "1. **[基礎]** Why should you NEVER write \"to make the experiment a fair test\" when asked for the purpose of a **control set-up**? Write the exact HKEAA phrasing.\n2. **[辨析]** Distinguish between **reliability** and **accuracy** in an enzyme rate experiment, and give **one** way to improve each.\n3. **[應用]** In an investigation on germinating seeds, Group A (initial mass 20 g) gained 4 g while Group B (initial mass 50 g) gained 6 g. Which group showed a greater **percentage increase** in mass, and why is raw mass gain misleading?"
   }
 ];
