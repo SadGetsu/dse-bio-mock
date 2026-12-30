@@ -343,17 +343,38 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   .progress-track{width:100%;flex:1 0 100%;height:4px;margin-top:2px}
 }
 
-/* Chapter Notes 24-Ch Mastery Reader */
+/* Chapter Notes 24-Ch Visual Cheat-Sheet Reader (ADHD-Friendly Fast Scan) */
 .notes-head-controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; }
-.notes-md { font-size:0.96rem; line-height:1.72; color:var(--text, inherit); }
-.notes-md h3 { margin:16px 0 8px; font-size:1.05rem; font-weight:700; color:var(--accent, #2563eb); border-bottom:1px solid var(--border, rgba(128,128,128,.2)); padding-bottom:4px; }
-.notes-md h4 { margin:12px 0 6px; font-size:0.96rem; font-weight:700; }
-.notes-md p { margin:6px 0 10px; }
-.notes-md ul, .notes-md ol { margin:6px 0 12px 20px; padding:0; }
-.notes-md li { margin:5px 0; }
-.notes-md code { font-family:ui-monospace,Consolas,monospace; font-size:0.86em; padding:1px 5px; border-radius:4px; background:rgba(128,128,128,.14); }
+.cs-hero-zh { margin:6px 0 0; font-size:0.95rem; color:var(--muted, #64748b); }
+.cs-kw-wrap { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.cs-kw-chip { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.83rem; font-weight:600; background:rgba(37,99,235,.1); color:var(--accent, #2563eb); border:1px solid rgba(37,99,235,.22); }
+.cs-sec-label { font-size:0.82rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--muted, #64748b); margin:4px 0 8px; }
+.cs-card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+.cs-card { border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:12px; padding:14px 16px; background:var(--surface, transparent); display:flex; flex-direction:column; gap:6px; }
+.cs-card-title { font-size:0.98rem; font-weight:700; color:var(--text, inherit); margin:0; }
+.cs-card-zh { font-size:0.84rem; color:var(--muted, #64748b); margin:0 0 4px; }
+.cs-card-list { margin:0; padding-left:18px; font-size:0.92rem; line-height:1.62; }
+.cs-card-list li { margin:4px 0; }
+.cs-tpl-list { display:flex; flex-direction:column; gap:10px; }
+.cs-tpl-card { border:1px solid var(--border, rgba(128,128,128,.22)); border-left:4px solid var(--accent, #2563eb); border-radius:10px; padding:12px 14px; background:var(--surface, transparent); }
+.cs-tpl-head { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.cs-tpl-q { font-weight:700; font-size:0.94rem; margin:0; }
+.cs-tpl-steps { display:flex; flex-direction:column; gap:6px; margin:0; padding:0; list-style:none; }
+.cs-tpl-steps li { display:flex; align-items:flex-start; gap:8px; font-size:0.9rem; line-height:1.55; }
+.cs-step-num { flex:0 0 22px; height:22px; border-radius:999px; background:var(--accent, #2563eb); color:#fff; font-size:0.78rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; margin-top:1px; }
+.cs-trap-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; }
+.cs-trap-card { border:1px solid var(--border, rgba(128,128,128,.22)); border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; font-size:0.89rem; line-height:1.5; }
+.cs-trap-bad { color:#dc2626; }
+.cs-trap-good { color:#16a34a; }
+[data-theme="dark"] .cs-trap-bad { color:#f87171; }
+[data-theme="dark"] .cs-trap-good { color:#4ade80; }
+.notes-md { font-size:0.93rem; line-height:1.68; color:var(--text, inherit); }
+.notes-md h3 { margin:14px 0 6px; font-size:1rem; font-weight:700; color:var(--accent, #2563eb); border-bottom:1px solid var(--border, rgba(128,128,128,.2)); padding-bottom:4px; }
+.notes-md ul, .notes-md ol { margin:6px 0 10px 20px; padding:0; }
+.notes-md li { margin:4px 0; }
+.notes-md code { font-family:ui-monospace,Consolas,monospace; font-size:0.85em; padding:1px 5px; border-radius:4px; background:rgba(128,128,128,.14); }
 .notes-accordion { border:1px solid var(--border, rgba(128,128,128,.25)); border-radius:12px; padding:12px 16px; background:var(--surface, transparent); }
-.notes-accordion > summary { cursor:pointer; font-weight:700; font-size:1rem; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.notes-accordion > summary { cursor:pointer; font-weight:700; font-size:0.95rem; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .notes-accordion > summary::-webkit-details-marker { display:none; }
 .notes-accordion > summary::after { content:'▾'; opacity:.7; transition:transform .15s; }
 .notes-accordion[open] > summary::after { transform:rotate(180deg); }
@@ -564,6 +585,7 @@ body{margin:0;padding:0;font-family:var(--font-ui);font-size:1.0625rem;line-heig
   </div>
 </div>
 
+<script src="bio_cheatsheets_24ch.js"></script>
 <script src="bio_packs_24ch.js"></script>
 <script src="bio_enrich_partA.js"></script>
 <script src="bio_enrich_partB.js"></script>
@@ -3879,7 +3901,9 @@ function selectNoteGroup(g) { activeNoteGroup = g; activeNoteId = null; renderNo
 function selectNoteCh(id) { activeNoteId = id; renderNotesTab(); }
 
 function renderNotesTab() {
+  const sheets = Array.isArray(window.BIO_CHEATSHEETS_24CH) ? window.BIO_CHEATSHEETS_24CH : [];
   const packs = Array.isArray(window.BIO_PACKS_24CH) ? window.BIO_PACKS_24CH : [];
+  const items = sheets.length ? sheets : packs;
   const grpEl = document.getElementById('notes-groups');
   const chEl = document.getElementById('notes-chapters');
   const viewEl = document.getElementById('notes-viewer');
@@ -3887,16 +3911,24 @@ function renderNotesTab() {
 
   const groups = ['ALL', 'Core Physiology & Plants', 'Ecology, Energy & Health', 'Genetics & Evolution', 'E1 Human Physiology'];
   grpEl.innerHTML = groups.map(g => {
-    const cnt = g === 'ALL' ? packs.length : packs.filter(p => p.group === g).length;
+    const cnt = g === 'ALL' ? items.length : items.filter(p => p.group === g).length;
     const lbl = g === 'ALL' ? ('All (' + cnt + ')') : (g + ' (' + cnt + ')');
     return '<button type="button" class="pill-btn ' + (activeNoteGroup === g ? 'pill-active' : '') + '" onclick="selectNoteGroup(\'' + g.replace(/'/g, "\\'") + '\')">' + escHtml(lbl) + '</button>';
   }).join('');
 
   const q = noteSearch.trim().toLowerCase();
-  const filtered = packs.filter(p => {
+  const filtered = items.filter(p => {
     if (activeNoteGroup !== 'ALL' && p.group !== activeNoteGroup) return false;
     if (!q) return true;
-    const hay = (p.title + ' ' + p.overview + ' ' + p.frameworks + ' ' + p.keyPoints + ' ' + p.selfTest).toLowerCase();
+    const fullPack = packs.find(x => x.id === p.id);
+    const hay = (
+      (p.title || '') + ' ' + (p.zhTitle || '') + ' ' + (p.coreRule || '') + ' ' + (p.zhCore || '') + ' ' +
+      (p.keywords || []).join(' ') + ' ' +
+      (p.cards || []).map(c => c.title + ' ' + c.zh + ' ' + (c.steps || []).join(' ')).join(' ') + ' ' +
+      (p.templates || []).map(t => t.q + ' ' + (t.points || []).join(' ')).join(' ') + ' ' +
+      (p.traps || []).map(t => t.bad + ' ' + t.good).join(' ') + ' ' +
+      (fullPack ? fullPack.keyPoints : '')
+    ).toLowerCase();
     return hay.includes(q);
   });
 
@@ -3907,33 +3939,67 @@ function renderNotesTab() {
   }
   if (!activeNoteId || !filtered.some(p => p.id === activeNoteId)) activeNoteId = filtered[0].id;
   chEl.innerHTML = filtered.map(p =>
-    '<button type="button" class="pill-btn ' + (p.id === activeNoteId ? 'pill-active' : '') + '" onclick="selectNoteCh(\'' + p.id + '\')">' + escHtml(p.title) + '</button>'
+    '<button type="button" class="pill-btn ' + (p.id === activeNoteId ? 'pill-active' : '') + '" onclick="selectNoteCh(\'' + p.id + '\')">' +
+    escHtml('Ch ' + p.num + (p.zhTitle ? ' · ' + p.zhTitle : '')) + '</button>'
   ).join('');
 
   const cur = filtered.find(p => p.id === activeNoteId) || filtered[0];
+  const fullPack = packs.find(x => x.id === cur.id);
+
+  const kwHtml = (cur.keywords || []).map(k => '<span class="cs-kw-chip">' + escHtml(k) + '</span>').join('');
+  const cardsHtml = (cur.cards || []).map(c =>
+    '<div class="cs-card">' +
+      '<h4 class="cs-card-title">' + escHtml(c.title) + '</h4>' +
+      '<p class="cs-card-zh">' + escHtml(c.zh || '') + '</p>' +
+      '<ul class="cs-card-list">' + (c.steps || []).map(st => '<li>' + renderMdInline(cleanBioMath(st)) + '</li>').join('') + '</ul>' +
+    '</div>'
+  ).join('');
+  const tplHtml = (cur.templates || []).map(t =>
+    '<div class="cs-tpl-card">' +
+      '<div class="cs-tpl-head"><p class="cs-tpl-q">' + escHtml(t.q) + '</p><span class="badge mono">' + escHtml(String(t.marks || 4)) + ' marks</span></div>' +
+      '<ol class="cs-tpl-steps">' + (t.points || []).map((pt, idx) => '<li><span class="cs-step-num">' + (idx + 1) + '</span><span>' + renderMdInline(cleanBioMath(pt)) + '</span></li>').join('') + '</ol>' +
+    '</div>'
+  ).join('');
+  const trapsHtml = (cur.traps || []).map(tr =>
+    '<div class="cs-trap-card">' +
+      '<div class="cs-trap-bad">❌ ' + renderMdInline(cleanBioMath(tr.bad)) + '</div>' +
+      '<div class="cs-trap-good">✅ ' + renderMdInline(cleanBioMath(tr.good)) + '</div>' +
+    '</div>'
+  ).join('');
+
   viewEl.innerHTML =
     '<div class="panel-card item-card">' +
-      '<div class="wb-head"><div><span class="badge">' + escHtml(cur.group) + '</span><h2 class="section-title" style="margin-top:6px;">' + escHtml(cur.title) + '</h2></div></div>' +
-      '<div class="rule-banner"><strong>5** One-Line Core:</strong> ' + renderMdInline(cleanBioMath(cur.overview)) + '</div>' +
+      '<div class="wb-head"><div><span class="badge">' + escHtml(cur.group) + '</span><h2 class="section-title" style="margin-top:6px;">' + escHtml(cur.title) + (cur.zhTitle ? ' · ' + escHtml(cur.zhTitle) : '') + '</h2></div></div>' +
+      '<div class="rule-banner"><strong>🎯 5** Core Rule:</strong> ' + renderMdInline(cleanBioMath(cur.coreRule || (fullPack ? fullPack.overview : ''))) +
+      (cur.zhCore ? '<p class="cs-hero-zh">' + escHtml(cur.zhCore) + '</p>' : '') + '</div>' +
+      (kwHtml ? '<div class="cs-sec-label" style="margin-top:12px;">🔑 Must-Score HKEAA Keywords</div><div class="cs-kw-wrap">' + kwHtml + '</div>' : '') +
       '<div class="notes-jump-row">' +
         '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'fc\')">Practice Flashcards</button>' +
         '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'mcq\')">Practice MCQs</button>' +
         '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'drill\');switchDrillSub(\'sq\')">Auto-Graded SQs</button>' +
-        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'traps\')">Deduction Traps</button>' +
+        '<button type="button" class="btn-ghost btn-compact" onclick="switchTab(\'traps\')">All 80 Traps</button>' +
       '</div>' +
     '</div>' +
-    '<details class="notes-accordion" open>' +
-      '<summary>HKEAA Marking Scheme Keywords, 5** Answer Frameworks &amp; Deduction Traps</summary>' +
-      '<div class="notes-accordion-body notes-md">' + renderNotesMd(cur.frameworks) + '</div>' +
-    '</details>' +
-    '<details class="notes-accordion"' + (q ? ' open' : '') + '>' +
-      '<summary>Full Timestamped Lesson Key Points (Click to Expand / Collapse)</summary>' +
-      '<div class="notes-accordion-body notes-md">' + renderNotesMd(cur.keyPoints) + '</div>' +
-    '</details>' +
-    '<div class="panel-card item-card notes-selftest">' +
-      '<h3 style="margin:0 0 8px;">Active-Recall Self-Test Questions (No Spoilers)</h3>' +
-      '<div class="notes-md">' + renderNotesMd(cur.selfTest) + '</div>' +
-    '</div>';
+    '<div class="panel-card item-card">' +
+      '<div class="cs-sec-label">⚡ Core Knowledge Cards (30-Second Scan)</div>' +
+      '<div class="cs-card-grid">' + cardsHtml + '</div>' +
+    '</div>' +
+    '<div class="panel-card item-card">' +
+      '<div class="cs-sec-label">🏆 HKEAA Step-by-Step Scoring Chains</div>' +
+      '<div class="cs-tpl-list">' + tplHtml + '</div>' +
+    '</div>' +
+    '<div class="panel-card item-card">' +
+      '<div class="cs-sec-label">⚠️ High-Frequency Exam Traps (❌ Avoid → ✅ 5** Wording)</div>' +
+      '<div class="cs-trap-grid">' + trapsHtml + '</div>' +
+    '</div>' +
+    (fullPack ?
+      '<details class="notes-accordion">' +
+        '<summary>🧪 Active-Recall Self-Test (3 Questions) &amp; Optional Full Timestamped Notes</summary>' +
+        '<div class="notes-accordion-body section-stack">' +
+          '<div class="notes-selftest"><h4 style="margin:0 0 6px;">Self-Test Questions (No Spoilers)</h4><div class="notes-md">' + renderNotesMd(fullPack.selfTest) + '</div></div>' +
+          '<details class="notes-accordion"><summary>📖 Full Timestamped Lesson Notes (Optional Deep Dive)</summary><div class="notes-accordion-body notes-md">' + renderNotesMd(fullPack.keyPoints) + '</div></details>' +
+        '</div>' +
+      '</details>' : '');
 }
 
 function syncDynamicCounts() {
